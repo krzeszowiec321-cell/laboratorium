@@ -16,10 +16,10 @@ import argparse, concurrent.futures as cf, datetime as dt, io, json, lzma, os, s
 import numpy as np, pandas as pd
 from . import config as C
 
-UA = {"User-Agent": "laboratorium-strategii/1.0 (github actions; research)"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) laboratorium-strategii/1.1", "Accept": "*/*"}
 
 
-def _get(url, timeout=60, tries=4, ok404=False):
+def _get(url, timeout=60, tries=4, ok404=False, backoff=(1.5, 3, 6, 12, 24, 40)):
     last = None
     for k in range(tries):
         try:
@@ -34,7 +34,8 @@ def _get(url, timeout=60, tries=4, ok404=False):
                 raise
         except Exception as e:  # sieć, timeout
             last = e
-        time.sleep(1.5 * (k + 1))
+        if k < tries - 1:
+            time.sleep(backoff[min(k, len(backoff) - 1)])
     raise last
 
 
@@ -166,9 +167,12 @@ EXPECT = {"xauusd": (200, 20000), "xagusd": (3, 300), "usa500idxusd": (500, 2000
           "deuidxeur": (2000, 60000)}
 
 
-def _duka_day(instr, d):
-    url = f"https://datafeed.dukascopy.com/datafeed/{instr.upper()}/{d.year}/{d.month - 1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
-    raw = _get(url, timeout=40, ok404=True)
+def _duka_url(instr, d):
+    return f"https://datafeed.dukascopy.com/datafeed/{instr.upper()}/{d.year}/{d.month - 1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
+
+
+def _duka_day(instr, d, tries=6):
+    raw = _get(_duka_url(instr, d), timeout=40, ok404=True, tries=tries)
     if not raw:
         return None
     try:
@@ -189,19 +193,67 @@ def _duka_day(instr, d):
                             rec["v"].astype(np.float64)]).astype(np.float64)
 
 
-def fetch_dukascopy(instr, start_ms, workers=8):
-    d0 = pd.Timestamp(start_ms, unit="ms").normalize()
-    d1 = pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=1)
-    days = [d for d in pd.date_range(d0, d1, freq="D") if d.dayofweek != 5]  # sobota zawsze pusta
-    parts = []
-    with cf.ThreadPoolExecutor(workers) as ex:
-        for k, a in enumerate(ex.map(lambda d: _duka_day(instr, d), days)):
-            if a is not None:
+def probe_dukascopy(instr):
+    """Szybka diagnoza dostępu: 3 ostatnie dni robocze, kod odpowiedzi i rozmiar."""
+    d = pd.Timestamp.utcnow().tz_localize(None).normalize()
+    out = []
+    while len(out) < 3:
+        d -= pd.Timedelta(days=1)
+        if d.dayofweek >= 5:
+            continue
+        try:
+            req = urllib.request.Request(_duka_url(instr, d), headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                out.append(f"{d:%Y-%m-%d}: {r.status}, {len(r.read())} B")
+        except urllib.error.HTTPError as e:
+            out.append(f"{d:%Y-%m-%d}: HTTP {e.code}")
+        except Exception as e:
+            out.append(f"{d:%Y-%m-%d}: {type(e).__name__}")
+    return out
+
+
+def fetch_dukascopy(instr, start_ms, batch=4, pause=1.0, days=None):
+    """Grzecznie: paczki po `batch` równoległych zapytań z przerwą `pause` s. Pojedyncze nieudane dni nie przerywają
+    pobierania — trafiają na listę braków (ponowna próba na końcu i przy następnej aktualizacji).
+    Zwraca (bary 5m, lista brakujących dni)."""
+    if days is None:
+        d0 = pd.Timestamp(start_ms, unit="ms").normalize()
+        d1 = pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=1)
+        days = [d for d in pd.date_range(d0, d1, freq="D") if d.dayofweek != 5]  # sobota zawsze pusta
+    parts, failed = [], []
+
+    def one(d):
+        try:
+            return d, _duka_day(instr, d), None
+        except Exception as e:
+            return d, None, e
+
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(batch) as ex:
+        for i in range(0, len(days), batch):
+            for d, a, err in ex.map(one, days[i:i + batch]):
+                if err is not None:
+                    failed.append(d)
+                elif a is not None:
+                    parts.append(a)
+            if i and i % 400 < batch:
+                print(f"    {instr}: {i}/{len(days)} dni, braki {len(failed)} [{time.time() - t0:.0f} s]", flush=True)
+            if i >= 40 and len(failed) >= i * 0.9:
+                raise RuntimeError(f"Dukascopy nie odpowiada ({len(failed)} z {i} dni nieudanych)")
+            time.sleep(pause)
+    if failed:  # druga próba, spokojnie i po kolei
+        print(f"    {instr}: ponawiam {len(failed)} dni", flush=True)
+        still = []
+        for d in failed:
+            dd, a, err = one(d)
+            if err is not None:
+                still.append(d)
+            elif a is not None:
                 parts.append(a)
-            if k % 500 == 0:
-                print(f"    {instr}: {k}/{len(days)} dni", flush=True)
+            time.sleep(2.0)
+        failed = still
     if not parts:
-        return np.zeros((0, 6))
+        return np.zeros((0, 6)), failed
     a = np.vstack(parts)
     # skala cen (punkty -> cena): dobór czynnika tak, żeby mediana mieściła się w oczekiwanym zakresie
     med = np.median(a[:, 4])
@@ -210,7 +262,7 @@ def fetch_dukascopy(instr, start_ms, workers=8):
         if lo <= med / f <= hi:
             break
     a[:, 1:5] /= f
-    return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5])
+    return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5]), failed
 
 
 # ----------------------------------------------------------------------------- aktualizacja
@@ -232,7 +284,24 @@ def update(sym, log=print):
             new = fetch_coinbase(sym, start_ms)
             used = "coinbase"
     else:
-        new = fetch_dukascopy(cfg["duka"], start_ms)
+        log(f"  {sym}: test dostępu Dukascopy: " + "; ".join(probe_dukascopy(cfg["duka"])))
+        mpath = os.path.join(C.DATA, f"{sym}_missing.json")
+        missing = [pd.Timestamp(x) for x in json.load(open(mpath))] if os.path.exists(mpath) else []
+        parts = []
+        if missing:
+            log(f"  {sym}: ponawiam {len(missing)} brakujących dni z poprzednich pobrań")
+            got, missing = fetch_dukascopy(cfg["duka"], None, days=missing)
+            if len(got):
+                parts.append(got)
+        got, failed = fetch_dukascopy(cfg["duka"], start_ms)
+        if len(got):
+            parts.append(got)
+        missing = sorted(set(missing) | set(failed))
+        with open(mpath, "w") as f:
+            json.dump([f"{d:%Y-%m-%d}" for d in missing], f)
+        if missing:
+            log(f"  {sym}: brakuje jeszcze {len(missing)} dni (ponowię przy następnej aktualizacji)")
+        new = np.vstack(parts) if parts else np.zeros((0, 6))
         used = "dukascopy"
     a = merge_save(sym, old, new) if len(new) else old
     log(f"  {sym}: +{len(new)} barów ({used}), razem {len(a)}, do {pd.Timestamp(a[-1, 0], unit='ms') if len(a) else '-'}"
@@ -267,13 +336,27 @@ def info():
     return out
 
 
+def write_manifest(failed=()):
+    man = dict(updated=pd.Timestamp.utcnow().isoformat(), markets=info(), failed=list(failed))
+    for sym in C.MARKETS:
+        mp = os.path.join(C.DATA, f"{sym}_missing.json")
+        if os.path.exists(mp) and man["markets"].get(sym):
+            man["markets"][sym]["missing_days"] = len(json.load(open(mp)))
+    with open(os.path.join(C.DATA, "manifest.json"), "w") as f:
+        json.dump(man, f, indent=1)
+    return man
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["update", "info"])
+    ap.add_argument("cmd", choices=["update", "info", "manifest"])
     ap.add_argument("--markets", nargs="*", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "info":
         print(json.dumps(info(), indent=1))
+        return
+    if a.cmd == "manifest":
+        print(json.dumps(write_manifest(), indent=1))
         return
     syms = a.markets or list(C.MARKETS)
     fails = []
@@ -283,10 +366,8 @@ def main(argv=None):
         except Exception as e:
             print(f"  {sym}: BŁĄD {type(e).__name__}: {e}", flush=True)
             fails.append(sym)
-    man = dict(updated=pd.Timestamp.utcnow().isoformat(), markets=info(), failed=fails)
-    with open(os.path.join(C.DATA, "manifest.json"), "w") as f:
-        json.dump(man, f, indent=1)
-    print(json.dumps(man, indent=1))
+    for sym in syms:
+        print(f"{sym}: {'BŁĄD' if sym in fails else 'ok'}")
     if len(fails) == len(syms):
         sys.exit(1)
 
