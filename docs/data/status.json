@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T18:39:49Z",
- "next_cycle": "2026-12-14T19:17:00Z",
+ "updated": "2026-12-14T19:30:20Z",
+ "next_cycle": "2026-12-14T20:17:00Z",
  "last_cycle": {
   "finished": "2026-12-14T18:39:49Z",
   "hypotheses": 6,
@@ -25,7 +25,7 @@
  },
  "started_at": "2026-12-14T16:42:27Z",
  "data": {
-  "updated": "2026-12-14T17:08:18.282517+00:00",
+  "updated": "2026-12-14T19:30:12.616383+00:00",
   "markets": {
    "BTCUSDT": {
     "bars": 979177,
@@ -55,10 +55,10 @@
     "missing_days": 0
    },
    "US100": {
-    "bars": 934006,
+    "bars": 934234,
     "first": "2013-04-22T00:00:00",
     "last": "2026-12-13T23:55:00",
-    "missing_days": 1
+    "missing_days": 0
    },
    "US500": {
     "bars": 914046,
@@ -67,10 +67,10 @@
     "missing_days": 0
    },
    "GER40": {
-    "bars": 675134,
+    "bars": 610311,
     "first": "2013-08-22T07:00:00",
     "last": "2026-12-13T23:55:00",
-    "missing_days": 0
+    "missing_days": 601
    }
   },
   "failed": []
