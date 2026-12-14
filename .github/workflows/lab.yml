@@ -15,6 +15,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PYTHONUNBUFFERED: "1"
+
 concurrency:
   group: laboratorium
   cancel-in-progress: false

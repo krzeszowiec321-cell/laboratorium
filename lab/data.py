@@ -12,7 +12,7 @@ Użycie:
   python -m lab.data update --markets XAUUSD US500
   python -m lab.data info
 """
-import argparse, concurrent.futures as cf, datetime as dt, io, json, lzma, os, struct, sys, time, urllib.request, zipfile
+import argparse, concurrent.futures as cf, datetime as dt, http.cookiejar, io, json, lzma, os, re, struct, sys, time, urllib.parse, urllib.request, zipfile
 import numpy as np, pandas as pd
 from . import config as C
 
@@ -265,6 +265,78 @@ def fetch_dukascopy(instr, start_ms, batch=4, pause=1.0, days=None):
     return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5]), failed
 
 
+# ----------------------------------------------------------------------------- HistData (historia złota i indeksów)
+HISTDATA = {"XAUUSD": "xauusd", "XAGUSD": "xagusd", "US500": "spxusd", "US100": "nsxusd", "GER40": "grxeur"}
+BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
+
+
+def _parse_histdata(txt):
+    """Linie 'YYYYMMDD HHMMSS;open;high;low;close;vol' w czasie EST bez zmiany czasu (UTC-5) -> tablica (ts UTC ms, o,h,l,c,v)."""
+    rows = [ln.split(";") for ln in txt.splitlines() if ln[:1].isdigit()]
+    if not rows:
+        return np.zeros((0, 6))
+    ts = pd.to_datetime([r[0] for r in rows], format="%Y%m%d %H%M%S") + pd.Timedelta(hours=5)
+    a = np.array([[float(x) for x in r[1:6]] for r in rows])
+    return np.column_stack([ts.values.astype("datetime64[ms]").astype(np.int64), a[:, :4], np.ones(len(a))])
+
+
+def fetch_histdata_period(pair, year, month=None):
+    """Jeden plik M1 z histdata.com (rok albo miesiąc bieżącego roku). Zwraca tablicę albo None."""
+    base = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/"
+    ref = base + (f"{pair}/{year}/{month}" if month else f"{pair}/{year}")
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    html = op.open(urllib.request.Request(ref, headers=BROWSER), timeout=60).read().decode("utf-8", "ignore")
+    tag = re.search(r'<input[^>]*id="tk"[^>]*>', html)
+    val = re.search(r'value="([^"]+)"', tag.group(0)) if tag else None
+    if not val:
+        return None
+    form = {"tk": val.group(1), "date": str(year), "datemonth": f"{year}{month:02d}" if month else str(year),
+            "platform": "ASCII", "timeframe": "M1", "fxpair": pair.upper()}
+    req = urllib.request.Request("https://www.histdata.com/get.php", data=urllib.parse.urlencode(form).encode(),
+                                 headers={**BROWSER, "Referer": ref, "Origin": "https://www.histdata.com",
+                                          "Content-Type": "application/x-www-form-urlencoded"})
+    raw = op.open(req, timeout=180).read()
+    if not raw or raw[:2] != b"PK":
+        return None
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    names = [n for n in z.namelist() if n.lower().endswith(".csv")]
+    return _parse_histdata(z.read(names[0]).decode("utf-8", "ignore")) if names else None
+
+
+def fetch_histdata(sym, start_ms, log=print):
+    """Cała dostępna historia od start_ms: pełne lata jako pliki roczne, bieżący rok miesiącami."""
+    pair = HISTDATA[sym]
+    now = pd.Timestamp.utcnow().tz_localize(None)
+    y0 = pd.Timestamp(start_ms, unit="ms").year
+    parts = []
+    for y in range(y0, now.year):
+        try:
+            a = fetch_histdata_period(pair, y)
+        except Exception as e:
+            a = None
+            log(f"    histdata {pair} {y}: {type(e).__name__}: {e}")
+        if a is not None and len(a):
+            parts.append(a)
+            log(f"    histdata {pair} {y}: {len(a)} min")
+        time.sleep(1.0)
+    for m in range(1, now.month + 1):
+        try:
+            a = fetch_histdata_period(pair, now.year, m)
+        except Exception as e:
+            a = None
+            log(f"    histdata {pair} {now.year}-{m:02d}: {type(e).__name__}: {e}")
+        if a is not None and len(a):
+            parts.append(a)
+            log(f"    histdata {pair} {now.year}-{m:02d}: {len(a)} min")
+        time.sleep(1.0)
+    if not parts:
+        return np.zeros((0, 6))
+    a = np.vstack(parts)
+    a = a[a[:, 0] >= start_ms]
+    return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5])
+
+
 # ----------------------------------------------------------------------------- aktualizacja
 def update(sym, log=print):
     cfg = C.MARKETS[sym]
@@ -284,25 +356,40 @@ def update(sym, log=print):
             new = fetch_coinbase(sym, start_ms)
             used = "coinbase"
     else:
+        budget = float(os.environ.get("LAB_DATA_BUDGET_MIN", "100")) * 60
+        deadline = t0 + budget
+        a_cur = old
+        used = "dukascopy"
+        if len(old) == 0 and sym in HISTDATA:
+            log(f"  {sym}: pierwsze pobranie z HistData (historia M1)")
+            hd = fetch_histdata(sym, start_ms, log)
+            if len(hd):
+                a_cur = merge_save(sym, a_cur, hd)
+                used = "histdata+dukascopy"
+                log(f"  {sym}: HistData {len(hd)} barów 5m, do {pd.Timestamp(a_cur[-1, 0], unit='ms')}")
         log(f"  {sym}: test dostępu Dukascopy: " + "; ".join(probe_dukascopy(cfg["duka"])))
         mpath = os.path.join(C.DATA, f"{sym}_missing.json")
         missing = [pd.Timestamp(x) for x in json.load(open(mpath))] if os.path.exists(mpath) else []
-        parts = []
-        if missing:
-            log(f"  {sym}: ponawiam {len(missing)} brakujących dni z poprzednich pobrań")
-            got, missing = fetch_dukascopy(cfg["duka"], None, days=missing)
+        s_ms = int(a_cur[-1, 0]) - 2 * C.DAY if len(a_cur) else start_ms
+        d0 = pd.Timestamp(s_ms, unit="ms").normalize()
+        d1 = pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=1)
+        todo = missing + [d for d in pd.date_range(d0, d1, freq="D") if d.dayofweek != 5]
+        failed_all, done_days = [], 0
+        for i in range(0, len(todo), 60):
+            if time.time() > deadline:
+                log(f"  {sym}: koniec budżetu czasu; zostało {len(todo) - i} dni na następną aktualizację")
+                break
+            got, failed = fetch_dukascopy(cfg["duka"], None, days=todo[i:i + 60])
+            failed_all += failed
+            done_days += len(todo[i:i + 60])
             if len(got):
-                parts.append(got)
-        got, failed = fetch_dukascopy(cfg["duka"], start_ms)
-        if len(got):
-            parts.append(got)
-        missing = sorted(set(missing) | set(failed))
-        with open(mpath, "w") as f:
-            json.dump([f"{d:%Y-%m-%d}" for d in missing], f)
-        if missing:
-            log(f"  {sym}: brakuje jeszcze {len(missing)} dni (ponowię przy następnej aktualizacji)")
-        new = np.vstack(parts) if parts else np.zeros((0, 6))
-        used = "dukascopy"
+                a_cur = merge_save(sym, a_cur, got)
+            with open(mpath, "w") as f:
+                json.dump(sorted({f"{d:%Y-%m-%d}" for d in failed_all}), f)
+            print(f"    {sym}: Dukascopy {done_days}/{len(todo)} dni, braki {len(failed_all)} [{time.time() - t0:.0f} s]", flush=True)
+        new = np.zeros((0, 6))
+        log(f"  {sym}: razem {len(a_cur)} barów, do {pd.Timestamp(a_cur[-1, 0], unit='ms') if len(a_cur) else '-'} ({used})")
+        return a_cur
     a = merge_save(sym, old, new) if len(new) else old
     log(f"  {sym}: +{len(new)} barów ({used}), razem {len(a)}, do {pd.Timestamp(a[-1, 0], unit='ms') if len(a) else '-'}"
         f" [{time.time() - t0:.0f} s]")

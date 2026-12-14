@@ -162,7 +162,8 @@ def donchian_ens(df, m=3):
 
 
 @block("obv_cross", "entry", {"n": [20, 50]},
-       "On-Balance Volume: OBV przecina swoją średnią EMA(n) od dołu (short: od góry).", tags=("wolumen", "momentum"))
+       "On-Balance Volume: OBV przecina swoją średnią EMA(n) od dołu (short: od góry).", tags=("wolumen", "momentum"),
+       groups=("crypto",))
 def obv_cross(df, n=20):
     x = I2.obv(df.c.values, df.v.values)
     e = I.ema(x, n)
@@ -171,7 +172,7 @@ def obv_cross(df, n=20):
 
 @block("mfi_revert", "entry", {"n": [14], "lo": [20, 30]},
        "Money Flow Index: MFI(n) wraca powyżej progu lo ze strefy wyprzedania (short: spada poniżej 100-lo ze strefy "
-       "wykupienia).", tags=("wolumen", "rewersja"))
+       "wykupienia).", tags=("wolumen", "rewersja"), groups=("crypto",))
 def mfi_revert(df, n=14, lo=20):
     x = I2.mfi(df, n)
     return _cross_up(x, lo), _cross_dn(x, 100 - lo)
