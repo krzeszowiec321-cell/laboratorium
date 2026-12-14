@@ -1,0 +1,33 @@
+name: Testy klocków (przy każdej zmianie kodu)
+
+on:
+  push:
+    paths: ["lab/**", "tests/**"]
+  pull_request:
+    paths: ["lab/**", "tests/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Dane BTC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          gh release download dane -p 'BTCUSDT_5m.npy' -D data --clobber || echo "Brak danych — testy zostaną pominięte."
+      - name: Hipotezy w kolejce są poprawne
+        run: python -c "from lab import spec; s, e = spec.load_queue(); print(len(s), 'hipotez'); [print('BŁĄD', p, m) for p, m in e]; raise SystemExit(1 if e else 0)"
+      - name: Testy
+        run: python -m pytest -q tests

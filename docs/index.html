@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorium strategii — panel</title>
+<meta name="description" content="Na żywo: co sprawdza laboratorium strategii, co znalazło i co odrzuciło.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- Kroje: Poltawski Nowy (nagłówki, notatki) i Signika (interfejs, liczby). Wersje przypięte. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/poltawski-nowy@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/poltawski-nowy@5.3.1/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/signika@5.3.1/index.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<div class="page">
+  <div class="side">
+    <div class="side-in">
+      <header class="masthead">
+        <h1 class="brand"><a href="#teraz">Laboratorium strategii</a></h1>
+        <p class="mini" id="mini-status"><span class="mini-dot" aria-hidden="true"></span><span class="mini-text">Wczytuję…</span></p>
+      </header>
+      <nav class="toc" aria-label="Spis treści">
+        <ul>
+          <li><a href="#teraz">Teraz</a></li>
+          <li><a href="#znaleziska">Znaleziska <span class="cnt" data-cnt="lb"></span></a></li>
+          <li><a href="#zdarzenia">Dziennik <span class="cnt" data-cnt="feed"></span></a></li>
+          <li><a href="#historia">Historia <span class="cnt" data-cnt="runs"></span></a></li>
+          <li><a href="#kolejka">Kolejka <span class="cnt" data-cnt="queue"></span></a></li>
+          <li><a href="#cmentarz">Cmentarz <span class="cnt" data-cnt="dead"></span></a></li>
+          <li><a href="#notatki">Notatki AI <span class="cnt" data-cnt="digest"></span></a></li>
+          <li><a href="#finalisci">Finaliści <span class="cnt" data-cnt="fin"></span></a></li>
+          <li><a href="#portfel">Portfel</a></li>
+          <li><a href="#jak">Jak to działa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="content" id="tresc" tabindex="-1">
+    <div class="alerts" id="alerts" role="status" aria-live="polite"></div>
+
+    <section class="sec sec-now" id="teraz" aria-labelledby="h-teraz">
+      <div id="now">
+        <h2 class="hero-state" id="h-teraz">Wczytuję dane laboratorium…</h2>
+      </div>
+    </section>
+
+    <section class="sec" id="znaleziska" aria-labelledby="h-znaleziska">
+      <h2 id="h-znaleziska">Co znalazło laboratorium</h2>
+      <p class="dek">Najlepsze wyniki z testów na danych historycznych do końca 2024&nbsp;r. Warianty jednego pomysłu (ten sam rynek, interwał i sygnał wejścia) są zebrane razem.</p>
+      <div id="lb"></div>
+    </section>
+
+    <section class="sec" id="zdarzenia" aria-labelledby="h-zdarzenia">
+      <h2 id="h-zdarzenia">Dziennik zdarzeń</h2>
+      <p class="dek">Co laboratorium robiło, od najnowszych wpisów. Godziny są w&nbsp;Twoim czasie lokalnym.</p>
+      <div id="feed"></div>
+    </section>
+
+    <section class="sec" id="historia" aria-labelledby="h-historia">
+      <h2 id="h-historia">Historia testów</h2>
+      <p class="dek">Każdy test jednej hipotezy na jednym rynku i interwale, z&nbsp;powodem werdyktu.</p>
+      <div id="history"></div>
+    </section>
+
+    <section class="sec" id="kolejka" aria-labelledby="h-kolejka">
+      <h2 id="h-kolejka">Kolejka: co będzie sprawdzane</h2>
+      <p class="dek">Hipotezy czekające na test, w kolejności. Gdy kolejka się skończy, generator sam losuje nowe połączenia klocków, więc laboratorium nie stoi.</p>
+      <div id="queue"></div>
+    </section>
+
+    <section class="sec" id="cmentarz" aria-labelledby="h-cmentarz">
+      <h2 id="h-cmentarz">Cmentarz pomysłów</h2>
+      <p class="dek">Pomysły, które odpadły, i&nbsp;klocki, z&nbsp;których laboratorium składa strategie. Odrzucenie to normalny wynik: chroni przed graniem na przypadkowych wynikach.</p>
+      <div id="cemetery"></div>
+    </section>
+
+    <section class="sec" id="notatki" aria-labelledby="h-notatki">
+      <h2 id="h-notatki">Notatki agentów AI</h2>
+      <p class="dek">Raz dziennie agenci AI podsumowują pracę laboratorium własnymi słowami.</p>
+      <div id="digest"></div>
+    </section>
+
+    <section class="sec" id="finalisci" aria-labelledby="h-finalisci">
+      <h2 id="h-finalisci">Finaliści: HOLDOUT i&nbsp;test w&nbsp;przód</h2>
+      <p class="dek">Najlepsi kandydaci przechodzą jeden test na zablokowanych danych od 2025&nbsp;r. (HOLDOUT), a&nbsp;potem test w&nbsp;przód na nowych danych, bez prawdziwych pieniędzy.</p>
+      <div id="finalists"></div>
+    </section>
+
+    <section class="sec" id="portfel" aria-labelledby="h-portfel">
+      <h2 id="h-portfel">Portfel: szacunek łączny</h2>
+      <p class="dek">Jak mogłyby działać razem najlepsze strategie, które mało od siebie zależą.</p>
+      <div id="portfolio"></div>
+    </section>
+
+    <section class="sec sec-how" id="jak" aria-labelledby="h-jak">
+      <h2 id="h-jak">Jak to działa</h2>
+
+      <div class="how-grid">
+        <div class="how-block">
+          <h3>Trzy okresy danych</h3>
+          <p>Historia każdego rynku jest podzielona na stałe, z&nbsp;góry ustalone części. Nie przesuwamy ich pod wyniki.</p>
+          <ol class="periods" aria-label="Okresy danych">
+            <li class="p-train"><b>TRAIN</b><span id="how-train">do 2020&nbsp;r.</span><small>tu szukamy ustawień</small></li>
+            <li class="p-valid"><b>VALID</b><span id="how-valid">2021–2024</span><small>sprawdzian: czy działa też po 2020&nbsp;r.</small></li>
+            <li class="p-hold"><b>HOLDOUT</b><span id="how-hold">od 2025&nbsp;r.</span><small>zablokowany; jeden test na finalistę</small></li>
+          </ol>
+          <p>Wykresy w&nbsp;znaleziskach nigdy nie pokazują danych od 2025&nbsp;r. Te lata widzi tylko jednorazowy test finalisty, żeby ocena była uczciwa.</p>
+        </div>
+
+        <div class="how-block">
+          <h3>Co znaczy R</h3>
+          <p><b>1R to kwota, którą ryzykujesz w&nbsp;jednej transakcji</b>, czyli ile stracisz, gdy zadziała stop loss.</p>
+          <p>Jeśli ryzykujesz 100&nbsp;zł na transakcję, to wynik +0,30&nbsp;R na transakcję znaczy średnio +30&nbsp;zł na każdej transakcji, już po prowizjach i&nbsp;poślizgu. Przy ryzyku 1% kapitału +0,30&nbsp;R to średnio +0,3% kapitału na transakcję.</p>
+        </div>
+
+        <div class="how-block">
+          <h3>Werdykty</h3>
+          <ul class="verdict-ladder" id="how-verdicts"></ul>
+        </div>
+
+        <div class="how-block">
+          <h3>Jedenaście kryteriów</h3>
+          <p>Każdy wynik przechodzi te same testy. W&nbsp;znaleziskach to 11 kratek: <span class="tick-demo ok" aria-hidden="true"></span> zaliczone, <span class="tick-demo no" aria-hidden="true"></span> niezaliczone, <span class="tick-demo na" aria-hidden="true"></span> nie sprawdzano, bo pomysł odpadł wcześniej.</p>
+          <ol class="crit-list" id="how-crit"></ol>
+        </div>
+
+        <div class="how-block">
+          <h3>Dlaczego większość pomysłów odpada</h3>
+          <ul class="plain">
+            <li><b>Koszty zjadają małe przewagi.</b> Prowizja i poślizg płacone przy każdej transakcji zamieniają wiele ładnie wyglądających pomysłów w&nbsp;stratę.</li>
+            <li><b>Przypadek udaje przewagę.</b> Gdy sprawdza się setki ustawień, część z&nbsp;nich zawsze wygląda świetnie przez czysty traf. Dlatego są plateau, PBO, losowe wejścia i&nbsp;poprawka na liczbę prób.</li>
+            <li><b>Rynki się zmieniają.</b> To, co działało do 2020&nbsp;r., często przestaje działać w&nbsp;latach 2021–2024.</li>
+            <li><b>Tak ma być.</b> Laboratorium jest sitem: lepiej odrzucić dobry pomysł, niż przepuścić przypadkowy.</li>
+          </ul>
+        </div>
+
+        <div class="how-block how-warn">
+          <h3>To nie jest porada inwestycyjna</h3>
+          <p>Wszystkie liczby pochodzą z&nbsp;testów na danych historycznych. Szacunki miesięczne są liczone w&nbsp;próbie i&nbsp;nie są prognozą. Przyszłe wyniki mogą być zupełnie inne, łącznie ze stratą kapitału. Decyzje o&nbsp;handlu podejmujesz sam.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot" id="foot">
+      <p id="foot-fetch">Panel wczytuje pliki z&nbsp;katalogu <code>data/</code> i&nbsp;odświeża się sam co 5&nbsp;minut.</p>
+      <p>To nie jest porada inwestycyjna.</p>
+    </footer>
+  </main>
+</div>
+
+<noscript><p class="noscript">Panel potrzebuje włączonego JavaScriptu, żeby wczytać dane laboratorium.</p></noscript>
+</body>
+</html>

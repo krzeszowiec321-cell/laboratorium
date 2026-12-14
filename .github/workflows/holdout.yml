@@ -1,0 +1,54 @@
+name: HOLDOUT — ręczny test finalisty (raz na strategię)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run_id finalisty, np. u01_wstegi_hts|GER40|1h — albo WSZYSTKIE (wszyscy zgłoszeni w finalists/)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratorium
+  cancel-in-progress: false
+
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Dane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          gh release download dane -p '*.npy' -D data --clobber
+      - name: HOLDOUT
+        env:
+          LAB_HOLDOUT: "1"
+          RUN_ID: ${{ github.event.inputs.run_id }}
+        run: |
+          if [ "$RUN_ID" = "WSZYSTKIE" ]; then python -m lab.holdout --all-proposed
+          else python -m lab.holdout --run-id "$RUN_ID"; fi
+          python -m lab.shadow
+          python -m lab.report
+      - name: Zapisz
+        run: |
+          git config user.name "laboratorium-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results docs/data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "HOLDOUT: ${{ github.event.inputs.run_id }}"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs && git push -q && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

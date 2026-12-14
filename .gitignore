@@ -1,0 +1,6 @@
+data/
+lab/_sim.so
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp

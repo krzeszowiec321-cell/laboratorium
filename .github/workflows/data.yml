@@ -1,0 +1,68 @@
+name: Dane — codzienna aktualizacja i test w przód
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+    inputs:
+      markets:
+        description: "Rynki oddzielone spacją (puste = wszystkie)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratorium
+  cancel-in-progress: false
+
+jobs:
+  dane:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Poprzednie dane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          gh release view dane >/dev/null 2>&1 || gh release create dane --title "Dane rynkowe" \
+            --notes "Bary 5m dla laboratorium (krypto: Binance/Coinbase, złoto i indeksy: Dukascopy). Aktualizowane codziennie."
+          gh release download dane -p '*.npy' -D data --clobber || true
+
+      - name: Aktualizacja
+        run: python -m lab.data update ${{ github.event.inputs.markets && format('--markets {0}', github.event.inputs.markets) || '' }}
+
+      - name: Wyślij dane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload dane data/*.npy data/manifest.json --clobber
+
+      - name: Test zgodności silnika
+        run: python -m pytest -q tests/test_sim.py
+
+      - name: Test w przód (finaliści)
+        env:
+          LAB_HOLDOUT: "1"
+        run: python -m lab.shadow
+
+      - name: Zapisz
+        run: |
+          python -m lab.report
+          git config user.name "laboratorium-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results docs/data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Dane $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs && git push -q && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

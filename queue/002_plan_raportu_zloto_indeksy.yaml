@@ -1,0 +1,50 @@
+# Hipotezy z planu testów raportu (26.11.2026) — złoto i indeksy.
+- id: r09_nr7_zloto_trend
+  title: Wybicie NR7 na złocie z filtrem wolnego trendu — XAUUSD 1D
+  author: koordynator
+  source: raport 26.11, plan testów nr 9 i filtr wolnego trendu (Bartsch i in.)
+  priority: 2
+  markets: [XAUUSD]
+  tfs: [D]
+  side: both
+  entry: {block: nr_breakout, params: {n: [5, 7, 10]}}
+  filters:
+    - {block: sma_slope, params: {n: [100, 200, 250], k: [20]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3, 5]}
+
+- id: r03_przelom_miesiaca_indeksy
+  title: Przełom miesiąca (wejście k dni przed końcem, wyjście po czasie) — US500 i US100 1D
+  author: koordynator
+  source: raport 26.11, plan testów nr 3 (wersja bez danych o obligacjach)
+  priority: 2
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  entry: {block: turn_of_month, params: {k: [1, 2, 3, 4]}}
+  exit: {sl_pct: [0.03, 0.05], tp_r: [0], trail_atr: [0], hold: [3, 5, 7]}
+
+- id: r05_spadki_blisko_szczytu
+  title: Kupowanie spadków blisko szczytu 52-tygodniowego (IBS) — US500 i US100 1D
+  author: koordynator
+  source: raport 26.11, plan testów nr 5 (bliskość szczytu 52-tyg.)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  entry: {block: ibs_revert, params: {th: [0.1, 0.2, 0.3]}}
+  filters:
+    - {block: near_high, params: {n: [250], pct: [0.05, 0.10, 0.20]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [3, 5, 10]}
+
+- id: r05b_connors_rsi2_indeksy
+  title: Connors RSI(2) nad SMA(200), wyjście na odbiciu — US500 i US100 1D
+  author: koordynator
+  source: klasyka (Connors) jako punkt odniesienia dla kupowania spadków
+  priority: 3
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  entry: {block: rsi_revert, params: {n: [2], lo: [5, 10, 15]}}
+  filters:
+    - {block: trend_sma, params: {n: [150, 200]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [5, 10], signal: {block: rsi_exit, params: {n: [2], th: [60, 70]}}}

@@ -1,0 +1,221 @@
+"""Generator hipotez: gdy w kolejce nie ma nic od ludzi ani agentów, tworzy nową hipotezę sam.
+
+Tryby:
+- losowa   — nowe połączenie klocków (wejście + 0-1 filtr + styl wyjścia), preferuje klocki i rynki sprawdzane rzadziej
+- mutacja  — wariant obiecującej hipotezy z rankingu (inny filtr, inne wyjście, sąsiedni interwał, druga strona)
+- transfer — najlepsza hipoteza na innym rynku albo interwale (czy pomysł działa poza miejscem, gdzie go znaleziono)
+
+Wygenerowane hipotezy są dopisywane do queue/auto/RRRR-MM.jsonl (jedna linia = jedna hipoteza), więc wszystko jest jawne.
+"""
+import copy, datetime as dt, json, os
+import numpy as np
+from . import config as C, engine as E, spec as SP, store
+from .blocks import by_kind
+
+MAX_MUTATIONS = 3   # ile wariantów generator robi z jednego przebiegu (resztę zostawia agentom)
+MAX_TRANSFERS = 3   # ile przeniesień na inne rynki z jednego przebiegu
+
+EXIT_STYLES = {
+    "trend":    {"sl_atr": [2.0, 3.0, 4.0], "tp_r": [0], "trail_atr": [0, 3, 5], "hold": [0]},
+    "cel":      {"sl_atr": [1.5, 2.5], "tp_r": [1.5, 3.0], "trail_atr": [0], "hold": [0]},
+    "czas":     {"sl_atr": [2.0, 3.0], "tp_r": [0], "trail_atr": [0], "hold": [5, 10, 20]},
+    "mieszane": {"sl_atr": [1.5, 2.5, 4.0], "tp_r": [0, 2, 4], "trail_atr": [0, 3], "hold": [0]},
+    "stan":     {"sl_atr": [2.0, 4.0], "tp_r": [0], "trail_atr": [0, 4], "hold": [0]},
+}
+
+
+def _rng():
+    return np.random.default_rng(int(dt.datetime.now().timestamp() * 1000) % (2**32))
+
+
+def _w(xs):
+    xs = np.asarray(xs, float)
+    return xs / xs.sum()
+
+
+def _markets():
+    return [m for m in C.MAIN if E.available(m)]
+
+
+def _exit_for(b, rng):
+    if b.mode == "state":
+        return copy.deepcopy(EXIT_STYLES["stan"]), "stan"
+    if "rewersja" in b.tags:
+        style = rng.choice(["czas", "cel", "mieszane"], p=[0.45, 0.35, 0.2])
+    elif set(b.tags) & {"trend", "wybicie", "momentum"}:
+        style = rng.choice(["trend", "mieszane", "cel"], p=[0.5, 0.35, 0.15])
+    else:
+        style = rng.choice(list(EXIT_STYLES)[:4])
+    ex = copy.deepcopy(EXIT_STYLES[str(style)])
+    if "rewersja" in b.tags and rng.random() < 0.35:
+        xb = [x for x in by_kind("exit").values() if x.name in ("rsi_exit", "revert_exit", "ma_exit")]
+        if xb:
+            ex["signal"] = {"block": xb[int(rng.integers(len(xb)))].name}
+    return ex, str(style)
+
+
+def _tf_ok(b, tf):
+    return tf in b.tfs
+
+
+def random_spec(lg, rng):
+    mk = _markets()
+    if not mk:
+        return None
+    runs_m = lg.get("by_market", {})
+    sym = mk[int(rng.choice(len(mk), p=_w([1 / np.sqrt(1 + runs_m.get(m, {}).get("runs", 0)) for m in mk])))]
+    grp = C.MARKETS[sym]["group"]
+    ents = [b for b in by_kind("entry").values() if b.auto and grp in b.groups]
+    if not ents:
+        return None
+    w = [1 / np.sqrt(1 + lg["by_block"].get(b.name, {}).get("runs", 0)) for b in ents]
+    eb = ents[int(rng.choice(len(ents), p=_w(w)))]
+    tfs = [t for t in C.TFS if _tf_ok(eb, C.tf_key(t))]
+    tf = tfs[int(rng.integers(len(tfs)))]
+    if eb.sides == ("long",):
+        side = "long"
+    elif grp in ("crypto", "index"):
+        side = "long" if rng.random() < 0.45 else "both"
+    else:
+        side = "both"
+    filters = []
+    if rng.random() < 0.6:
+        fl = [f for f in by_kind("filter").values() if f.auto and grp in f.groups and _tf_ok(f, C.tf_key(tf))
+              and not (set(f.needs) and not all(os.path.exists(os.path.join(C.DATA, f"{sym}_{n}.npy")) for n in f.needs))]
+        if fl:
+            fw = [1 / np.sqrt(1 + lg["by_block"].get(f.name, {}).get("runs", 0)) for f in fl]
+            filters.append({"block": fl[int(rng.choice(len(fl), p=_w(fw)))].name})
+    ex, style = _exit_for(eb, rng)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    fnames = "+".join(f["block"] for f in filters)
+    s = dict(id=f"g{stamp}_{eb.name}_{sym}_{C.tf_label(tf)}", author="generator",
+             title=f"{eb.name}{' + ' + fnames if fnames else ''} na {sym} {C.tf_label(tf)} (wyjście: {style})",
+             source="generator: losowe połączenie klocków", priority=9, markets=[sym], tfs=[tf], side=side,
+             entry={"block": eb.name}, filters=filters, exit=ex, mode="losowa")
+    return s
+
+
+def _short(title, n=70):
+    """Tytuł bazowy bez narastających prefiksów i dopisków mutacji."""
+    t = title
+    for pre in ("Wariant: ", "Transfer: "):
+        while t.startswith(pre):
+            t = t[len(pre):]
+    t = t.split(" — ")[0].split(" → ")[0]
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+def _find(spec_id):
+    specs, _ = SP.load_queue()
+    for s in specs:
+        if s["id"] == spec_id:
+            return s
+    return None
+
+
+def _raw_from(s):
+    r = {k: copy.deepcopy(v) for k, v in s.items() if not k.startswith("_")}
+    return r
+
+
+def mutate_spec(lg, rng):
+    used = lg.setdefault("mutated", {})
+    lb = [r for r in store.leaderboard() if r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca", "słaba")
+          and used.get(r["run_id"], 0) < MAX_MUTATIONS]
+    if not lb:
+        return None
+    w = [{"mocny kandydat": 4, "kandydat": 3, "obiecująca": 2, "słaba": 1}[r["verdict"]] for r in lb]
+    base = lb[int(rng.choice(len(lb), p=_w(w)))]
+    s0 = _find(base["spec_id"])
+    if s0 is None or "custom" in s0:
+        return None
+    s = _raw_from(s0)
+    s["markets"], s["tfs"] = [base["market"]], [{"1h": 60, "4h": 240, "1D": "D"}[base["tf"]]]
+    kind = str(rng.choice(["filtr", "wyjscie", "interwal", "strona"], p=[0.4, 0.3, 0.2, 0.1]))
+    grp = C.MARKETS[base["market"]]["group"]
+    tfk = s["tfs"][0]
+    if kind == "filtr":
+        fl = [f for f in by_kind("filter").values() if f.auto and grp in f.groups and _tf_ok(f, tfk) and not f.needs
+              and f.name not in [x["block"] for x in s.get("filters", [])]]
+        if not fl:
+            return None
+        s["filters"] = [{"block": fl[int(rng.integers(len(fl)))].name}]
+        what = f"filtr {s['filters'][0]['block']}"
+    elif kind == "wyjscie":
+        eb = by_kind("entry")[s["entry"]["block"]]
+        s["exit"], style = _exit_for(eb, rng)
+        what = f"wyjście {style}"
+    elif kind == "interwal":
+        eb = by_kind("entry")[s["entry"]["block"]]
+        opts = [t for t in C.TFS if C.tf_key(t) != tfk and _tf_ok(eb, C.tf_key(t))]
+        if not opts:
+            return None
+        s["tfs"] = [opts[int(rng.integers(len(opts)))]]
+        what = f"interwał {C.tf_label(s['tfs'][0])}"
+    else:
+        eb = by_kind("entry")[s["entry"]["block"]]
+        if eb.sides == ("long",):
+            return None
+        s["side"] = "both" if s["side"] != "both" else "long"
+        what = f"strona {s['side']}"
+    used[base["run_id"]] = used.get(base["run_id"], 0) + 1
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    s.update(id=f"m{stamp}_{s['entry']['block']}_{base['market']}_{C.tf_label(s['tfs'][0])}", author="generator",
+             priority=9, mode="mutacja",
+             title=f"Wariant: {_short(base['title'])} — {what}", source=f"mutacja {base['run_id']}")
+    return s
+
+
+def transfer_spec(lg, rng):
+    used = lg.setdefault("transferred", {})
+    lb = [r for r in store.leaderboard() if r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca")
+          and used.get(r["run_id"], 0) < MAX_TRANSFERS]
+    if not lb:
+        return None
+    base = lb[int(rng.integers(len(lb)))]
+    s0 = _find(base["spec_id"])
+    if s0 is None:
+        return None
+    s = _raw_from(s0)
+    mk = [m for m in C.MARKETS if E.available(m) and m != base["market"]]
+    if not mk:
+        return None
+    sym = mk[int(rng.integers(len(mk)))]
+    tfk = {"1h": 60, "4h": 240, "1D": "D"}.get(base["tf"], 240)
+    s["markets"], s["tfs"] = [sym], [tfk]
+    used[base["run_id"]] = used.get(base["run_id"], 0) + 1
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    blk = s["custom"]["module"] if "custom" in s else s["entry"]["block"]
+    s.update(id=f"t{stamp}_{blk}_{sym}_{C.tf_label(tfk)}", author="generator", priority=9, mode="transfer",
+             title=f"Transfer: {_short(base['title'])} → {sym}", source=f"transfer {base['run_id']}")
+    return s
+
+
+def make(lg, max_tries=40):
+    rng = _rng()
+    lb = store.leaderboard()
+    has_prom = any(r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca") for r in lb)
+    has_any = any(r.get("verdict") == "słaba" for r in lb) or has_prom
+    p = [0.5, 0.3 if has_any else 0.0, 0.2 if has_prom else 0.0]
+    modes = ["losowa", "mutacja", "transfer"]
+    for _ in range(max_tries):
+        mode = modes[int(rng.choice(3, p=_w(p)))]
+        raw = {"losowa": random_spec, "mutacja": mutate_spec, "transfer": transfer_spec}[mode](lg, rng)
+        if raw is None:
+            continue
+        try:
+            s = SP.normalize(raw)
+        except Exception:
+            continue
+        hs = [SP.structure_hash(s, m, t) for m in s["markets"] for t in s["tfs"]]
+        if all(h in lg["struct_hashes"] for h in hs):
+            continue
+        month = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
+        path = os.path.join(C.QUEUE, "auto", f"{month}.jsonl")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(raw, ensure_ascii=False, default=str) + "\n")
+        s["_path"] = os.path.relpath(path, C.ROOT)
+        store.log("generator", f"Generator ({mode}): {s['title']}", spec_id=s["id"])
+        return s
+    return None

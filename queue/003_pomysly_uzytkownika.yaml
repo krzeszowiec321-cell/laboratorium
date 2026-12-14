@@ -1,0 +1,31 @@
+# Pomysły z rozmów z użytkownikiem.
+- id: u01_wstegi_hts
+  title: Wstęgi HTS (SMMA 33/144 z high/low) — tylko w kierunku trendu
+  author: uzytkownik
+  source: kanał YouTube Zsuirad Ńezrok (metoda HTS), rozmowa 12.2026
+  priority: 2
+  markets: [GER40, BTCUSDT, US100, XAUUSD]
+  tfs: [60, 240]
+  side: both
+  entry: {block: smma_bands, params: {fast: [21, 33, 55], slow: [144, 233]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 2, 3], trail_atr: [0, 3]}
+
+- id: u02_trend_wielorynkowy
+  title: Trend Donchiana (stan, stop w środku kanału) na wszystkich rynkach — 4h i 1D
+  author: koordynator
+  source: wcześniejsze badania (Donchian przeszedł na krypto), sprawdzenie na innych rynkach
+  priority: 4
+  markets: [BTCUSDT, ETHUSDT, XAUUSD, US100, US500]
+  tfs: [240, D]
+  side: long
+  entry: {block: donchian_trend, params: {n: [20, 55, 100, 200]}}
+
+- id: u03_tsmom_wolne
+  title: Wolne momentum (stan long przy dodatnim zwrocie z n dni) — złoto, indeksy, BTC 1D
+  author: koordynator
+  source: raport 26.11 (24-miesięczne momentum złota; TSMOM)
+  priority: 4
+  markets: [XAUUSD, US500, US100, BTCUSDT]
+  tfs: [D]
+  side: long
+  entry: {block: tsmom, params: {n: [50, 100, 200, 400]}}

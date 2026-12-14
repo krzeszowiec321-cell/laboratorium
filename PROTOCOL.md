@@ -1,0 +1,54 @@
+# Protokół laboratorium (ustalony 2026-12-14, przed uruchomieniem)
+
+Zasady obowiązują silnik, generator i wszystkich agentów. Zmiana progu albo okresu to nowa wersja protokołu z datą. Nie wolno zmieniać jej po obejrzeniu wyników konkretnej hipotezy.
+
+## Dane i wykonanie
+
+- Bary bazowe 5m (bid). Krypto z Binance (zapasowo Coinbase), złoto i indeksy z Dukascopy. Ask to bid plus model spreadu (`lab/config.py`).
+- Sygnał na zamknięciu baru strategii (1h, 4h, 1D), wykonanie na otwarciu następnego baru 5m. SL, TP i trailing sprawdzane na 5m. SL i TP w tym samym barze 5m to SL.
+- Wynik w R: 1R to ryzyko transakcji (odległość od wejścia z kosztami do SL), finansowanie odejmowane za każdą dobę.
+- Koszty bazowe: krypto taker 0,02% + poślizg 0,005% na stronę, TP jako maker 0%, funding long 0,03%/dobę. CFD: spread, poślizg i finansowanie wg `config.MARKETS`.
+- Świeca dzienna: krypto UTC, złoto doba FX do 16:55 NY, US100/US500 sesja 9:30–15:55 NY, GER40 9:00–17:25 Frankfurt.
+
+## Okresy
+
+TRAIN do 2020-12-31, VALID 2021–2024, HOLDOUT od 2025-01-01. HOLDOUT jest ucinany przy wczytaniu danych. `allow_holdout=True` działa tylko ze zmienną `LAB_HOLDOUT=1`, którą mają wyłącznie workflow HOLDOUT i codzienny test w przód finalistów.
+
+## Hipoteza
+
+Struktura (wejście, filtry, wyjścia) plus siatka parametrów. Maks. 200 zestawów: większa siatka jest losowo próbkowana. Do 5 najlepszych zestawów dochodzą ich sąsiedzi (plateau). Każdy przebieg (hipoteza × rynek × interwał) trafia do rejestru prób (`results/ledger.json`). Nic nie jest kasowane.
+
+## Kryteria
+
+| | Kryterium | Próg |
+|---|---|---|
+| c1 | liczba transakcji | TRAIN ≥ 60 i VALID ≥ 30 (1D: 25 i 20, bo TRAIN krypto to tylko 3,3 roku) |
+| c2 | R/transakcję | ≥ 0,05 w TRAIN i w VALID |
+| c3 | lata na plusie | ≥ 60% lat TRAIN+VALID |
+| c4 | plateau | mediana sąsiednich zestawów > 0 i ≥ 60% sąsiadów na plusie (krypto 70%) |
+| c5 | koszty ×2 | R/transakcję > 0 w TRAIN i VALID przy podwójnych kosztach i finansowaniu |
+| c6 | niezależność | rynek kontrolny na plusie przy ≥ 30 transakcjach (1D: 20); bez danych kontrolnych: 4/4 podokresy na plusie |
+| c7 | PBO | ≤ 0,3 (CSCV, 10 bloków, cała rodzina na rynku i interwale) |
+| c8 | istotność | t ≥ 2 (TRAIN+VALID) i VALID ≥ 8 R/rok (1D: 4 R/rok) |
+| c9 | losowe wejścia | p ≤ 0,05 (300 symulacji, ta sama strona, czas trzymania i ryzyko) |
+| c10 | koszty MEXC | R/transakcję > 0 w TRAIN i VALID przy takerze 0,04% |
+| c11 | deflowany Sharpe | ≥ 0,95 przy liczbie prób = wszystkie przebiegi w laboratorium |
+
+Rynki kontrolne: BTC ↔ ETH, SOL; złoto ↔ srebro; US100, US500 ↔ GER40.
+
+## Pogłębione testy kandydatów (automatyczne)
+
+Opóźnienie wejścia o 1 bar, przesunięcie siatki barów o pół interwału, walk-forward wyboru parametrów (co rok najlepszy zestaw z przeszłości handluje kolejny rok). Agent wieczorny proponuje finalistę tylko wtedy, gdy wszystkie trzy wypadły dodatnio.
+
+## Finaliści i HOLDOUT
+
+- Maks. 2 nowe propozycje tygodniowo. Każda zjada czysty okres, więc wybieramy oszczędnie.
+- Finalista nie może być prawie kopią innego (ten sam rynek, interwał i wejście albo korelacja dziennego R > 0,7).
+- HOLDOUT uruchamia człowiek, raz na strategię (odcisk struktury i parametrów).
+- Zaliczenie: ≥ 10 transakcji, R/transakcję przy kosztach MEXC > 0, t ≥ 1,0. Zaliczony finalista przechodzi do testu w przód na danych po dacie zamrożenia. Dopiero ten test decyduje o dodaniu do bota, po decyzji człowieka.
+
+## Uczciwość
+
+- Szacunki miesięczne (ryzyko dobrane do obsunięcia 20%) są liczone w próbie. Ranking wybierany jest spośród tysięcy prób, więc przyszły wynik będzie zwykle wyraźnie gorszy. Panel zawsze to zaznacza.
+- Raportujemy także porażki. Cmentarz klocków i powody odrzucenia są publiczne.
+- Błąd w silniku albo w klocku zgłaszamy i poprawiamy. Wyniki sprzed poprawki oznaczamy, a nie kasujemy.
