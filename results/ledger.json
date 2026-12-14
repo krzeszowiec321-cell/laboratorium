@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 228,
- "runs": 9,
- "hypotheses": 6,
+ "configs": 570,
+ "runs": 15,
+ "hypotheses": 12,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -61,6 +61,60 @@
    "best_verdict": "odrzucona",
    "title": "donchian_ens + near_high na BTCUSDT 1D (wyjście: stan)",
    "author": "generator"
+  },
+  "g20261214165442_hma_turn_ETHUSDT_1h": {
+   "at": "2026-12-14T16:54:46Z",
+   "runs": [
+    "g20261214165442_hma_turn_ETHUSDT_1h|ETHUSDT|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "hma_turn + er_trend na ETHUSDT 1h (wyjście: mieszane)",
+   "author": "generator"
+  },
+  "g20261214165446_stoch_cross_BTCUSDT_1h": {
+   "at": "2026-12-14T16:54:47Z",
+   "runs": [
+    "g20261214165446_stoch_cross_BTCUSDT_1h|BTCUSDT|1h"
+   ],
+   "best_verdict": "słaba",
+   "title": "stoch_cross + trend_htf na BTCUSDT 1h (wyjście: cel)",
+   "author": "generator"
+  },
+  "g20261214165447_ema_pullback_BTCUSDT_1h": {
+   "at": "2026-12-14T16:54:48Z",
+   "runs": [
+    "g20261214165447_ema_pullback_BTCUSDT_1h|BTCUSDT|1h"
+   ],
+   "best_verdict": "mocny kandydat",
+   "title": "ema_pullback na BTCUSDT 1h (wyjście: trend)",
+   "author": "generator"
+  },
+  "t20261214165448_donchian_breakout_SOLUSDT_4h": {
+   "at": "2026-12-14T16:54:48Z",
+   "runs": [
+    "t20261214165448_donchian_breakout_SOLUSDT_4h|SOLUSDT|4h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Transfer: Trend BTC (wybicie Donchiana) → SOLUSDT",
+   "author": "generator"
+  },
+  "g20261214165448_di_cross_BTCUSDT_4h": {
+   "at": "2026-12-14T16:54:49Z",
+   "runs": [
+    "g20261214165448_di_cross_BTCUSDT_4h|BTCUSDT|4h"
+   ],
+   "best_verdict": "mocny kandydat",
+   "title": "di_cross na BTCUSDT 4h (wyjście: stan)",
+   "author": "generator"
+  },
+  "g20261214165449_tsmom_BTCUSDT_4h": {
+   "at": "2026-12-14T16:54:50Z",
+   "runs": [
+    "g20261214165449_tsmom_BTCUSDT_4h|BTCUSDT|4h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "tsmom + funding_filter na BTCUSDT 4h (wyjście: stan)",
+   "author": "generator"
   }
  },
  "struct_hashes": {
@@ -72,7 +126,13 @@
   "530bc070f4d9": "r02_btc_trend_wyjscia|BTCUSDT|1D",
   "526a5cca9556": "r00_pma_btc|BTCUSDT|1D",
   "10cfd5b86ec4": "r08_btc_wieczor_utc|BTCUSDT|1h",
-  "17381ff9b77a": "g20261214164235_donchian_ens_BTCUSDT_1D|BTCUSDT|1D"
+  "17381ff9b77a": "g20261214164235_donchian_ens_BTCUSDT_1D|BTCUSDT|1D",
+  "b805662bc55f": "g20261214165442_hma_turn_ETHUSDT_1h|ETHUSDT|1h",
+  "537c00b48111": "g20261214165446_stoch_cross_BTCUSDT_1h|BTCUSDT|1h",
+  "95e69175c9ac": "g20261214165447_ema_pullback_BTCUSDT_1h|BTCUSDT|1h",
+  "354d615ecb3e": "t20261214165448_donchian_breakout_SOLUSDT_4h|SOLUSDT|4h",
+  "6b435ca341b9": "g20261214165448_di_cross_BTCUSDT_4h|BTCUSDT|4h",
+  "7ee3b6a0bd67": "g20261214165449_tsmom_BTCUSDT_4h|BTCUSDT|4h"
  },
  "srs": [
   0.030517,
@@ -83,7 +143,13 @@
   0.03146,
   0.051006,
   0.024992,
-  0.033712
+  0.033712,
+  0.049107,
+  0.027101,
+  0.063681,
+  0.0477,
+  0.060512,
+  0.03823
  ],
  "by_block": {
   "donchian_ens9": {
@@ -101,11 +167,11 @@
    }
   },
   "donchian_breakout": {
-   "runs": 2,
-   "best_score": 4.945699,
+   "runs": 3,
+   "best_score": 5.250778,
    "verdicts": {
     "obiecująca": 1,
-    "odrzucona": 1
+    "odrzucona": 2
    }
   },
   "pma_band": {
@@ -128,16 +194,55 @@
    "verdicts": {
     "odrzucona": 1
    }
+  },
+  "hma_turn": {
+   "runs": 1,
+   "best_score": 1.531416,
+   "verdicts": {
+    "obiecująca": 1
+   }
+  },
+  "stoch_cross": {
+   "runs": 1,
+   "best_score": 0.514234,
+   "verdicts": {
+    "słaba": 1
+   }
+  },
+  "ema_pullback": {
+   "runs": 1,
+   "best_score": 2.298099,
+   "verdicts": {
+    "mocny kandydat": 1
+   }
+  },
+  "di_cross": {
+   "runs": 1,
+   "best_score": 1.569298,
+   "verdicts": {
+    "mocny kandydat": 1
+   }
+  },
+  "tsmom": {
+   "runs": 1,
+   "best_score": 0.542027,
+   "verdicts": {
+    "obiecująca": 1
+   }
   }
  },
  "by_market": {
   "BTCUSDT": {
-   "runs": 7,
-   "configs": 186
+   "runs": 11,
+   "configs": 330
   },
   "ETHUSDT": {
-   "runs": 2,
-   "configs": 42
+   "runs": 3,
+   "configs": 222
+  },
+  "SOLUSDT": {
+   "runs": 1,
+   "configs": 18
   }
  },
  "holdout_used": 0,
@@ -149,5 +254,8 @@
   "r05b_connors_rsi2_indeksy": "2026-12-14T16:42:35Z",
   "u02_trend_wielorynkowy": "2026-12-14T16:42:35Z",
   "u03_tsmom_wolne": "2026-12-14T16:42:35Z"
+ },
+ "transferred": {
+  "r02_btc_trend_wyjscia|BTCUSDT|4h": 1
  }
 }
