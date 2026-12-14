@@ -67,16 +67,13 @@ jobs:
           done
           exit 1
 
-  panel:
+  budowa:
     needs: cykl
+    if: always()
     runs-on: ubuntu-latest
-    continue-on-error: true
     permissions:
+      contents: read
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,5 +82,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
-      - id: deployment
+
+  publikacja:
+    needs: budowa
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d2.outputs.page_url || steps.d1.outputs.page_url }}
+    steps:
+      - id: d1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Druga próba po chwili (GitHub czasem nie widzi jeszcze paczki)
+        if: steps.d1.outcome == 'failure'
+        run: sleep 45
+      - id: d2
+        if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v4
