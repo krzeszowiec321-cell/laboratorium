@@ -1,4 +1,4 @@
-data/
+/data/
 lab/_sim.so
 __pycache__/
 *.pyc

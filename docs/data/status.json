@@ -1,0 +1,44 @@
+{
+ "updated": "2026-12-14T14:36:20Z",
+ "next_cycle": "2026-12-14T15:17:00Z",
+ "last_cycle": null,
+ "counters": {
+  "hypotheses": 0,
+  "runs": 0,
+  "configs": 0,
+  "queue": 12,
+  "candidates": 0,
+  "strong": 0,
+  "promising": 0,
+  "verdicts": {},
+  "holdout_used": 0,
+  "blocks": 60
+ },
+ "started_at": "2026-12-14T14:36:20Z",
+ "data": {
+  "updated": null,
+  "markets": {
+   "BTCUSDT": null,
+   "ETHUSDT": null,
+   "SOLUSDT": null,
+   "XAUUSD": null,
+   "XAGUSD": null,
+   "US100": null,
+   "US500": null,
+   "GER40": null
+  },
+  "failed": []
+ },
+ "queue_errors": [],
+ "protocol": {
+  "train": "do 2020-12-31",
+  "valid": "2021-01-01 – 2024-12-31",
+  "holdout": "od 2025-01-01 (zablokowany)",
+  "mexc_cost": {
+   "comm": 0.0004,
+   "comm_tp": 0.0,
+   "slip": 5e-05
+  },
+  "max_combos": 200
+ }
+}
