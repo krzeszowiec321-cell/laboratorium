@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "started_at": "2026-12-14T16:42:27Z",
+ "configs": 228,
+ "runs": 9,
+ "hypotheses": 6,
+ "done": {
+  "r01_donchian_ens9_btc": {
+   "at": "2026-12-14T16:42:31Z",
+   "runs": [
+    "r01_donchian_ens9_btc|BTCUSDT|1D",
+    "r01_donchian_ens9_btc|ETHUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Zespół 9 kanałów Donchiana (5–360 dni), stop w połowie kanału — BTC 1D",
+   "author": "koordynator"
+  },
+  "r06_tsmom_pct_btc": {
+   "at": "2026-12-14T16:42:33Z",
+   "runs": [
+    "r06_tsmom_pct_btc|BTCUSDT|1D",
+    "r06_tsmom_pct_btc|ETHUSDT|1D"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Percentylowe momentum 28/5 (long albo gotówka) — BTC 1D",
+   "author": "koordynator"
+  },
+  "r02_btc_trend_wyjscia": {
+   "at": "2026-12-14T16:42:34Z",
+   "runs": [
+    "r02_btc_trend_wyjscia|BTCUSDT|4h",
+    "r02_btc_trend_wyjscia|BTCUSDT|1D"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Trend BTC (wybicie Donchiana) — porównanie wyjść, szeroki stop kroczący",
+   "author": "koordynator"
+  },
+  "r00_pma_btc": {
+   "at": "2026-12-14T16:42:35Z",
+   "runs": [
+    "r00_pma_btc|BTCUSDT|1D"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Stosunek ceny do średniej ln(P/MA) z histerezą — BTC 1D",
+   "author": "koordynator"
+  },
+  "r08_btc_wieczor_utc": {
+   "at": "2026-12-14T16:42:35Z",
+   "runs": [
+    "r08_btc_wieczor_utc|BTCUSDT|1h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Wieczorne okno UTC (wejście 20–22, wyjście po 1–3 h) — BTC 1h",
+   "author": "koordynator"
+  },
+  "g20261214164235_donchian_ens_BTCUSDT_1D": {
+   "at": "2026-12-14T16:42:36Z",
+   "runs": [
+    "g20261214164235_donchian_ens_BTCUSDT_1D|BTCUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "donchian_ens + near_high na BTCUSDT 1D (wyjście: stan)",
+   "author": "generator"
+  }
+ },
+ "struct_hashes": {
+  "d44b3d9421b4": "r01_donchian_ens9_btc|BTCUSDT|1D",
+  "c19b2ab327f4": "r01_donchian_ens9_btc|ETHUSDT|1D",
+  "3537acdc5cde": "r06_tsmom_pct_btc|BTCUSDT|1D",
+  "097bd5056437": "r06_tsmom_pct_btc|ETHUSDT|1D",
+  "03575aa0b5c5": "r02_btc_trend_wyjscia|BTCUSDT|4h",
+  "530bc070f4d9": "r02_btc_trend_wyjscia|BTCUSDT|1D",
+  "526a5cca9556": "r00_pma_btc|BTCUSDT|1D",
+  "10cfd5b86ec4": "r08_btc_wieczor_utc|BTCUSDT|1h",
+  "17381ff9b77a": "g20261214164235_donchian_ens_BTCUSDT_1D|BTCUSDT|1D"
+ },
+ "srs": [
+  0.030517,
+  0.029427,
+  0.075107,
+  0.066853,
+  0.04573,
+  0.03146,
+  0.051006,
+  0.024992,
+  0.033712
+ ],
+ "by_block": {
+  "donchian_ens9": {
+   "runs": 2,
+   "best_score": 0.91857,
+   "verdicts": {
+    "odrzucona": 2
+   }
+  },
+  "tsmom_pct": {
+   "runs": 2,
+   "best_score": 0.539266,
+   "verdicts": {
+    "obiecująca": 2
+   }
+  },
+  "donchian_breakout": {
+   "runs": 2,
+   "best_score": 4.945699,
+   "verdicts": {
+    "obiecująca": 1,
+    "odrzucona": 1
+   }
+  },
+  "pma_band": {
+   "runs": 1,
+   "best_score": 1.386587,
+   "verdicts": {
+    "obiecująca": 1
+   }
+  },
+  "hour_entry": {
+   "runs": 1,
+   "best_score": -0.009391,
+   "verdicts": {
+    "odrzucona": 1
+   }
+  },
+  "donchian_ens": {
+   "runs": 1,
+   "best_score": 2.758372,
+   "verdicts": {
+    "odrzucona": 1
+   }
+  }
+ },
+ "by_market": {
+  "BTCUSDT": {
+   "runs": 7,
+   "configs": 186
+  },
+  "ETHUSDT": {
+   "runs": 2,
+   "configs": 42
+  }
+ },
+ "holdout_used": 0,
+ "seen": {
+  "r09_nr7_zloto_trend": "2026-12-14T16:42:34Z",
+  "r03_przelom_miesiaca_indeksy": "2026-12-14T16:42:34Z",
+  "u01_wstegi_hts": "2026-12-14T16:42:34Z",
+  "r05_spadki_blisko_szczytu": "2026-12-14T16:42:35Z",
+  "r05b_connors_rsi2_indeksy": "2026-12-14T16:42:35Z",
+  "u02_trend_wielorynkowy": "2026-12-14T16:42:35Z",
+  "u03_tsmom_wolne": "2026-12-14T16:42:35Z"
+ }
+}

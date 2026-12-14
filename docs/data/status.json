@@ -1,20 +1,27 @@
 {
- "updated": "2026-12-14T16:41:56Z",
+ "updated": "2026-12-14T16:42:37Z",
  "next_cycle": "2026-12-14T17:17:00Z",
- "last_cycle": null,
+ "last_cycle": {
+  "finished": "2026-12-14T16:42:37Z",
+  "hypotheses": 6,
+  "budget_min": 10.0
+ },
  "counters": {
-  "hypotheses": 0,
-  "runs": 0,
-  "configs": 0,
-  "queue": 12,
+  "hypotheses": 6,
+  "runs": 9,
+  "configs": 228,
+  "queue": 7,
   "candidates": 0,
   "strong": 0,
-  "promising": 0,
-  "verdicts": {},
+  "promising": 4,
+  "verdicts": {
+   "odrzucona": 5,
+   "obiecująca": 4
+  },
   "holdout_used": 0,
   "blocks": 60
  },
- "started_at": "2026-12-14T16:41:55Z",
+ "started_at": "2026-12-14T16:42:27Z",
  "data": {
   "updated": "2026-12-14T16:41:49.561918+00:00",
   "markets": {
