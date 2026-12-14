@@ -337,6 +337,32 @@ def fetch_histdata(sym, start_ms, log=print):
     return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5])
 
 
+# ----------------------------------------------------------------------------- kontrola jakości
+def sanity_fix(sym, a, lo=0.6, hi=1.67):
+    """Wykrywa odcinki z cudzym instrumentem (np. HistData GRX/EUR 06.2020–12.2023 to w praktyce Euro Stoxx 50):
+    para skoków ceny bar-do-baru w dół (< lo) i w górę (> hi). Usuwa bary z odcinka i zwraca listę dni do ponownego
+    pobrania (z Dukascopy). Indeksy i metale nie zmieniają się o 40% w 5 minut, więc taki skok to błąd danych."""
+    if len(a) < 3:
+        return a, []
+    c = a[:, 4]
+    r = c[1:] / c[:-1]
+    downs = list(np.flatnonzero(r < lo) + 1)
+    ups = list(np.flatnonzero(r > hi) + 1)
+    bad = np.zeros(len(a), bool)
+    for i in downs:
+        nxt = [j for j in ups if j > i]
+        if nxt:
+            bad[i:nxt[0]] = True
+    if not bad.any():
+        return a, []
+    days = sorted({pd.Timestamp(int(x), unit="ms").normalize() for x in a[bad, 0]})
+    days = [d for d in days if d.dayofweek != 5]
+    print(f"  {sym}: UWAGA — usuwam {int(bad.sum())} barów z obcego odcinka "
+          f"{pd.Timestamp(int(a[bad, 0][0]), unit='ms')} – {pd.Timestamp(int(a[bad, 0][-1]), unit='ms')}; "
+          f"{len(days)} dni do ponownego pobrania", flush=True)
+    return a[~bad], days
+
+
 # ----------------------------------------------------------------------------- aktualizacja
 def update(sym, log=print):
     cfg = C.MARKETS[sym]
@@ -367,13 +393,20 @@ def update(sym, log=print):
                 a_cur = merge_save(sym, a_cur, hd)
                 used = "histdata+dukascopy"
                 log(f"  {sym}: HistData {len(hd)} barów 5m, do {pd.Timestamp(a_cur[-1, 0], unit='ms')}")
-        log(f"  {sym}: test dostępu Dukascopy: " + "; ".join(probe_dukascopy(cfg["duka"])))
         mpath = os.path.join(C.DATA, f"{sym}_missing.json")
         missing = [pd.Timestamp(x) for x in json.load(open(mpath))] if os.path.exists(mpath) else []
+        a_cur, bad_days = sanity_fix(sym, a_cur)
+        if bad_days:
+            np.save(path(sym), a_cur)
+            missing = sorted(set(missing) | set(bad_days))
+            with open(mpath, "w") as f:
+                json.dump([f"{d:%Y-%m-%d}" for d in missing], f)
+        log(f"  {sym}: test dostępu Dukascopy: " + "; ".join(probe_dukascopy(cfg["duka"])))
         s_ms = int(a_cur[-1, 0]) - 2 * C.DAY if len(a_cur) else start_ms
         d0 = pd.Timestamp(s_ms, unit="ms").normalize()
         d1 = pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=1)
-        todo = missing + [d for d in pd.date_range(d0, d1, freq="D") if d.dayofweek != 5]
+        tail = [d for d in pd.date_range(d0, d1, freq="D") if d.dayofweek != 5 and d not in set(missing)]
+        todo = list(missing) + tail
         failed_all, done_days = [], 0
         for i in range(0, len(todo), 60):
             if time.time() > deadline:
@@ -384,8 +417,9 @@ def update(sym, log=print):
             done_days += len(todo[i:i + 60])
             if len(got):
                 a_cur = merge_save(sym, a_cur, got)
+            left = [d for d in missing if d not in set(todo[:i + 60])]   # z listy braków jeszcze nieruszone
             with open(mpath, "w") as f:
-                json.dump(sorted({f"{d:%Y-%m-%d}" for d in failed_all}), f)
+                json.dump(sorted({f"{d:%Y-%m-%d}" for d in list(failed_all) + left}), f)
             print(f"    {sym}: Dukascopy {done_days}/{len(todo)} dni, braki {len(failed_all)} [{time.time() - t0:.0f} s]", flush=True)
         new = np.zeros((0, 6))
         log(f"  {sym}: razem {len(a_cur)} barów, do {pd.Timestamp(a_cur[-1, 0], unit='ms') if len(a_cur) else '-'} ({used})")
@@ -434,9 +468,22 @@ def write_manifest(failed=()):
     return man
 
 
+def clean(sym):
+    """Kontrola jakości istniejących danych: usuwa obce odcinki i dopisuje ich dni do listy braków."""
+    a = load_existing(sym)
+    a2, bad = sanity_fix(sym, a)
+    if bad:
+        np.save(path(sym), a2)
+        mp = os.path.join(C.DATA, f"{sym}_missing.json")
+        old = json.load(open(mp)) if os.path.exists(mp) else []
+        with open(mp, "w") as f:
+            json.dump(sorted(set(old) | {f"{d:%Y-%m-%d}" for d in bad}), f)
+    print(f"{sym}: kontrola jakości — {'usunięto ' + str(len(bad)) + ' dni' if bad else 'bez zastrzeżeń'}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["update", "info", "manifest"])
+    ap.add_argument("cmd", choices=["update", "info", "manifest", "clean"])
     ap.add_argument("--markets", nargs="*", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "info":
@@ -444,6 +491,11 @@ def main(argv=None):
         return
     if a.cmd == "manifest":
         print(json.dumps(write_manifest(), indent=1))
+        return
+    if a.cmd == "clean":
+        for sym in (a.markets or list(C.MARKETS)):
+            if os.path.exists(path(sym)):
+                clean(sym)
         return
     syms = a.markets or list(C.MARKETS)
     fails = []

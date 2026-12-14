@@ -54,6 +54,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download dane -p '*.npy' -D data --clobber || echo "Brak danych — uruchom workflow 'Dane'."
 
+      - name: Listy braków (kwarantanna rynków w trakcie uzupełniania)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download dane -p '*_missing.json' -D data --clobber || true
+
       - name: Cykl badań
         run: python -m lab.runner --budget ${{ github.event.inputs.budget || '10' }} --max-specs ${{ github.event.inputs.max_specs || '6' }}
 

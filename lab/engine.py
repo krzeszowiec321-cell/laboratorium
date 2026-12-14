@@ -46,8 +46,23 @@ def _guard(allow_holdout):
         raise PermissionError("HOLDOUT jest zablokowany. Liczy go tylko workflow 'holdout' lub test w przód (LAB_HOLDOUT=1).")
 
 
+MAX_MISSING_DAYS = 20   # rynek z większą liczbą brakujących dni jest w kwarantannie (dane w trakcie uzupełniania)
+
+
 def available(sym):
-    return os.path.exists(os.path.join(C.DATA, f"{sym}_5m.npy"))
+    if not os.path.exists(os.path.join(C.DATA, f"{sym}_5m.npy")):
+        return False
+    import json
+    mp = os.path.join(C.DATA, f"{sym}_missing.json")
+    try:
+        if os.path.exists(mp):
+            with open(mp) as f:
+                return len(json.load(f)) <= MAX_MISSING_DAYS
+        with open(os.path.join(C.DATA, "manifest.json")) as f:
+            m = (json.load(f).get("markets") or {}).get(sym) or {}
+        return int(m.get("missing_days", 0) or 0) <= MAX_MISSING_DAYS
+    except (FileNotFoundError, ValueError):
+        return True
 
 
 def _raw(sym):

@@ -71,6 +71,14 @@ jobs:
           mkdir -p data
           gh release download dane -p "${{ matrix.rynek }}_5m.npy" -D data --clobber || true
           gh release download dane -p "${{ matrix.rynek }}_missing.json" -D data --clobber || true
+      - name: Kontrola jakości (obce odcinki danych)
+        run: python -m lab.data clean --markets ${{ matrix.rynek }}
+      - name: Wyślij po kontroli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls data/${{ matrix.rynek }}_* >/dev/null 2>&1 || exit 0
+          gh release upload dane data/${{ matrix.rynek }}_* --clobber
       - name: Aktualizacja (HistData + Dukascopy)
         env:
           LAB_DATA_BUDGET_MIN: "120"
