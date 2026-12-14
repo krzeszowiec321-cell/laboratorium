@@ -177,7 +177,7 @@ def transfer_spec(lg, rng):
     if s0 is None:
         return None
     s = _raw_from(s0)
-    mk = [m for m in C.MARKETS if E.available(m) and m != base["market"]]
+    mk = [m for m in C.MAIN if E.available(m) and m != base["market"]]   # SOL/srebro/GER40 to rynki kontrolne
     if not mk:
         return None
     sym = mk[int(rng.integers(len(mk)))]
