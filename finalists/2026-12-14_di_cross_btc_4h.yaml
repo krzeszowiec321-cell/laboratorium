@@ -1,0 +1,4 @@
+run_id: "g20261214165448_di_cross_BTCUSDT_4h|BTCUSDT|4h"
+reason: "Zwykłe podążanie za trendem (linie +DI/-DI) w obie strony na BTC 4h: dodatni wynik w każdym roku 2017–2024, także w spadkowych 2018 i 2022, działa też na ETH i SOL, przechodzi opóźnienie, przesunięcie i walk-forward (4/4 lata na plusie), losowe wejścia go nie dorównują (p = 0). Wybrany zamiast ema_pullback, bo ten drugi gra tylko long i jego wynik w dużej mierze odtwarza wzrost BTC 2017–2024. Uwaga: przewaga na transakcję jest cienka (VALID +0,13 R, po kosztach MEXC +0,12 R)."
+proposed_by: agent-komisja
+proposed_at: "2026-12-14T18:50:00Z"
