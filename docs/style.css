@@ -1136,129 +1136,103 @@ a[data-tip], button[data-tip], summary[data-tip] { cursor: pointer; }
 }
 
 /* =====================================================================
-   WERSJA KOLOROWA (14.12): każda sekcja ma swój kolor, werdykty i kryteria
-   mają kolory znaczeniowe (czerwony → pomarańcz → bursztyn → zieleń → turkus).
+   WERSJA CIEMNA Z ŻÓŁTYM (14.12): ciemne tło zawsze, główne napisy żółte.
+   Inne kolory tylko tam, gdzie niosą znaczenie: werdykty i kryteria.
    ===================================================================== */
 :root {
-  --c-violet: #7c3aed; --c-pink: #db2777; --c-orange: #ea580c; --c-amber: #d97706;
-  --c-green: #16a34a; --c-teal: #0d9488; --c-blue: #2563eb; --c-cyan: #0891b2;
-  --c-indigo: #4f46e5; --c-red: #dc2626; --c-gold: #ca8a04;
-  --paper: #fbfaff; --paper-solid: #fbfaff; --grid: #ece8f7; --well: #f1eefa;
-  --pen: #4338ca; --pen-mark: #2563eb; --margin-line: #f472b6;
-  --hl-wash: rgba(250, 204, 21, 0.55);
-  --tint: 12%;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --c-violet: #a78bfa; --c-pink: #f472b6; --c-orange: #fb923c; --c-amber: #fbbf24;
-    --c-green: #4ade80; --c-teal: #2dd4bf; --c-blue: #60a5fa; --c-cyan: #22d3ee;
-    --c-indigo: #818cf8; --c-red: #f87171; --c-gold: #facc15;
-    --paper: #14111f; --paper-solid: #14111f; --grid: #1d1930; --well: #221d36;
-    --pen: #a5b4fc; --pen-mark: #60a5fa; --margin-line: rgba(244, 114, 182, 0.45);
-    --ink: #ece9f7; --ink-2: #b9b3cf; --ink-3: #9a94b3; --rule: #3a3452; --rule-soft: #2a2540;
-    --tip-bg: #ece9f7; --tip-ink: #14111f;
-    --tint: 20%;
-  }
+  color-scheme: dark;
+  --y: #ffd60a; --y-2: #ffb703; --y-soft: #ffe57a;
+  --c-red: #f87171; --c-orange: #fb923c; --c-blue: #7cb4ff; --c-green: #4ade80;
+  --paper: #0d0f13; --paper-solid: #0d0f13; --well: #171a21; --grid: #14171d;
+  --margin-line: rgba(255, 214, 10, 0.26);
+  --ink: #eceef2; --ink-2: #b4b9c4; --ink-3: #8c919d; --rule: #2a2e38; --rule-soft: #1d2028;
+  --pen: var(--y); --pen-mark: var(--y); --pen-wash: rgba(255, 214, 10, 0.10);
+  --red: #f87171; --red-mark: #ef4444; --red-wash: rgba(239, 68, 68, 0.12);
+  --hl: var(--y); --hl-wash: rgba(255, 214, 10, 0.22); --amber: #fbbf24; --pencil: #5d626e;
+  --band-train: rgba(255, 255, 255, 0.035); --band-valid: rgba(255, 214, 10, 0.08); --band-hold: rgba(251, 146, 60, 0.09);
+  --tip-bg: var(--y); --tip-ink: #0d0f13;
+  --shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.85);
 }
 
-/* tęczowy pasek u góry strony */
+/* żółty pasek u góry */
 body::before {
-  content: ''; position: fixed; inset: 0 0 auto 0; height: 5px; z-index: 60; pointer-events: none;
-  background: linear-gradient(90deg, var(--c-violet), var(--c-pink), var(--c-orange), var(--c-amber),
-    var(--c-green), var(--c-teal), var(--c-blue), var(--c-indigo));
+  content: ''; position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, var(--y-2), var(--y) 30%, var(--y-soft) 50%, var(--y) 70%, var(--y-2));
 }
+a { color: var(--y-soft); }
+a:hover { color: var(--y); }
+:focus-visible { outline-color: var(--y); }
 
-/* nazwa i duży tytuł: kolorowy gradient w literach */
-.brand a, .hero-state {
-  background: linear-gradient(100deg, var(--c-indigo) 0%, var(--c-violet) 35%, var(--c-pink) 70%, var(--c-orange) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+/* główne napisy na żółto */
+.brand a { color: var(--y); }
+.hero-state { color: var(--y); text-shadow: 0 0 32px rgba(255, 214, 10, 0.16); }
+.hero-state[data-state="late"] { color: var(--c-orange); text-shadow: none; }
+.hero-state[data-state="stale"], .hero-state[data-state="error"] { color: var(--c-red); text-shadow: none; }
+.sec > h2, .sub-h, .how-block h3, .sieve-h, .mini-h { color: var(--y); }
+.sec > h2 { position: relative; padding-left: 16px; }
+.sec > h2::before {
+  content: ''; position: absolute; left: 0; top: 0.16em; bottom: 0.12em; width: 5px; border-radius: 3px;
+  background: linear-gradient(var(--y), var(--y-2));
 }
-.hero-state[data-state="late"] { background: linear-gradient(100deg, var(--c-amber), var(--c-orange)); -webkit-background-clip: text; background-clip: text; }
-.hero-state[data-state="stale"], .hero-state[data-state="error"] { background: linear-gradient(100deg, var(--c-red), var(--c-pink)); -webkit-background-clip: text; background-clip: text; }
-.mini-dot { background: var(--c-green) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-green) 25%, transparent); }
+.sec { border-top-color: var(--rule); }
+.dek { color: var(--ink-2); }
+.mini-dot { background: var(--c-green) !important; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
+.empty { border-left-color: var(--y); background: rgba(255, 214, 10, 0.05); border-radius: 0 6px 6px 0; }
+code { background: var(--well); color: var(--y-soft); }
 
-/* kolor każdej sekcji */
-#teraz { --sc: var(--c-violet); }
-#znaleziska { --sc: var(--c-green); }
-#zdarzenia { --sc: var(--c-blue); }
-#historia { --sc: var(--c-orange); }
-#kolejka { --sc: var(--c-teal); }
-#cmentarz { --sc: var(--c-pink); }
-#notatki { --sc: var(--c-indigo); }
-#finalisci { --sc: var(--c-gold); }
-#portfel { --sc: var(--c-cyan); }
-#jak { --sc: var(--c-violet); }
-.sec { border-top: 3px solid color-mix(in srgb, var(--sc, var(--rule)) 70%, transparent); }
-.sec-now { border-top: 0; }
-.sec > h2 {
-  color: var(--sc, var(--pen));
-  display: inline;
-  background: linear-gradient(to top, color-mix(in srgb, var(--sc, var(--pen)) 18%, transparent) 38%, transparent 38%);
-  box-decoration-break: clone; -webkit-box-decoration-break: clone;
-  padding: 0 4px; margin-left: -4px;
-}
-.sec > h2 + .dek { margin-top: 14px; }
-.sec .sub-h { color: var(--sc, var(--pen)); }
-.sec a:not(.btn) { color: color-mix(in srgb, var(--sc, var(--pen)) 85%, var(--ink)); }
-.empty { border-left-color: var(--sc, var(--rule)); background: color-mix(in srgb, var(--sc, var(--rule)) 7%, transparent); border-radius: 0 6px 6px 0; }
+/* menu */
+.toc { background: rgba(13, 15, 19, 0.94); border-bottom-color: var(--rule); }
+.toc a { color: var(--ink-2); }
+.toc a:hover { color: var(--y); }
+.toc a[aria-current="true"] { color: var(--y); border-bottom-color: var(--y); border-left-color: var(--y); font-weight: 600; }
+.cnt { color: var(--y); background: rgba(255, 214, 10, 0.12); padding: 0 7px; border-radius: 999px; font-weight: 600; }
 
-/* spis treści: kolorowa kropka i podkreślenie w kolorze sekcji */
-.toc li:nth-child(1) { --sc: var(--c-violet); } .toc li:nth-child(2) { --sc: var(--c-green); }
-.toc li:nth-child(3) { --sc: var(--c-blue); }   .toc li:nth-child(4) { --sc: var(--c-orange); }
-.toc li:nth-child(5) { --sc: var(--c-teal); }   .toc li:nth-child(6) { --sc: var(--c-pink); }
-.toc li:nth-child(7) { --sc: var(--c-indigo); } .toc li:nth-child(8) { --sc: var(--c-gold); }
-.toc li:nth-child(9) { --sc: var(--c-cyan); }   .toc li:nth-child(10) { --sc: var(--c-violet); }
-.toc a::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); align-self: center; flex: none; }
-.toc a:hover { color: var(--sc); }
-.toc a[aria-current="true"] { color: var(--sc); border-bottom-color: var(--sc); border-left-color: var(--sc); font-weight: 600; }
-.cnt { color: color-mix(in srgb, var(--sc, var(--ink-3)) 90%, var(--ink)); background: color-mix(in srgb, var(--sc, var(--ink-3)) var(--tint), transparent);
-  padding: 0 7px; border-radius: 999px; font-weight: 600; }
-
-/* werdykty: kolor znaczy wynik */
-.v1 { --vc: var(--c-red); } .v2 { --vc: var(--c-orange); } .v3 { --vc: var(--c-amber); }
-.v4 { --vc: var(--c-green); } .v5 { --vc: var(--c-teal); } .v0 { --vc: var(--ink-3); } .verr { --vc: var(--c-red); }
-.vd .vg i { border-color: var(--vc, var(--pen-mark)) !important; }
+/* werdykty: odrzucona czerwony, słaba pomarańcz, obiecująca niebieski, kandydat zielony, mocny kandydat żółty */
+.v1 { --vc: var(--c-red); } .v2 { --vc: var(--c-orange); } .v3 { --vc: var(--c-blue); }
+.v4 { --vc: var(--c-green); } .v5 { --vc: var(--y); } .v0 { --vc: var(--ink-3); } .verr { --vc: var(--c-red); }
+.vd .vg i { border-color: var(--vc, var(--y)) !important; }
 .v2 .vg i:nth-child(-n+1), .v3 .vg i:nth-child(-n+2), .v4 .vg i:nth-child(-n+3), .v5 .vg i,
 .verr .vg i:first-child { background: var(--vc) !important; }
-.vd .vt { color: color-mix(in srgb, var(--vc, var(--ink)) 88%, var(--ink)) !important; font-weight: 600;
-  background: color-mix(in srgb, var(--vc, var(--ink)) var(--tint), transparent) !important;
-  padding: 0 6px !important; margin: 0 !important; border-radius: 999px !important; }
-.v5 .vt { background: linear-gradient(90deg, color-mix(in srgb, var(--c-teal) 22%, transparent), color-mix(in srgb, var(--c-green) 22%, transparent)) !important; }
+.vd .vt { color: var(--vc, var(--ink)) !important; font-weight: 600;
+  background: color-mix(in srgb, var(--vc, var(--ink)) 14%, transparent) !important;
+  padding: 0 7px !important; margin: 0 !important; border-radius: 999px !important; }
+.v5 .vt { color: #0d0f13 !important; background: var(--y) !important; }
 
-/* 11 kryteriów: zielony ptaszek, czerwony krzyżyk */
-.cc.ok { background: color-mix(in srgb, var(--c-green) 14%, var(--paper-solid)); border-color: color-mix(in srgb, var(--c-green) 45%, var(--rule)); }
+/* 11 kryteriów */
+.cc { background: var(--well); border-color: var(--rule); }
+.cc.ok { background: rgba(74, 222, 128, 0.14); border-color: rgba(74, 222, 128, 0.45); }
 .cc.ok::after { border-color: var(--c-green); }
-.cc.no { background: color-mix(in srgb, var(--c-red) 10%, var(--paper-solid)); border-color: color-mix(in srgb, var(--c-red) 40%, var(--rule)); }
+.cc.no { background: rgba(239, 68, 68, 0.13); border-color: rgba(239, 68, 68, 0.45); }
 .cc.no::before, .cc.no::after { background: var(--c-red); }
 
-/* karty znalezisk: kolorowy pasek z lewej wg werdyktu */
+/* karty znalezisk: pasek z lewej w kolorze werdyktu */
 .find { border-left: 4px solid transparent; padding-left: 14px; margin-left: -18px; }
-.find:has(.v5) { border-left-color: var(--c-teal); background: linear-gradient(90deg, color-mix(in srgb, var(--c-teal) 7%, transparent), transparent 60%); }
-.find:has(.v4) { border-left-color: var(--c-green); background: linear-gradient(90deg, color-mix(in srgb, var(--c-green) 7%, transparent), transparent 60%); }
-.find:has(.v3) { border-left-color: var(--c-amber); }
+.find:has(.v5) { border-left-color: var(--y); background: linear-gradient(90deg, rgba(255, 214, 10, 0.07), transparent 65%); }
+.find:has(.v4) { border-left-color: var(--c-green); background: linear-gradient(90deg, rgba(74, 222, 128, 0.06), transparent 65%); }
+.find:has(.v3) { border-left-color: var(--c-blue); }
 .find:has(.v2) { border-left-color: var(--c-orange); }
+.find-title, .latest-title { color: var(--ink); }
 
-/* sito: każdy próg w innym kolorze */
-.sieve li:nth-child(1) .s-bar i { background: var(--c-blue); }
-.sieve li:nth-child(2) .s-bar i { background: var(--c-cyan); }
-.sieve li:nth-child(3) .s-bar i { background: var(--c-amber); }
-.sieve li:nth-child(4) .s-bar i { background: var(--c-green); }
-.sieve li:nth-child(5) .s-bar i { background: linear-gradient(90deg, var(--c-teal), var(--c-violet)); }
+/* sito: żółte paski, najjaśniejszy dla mocnych kandydatów */
+.sieve .s-bar { background: var(--well); }
+.sieve .s-bar i { background: color-mix(in srgb, var(--y) 55%, transparent); }
+.sieve li:last-child .s-bar i { background: var(--y); }
+.sieve li.s-strong .s-name { background: rgba(255, 214, 10, 0.2); color: var(--y); }
 
-/* okresy danych w „Jak to działa” */
-.periods .p-train b { color: var(--c-blue); }
-.periods .p-valid b { color: var(--c-green); }
+/* okresy danych */
+.periods .p-train b { color: var(--ink); }
+.periods .p-valid b { color: var(--y); }
 .periods .p-hold b { color: var(--c-orange); }
 
-/* przyciski i pola wyboru */
-.btn { border-color: color-mix(in srgb, var(--sc, var(--c-indigo)) 55%, var(--rule)) !important; color: var(--sc, var(--c-indigo)) !important; }
-.btn:hover { background: color-mix(in srgb, var(--sc, var(--c-indigo)) 10%, transparent) !important; }
-select:focus-visible, .btn:focus-visible { outline-color: var(--sc, var(--c-indigo)); }
+/* przyciski i pola */
+.btn { border-color: rgba(255, 214, 10, 0.55) !important; color: var(--y) !important; background: transparent; }
+.btn:hover { background: rgba(255, 214, 10, 0.1) !important; }
+select, input { background: var(--well); color: var(--ink); border-color: var(--rule); }
+
+.toc a { justify-content: flex-start; }
+.toc a .cnt { margin-left: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mini-dot { animation: puls 2.4s ease-in-out infinite; }
-  @keyframes puls { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-green) 0%, transparent); } }
+  @keyframes puls { 50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); } }
 }
-.toc a { justify-content: flex-start; }
-.toc a .cnt { margin-left: auto; }
-.toc a::before { margin-right: 2px; }
