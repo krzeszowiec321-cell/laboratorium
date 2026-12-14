@@ -44,8 +44,8 @@ MARKETS = {
 MAIN = ["BTCUSDT", "XAUUSD", "US100", "US500", "ETHUSDT"]
 TFS = [60, 240, "D"]
 
-# Koszty MEXC (kryterium c10): taker 0,04% (wyższa z publikowanych stawek), maker 0% na TP, poślizg 0,005%.
-# Zmień, gdy znamy Twoją faktyczną stawkę.
+# Koszty MEXC (kryterium c10): standardowa stawka bazowa futures wg mexc.com/zero-fee (stan 12.2026): maker 0%, taker 0,04%;
+# plus poślizg 0,005%. Promocje (np. BTC 0%/0,01%, pary „0 Fee Fest”) celowo pomijamy — mogą się skończyć.
 MEXC_COST = dict(comm=0.0004, comm_tp=0.0, slip=0.00005)
 
 # Progi kryteriów (protokół, wersja z 2026-12-14). Klucz "D" = świece dzienne.
