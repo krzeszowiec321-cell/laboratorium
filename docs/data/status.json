@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T14:36:20Z",
- "next_cycle": "2026-12-14T15:17:00Z",
+ "updated": "2026-12-14T16:41:56Z",
+ "next_cycle": "2026-12-14T17:17:00Z",
  "last_cycle": null,
  "counters": {
   "hypotheses": 0,
@@ -14,13 +14,25 @@
   "holdout_used": 0,
   "blocks": 60
  },
- "started_at": "2026-12-14T14:36:20Z",
+ "started_at": "2026-12-14T16:41:55Z",
  "data": {
-  "updated": null,
+  "updated": "2026-12-14T16:41:49.561918+00:00",
   "markets": {
-   "BTCUSDT": null,
-   "ETHUSDT": null,
-   "SOLUSDT": null,
+   "BTCUSDT": {
+    "bars": 979177,
+    "first": "2017-08-17T04:00:00",
+    "last": "2026-12-13T23:55:00"
+   },
+   "ETHUSDT": {
+    "bars": 979177,
+    "first": "2017-08-17T04:00:00",
+    "last": "2026-12-13T23:55:00"
+   },
+   "SOLUSDT": {
+    "bars": 666653,
+    "first": "2020-08-11T06:00:00",
+    "last": "2026-12-13T23:55:00"
+   },
    "XAUUSD": null,
    "XAGUSD": null,
    "US100": null,
