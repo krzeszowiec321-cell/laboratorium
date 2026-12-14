@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 1024,
- "runs": 36,
- "hypotheses": 18,
+ "configs": 1348,
+ "runs": 42,
+ "hypotheses": 24,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -184,6 +184,60 @@
    "best_verdict": "słaba",
    "title": "Wolne momentum (stan long przy dodatnim zwrocie z n dni) — złoto, indeksy, BTC 1D",
    "author": "koordynator"
+  },
+  "g20261214203859_pivot_breakout_BTCUSDT_1D": {
+   "at": "2026-12-14T20:38:59Z",
+   "runs": [
+    "g20261214203859_pivot_breakout_BTCUSDT_1D|BTCUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "pivot_breakout na BTCUSDT 1D (wyjście: cel)",
+   "author": "generator"
+  },
+  "m20261214203859_ema_pullback_BTCUSDT_1h": {
+   "at": "2026-12-14T20:39:02Z",
+   "runs": [
+    "m20261214203859_ema_pullback_BTCUSDT_1h|BTCUSDT|1h"
+   ],
+   "best_verdict": "mocny kandydat",
+   "title": "Wariant: ema_pullback na BTCUSDT 1h (wyjście: trend) — filtr near_high",
+   "author": "generator"
+  },
+  "g20261214203902_close_streak_ETHUSDT_1D": {
+   "at": "2026-12-14T20:39:03Z",
+   "runs": [
+    "g20261214203902_close_streak_ETHUSDT_1D|ETHUSDT|1D"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "close_streak + adx_trend na ETHUSDT 1D (wyjście: czas)",
+   "author": "generator"
+  },
+  "t20261214203903_close_streak_XAUUSD_1D": {
+   "at": "2026-12-14T20:39:04Z",
+   "runs": [
+    "t20261214203903_close_streak_XAUUSD_1D|XAUUSD|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Transfer: close_streak + adx_trend na ETHUSDT 1D (wyjście: czas) → XAUUSD",
+   "author": "generator"
+  },
+  "g20261214203904_engulfing_US100_1D": {
+   "at": "2026-12-14T20:39:04Z",
+   "runs": [
+    "g20261214203904_engulfing_US100_1D|US100|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "engulfing + range_compression na US100 1D (wyjście: czas)",
+   "author": "generator"
+  },
+  "m20261214203904_tsmom_US100_1D": {
+   "at": "2026-12-14T20:39:05Z",
+   "runs": [
+    "m20261214203904_tsmom_US100_1D|US100|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Wariant: Wolne momentum (stan long przy dodatnim zwrocie z n dni) — filtr trend_sma",
+   "author": "generator"
   }
  },
  "struct_hashes": {
@@ -222,7 +276,13 @@
   "e60e1974445f": "u03_tsmom_wolne|XAUUSD|1D",
   "d4dedc6e5bdc": "u03_tsmom_wolne|US500|1D",
   "558676d400cc": "u03_tsmom_wolne|US100|1D",
-  "e1a9baf6fa6a": "u03_tsmom_wolne|BTCUSDT|1D"
+  "e1a9baf6fa6a": "u03_tsmom_wolne|BTCUSDT|1D",
+  "6bf17dca2a6c": "g20261214203859_pivot_breakout_BTCUSDT_1D|BTCUSDT|1D",
+  "eb354895779c": "m20261214203859_ema_pullback_BTCUSDT_1h|BTCUSDT|1h",
+  "13af02d8e9e5": "g20261214203902_close_streak_ETHUSDT_1D|ETHUSDT|1D",
+  "0904d583a633": "t20261214203903_close_streak_XAUUSD_1D|XAUUSD|1D",
+  "0ba640e6a9f4": "g20261214203904_engulfing_US100_1D|US100|1D",
+  "da58a9ffa5cb": "m20261214203904_tsmom_US100_1D|US100|1D"
  },
  "srs": [
   0.030517,
@@ -260,7 +320,13 @@
   0.01783,
   0.016473,
   0.022255,
-  0.030073
+  0.030073,
+  0.026998,
+  0.069134,
+  0.026832,
+  0.007659,
+  0.013794,
+  0.021244
  ],
  "by_block": {
   "donchian_ens9": {
@@ -321,10 +387,10 @@
    }
   },
   "ema_pullback": {
-   "runs": 1,
-   "best_score": 2.298099,
+   "runs": 2,
+   "best_score": 2.541785,
    "verdicts": {
-    "mocny kandydat": 1
+    "mocny kandydat": 2
    }
   },
   "di_cross": {
@@ -335,12 +401,12 @@
    }
   },
   "tsmom": {
-   "runs": 5,
+   "runs": 6,
    "best_score": 0.783454,
    "verdicts": {
     "obiecująca": 1,
     "słaba": 3,
-    "odrzucona": 1
+    "odrzucona": 2
    }
   },
   "nr_breakout": {
@@ -380,32 +446,54 @@
     "odrzucona": 5,
     "słaba": 3
    }
+  },
+  "pivot_breakout": {
+   "runs": 1,
+   "best_score": 0.487102,
+   "verdicts": {
+    "odrzucona": 1
+   }
+  },
+  "close_streak": {
+   "runs": 2,
+   "best_score": 0.388612,
+   "verdicts": {
+    "obiecująca": 1,
+    "odrzucona": 1
+   }
+  },
+  "engulfing": {
+   "runs": 1,
+   "best_score": 0.055949,
+   "verdicts": {
+    "odrzucona": 1
+   }
   }
  },
  "by_market": {
   "BTCUSDT": {
-   "runs": 14,
-   "configs": 354
+   "runs": 16,
+   "configs": 510
   },
   "ETHUSDT": {
-   "runs": 5,
-   "configs": 238
+   "runs": 6,
+   "configs": 292
   },
   "SOLUSDT": {
    "runs": 1,
    "configs": 18
   },
   "XAUUSD": {
-   "runs": 4,
-   "configs": 114
+   "runs": 5,
+   "configs": 168
   },
   "US500": {
    "runs": 6,
    "configs": 150
   },
   "US100": {
-   "runs": 6,
-   "configs": 150
+   "runs": 8,
+   "configs": 210
   }
  },
  "holdout_used": 0,
@@ -419,6 +507,13 @@
   "u03_tsmom_wolne": "2026-12-14T16:42:35Z"
  },
  "transferred": {
-  "r02_btc_trend_wyjscia|BTCUSDT|4h": 1
+  "r02_btc_trend_wyjscia|BTCUSDT|4h": 1,
+  "u02_trend_wielorynkowy|ETHUSDT|4h": 2,
+  "g20261214203902_close_streak_ETHUSDT_1D|ETHUSDT|1D": 1
+ },
+ "mutated": {
+  "g20261214165447_ema_pullback_BTCUSDT_1h|BTCUSDT|1h": 1,
+  "g20261214165448_di_cross_BTCUSDT_4h|BTCUSDT|4h": 1,
+  "u03_tsmom_wolne|US100|1D": 1
  }
 }
