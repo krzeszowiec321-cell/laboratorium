@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 5104,
- "runs": 89,
- "hypotheses": 66,
+ "configs": 5494,
+ "runs": 95,
+ "hypotheses": 72,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -621,6 +621,60 @@
    "best_verdict": "słaba",
    "title": "Wariant: Trend Donchiana (stan, stop w środku kanału) na wszystkich rynkach — interwał 1h",
    "author": "generator"
+  },
+  "g20261215135827_ibs_revert_XAUUSD_1D": {
+   "at": "2026-12-15T13:58:32Z",
+   "runs": [
+    "g20261215135827_ibs_revert_XAUUSD_1D|XAUUSD|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "ibs_revert na XAUUSD 1D (wyjście: mieszane)",
+   "author": "generator"
+  },
+  "g20261215135832_ibs_revert_ETHUSDT_1D": {
+   "at": "2026-12-15T13:58:32Z",
+   "runs": [
+    "g20261215135832_ibs_revert_ETHUSDT_1D|ETHUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "ibs_revert na ETHUSDT 1D (wyjście: czas)",
+   "author": "generator"
+  },
+  "g20261215135832_donchian_ens_US100_4h": {
+   "at": "2026-12-15T13:58:33Z",
+   "runs": [
+    "g20261215135832_donchian_ens_US100_4h|US100|4h"
+   ],
+   "best_verdict": "słaba",
+   "title": "donchian_ens + ema_stack na US100 4h (wyjście: stan)",
+   "author": "generator"
+  },
+  "g20261215135833_ema_pullback_US500_1D": {
+   "at": "2026-12-15T13:58:33Z",
+   "runs": [
+    "g20261215135833_ema_pullback_US500_1D|US500|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "ema_pullback na US500 1D (wyjście: trend)",
+   "author": "generator"
+  },
+  "m20261215135833_squeeze_release_XAUUSD_4h": {
+   "at": "2026-12-15T13:58:34Z",
+   "runs": [
+    "m20261215135833_squeeze_release_XAUUSD_4h|XAUUSD|4h"
+   ],
+   "best_verdict": "słaba",
+   "title": "Wariant: Wybicie ze ściśnięcia zmienności zgodnie z trendem wyższego interwału — interwał 4h",
+   "author": "generator"
+  },
+  "t20261215135835_hma_turn_XAUUSD_1h": {
+   "at": "2026-12-15T13:58:37Z",
+   "runs": [
+    "t20261215135835_hma_turn_XAUUSD_1h|XAUUSD|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Transfer: hma_turn + er_trend na ETHUSDT 1h (wyjście: mieszane) → XAUUSD",
+   "author": "generator"
   }
  },
  "struct_hashes": {
@@ -712,7 +766,13 @@
   "8def00d0f759": "t20261215115338_ema_pullback_US500_1h|US500|1h",
   "548f4cc871f3": "t20261215115339_vol_breakout_US100_1D|US100|1D",
   "f01521a66820": "m20261215115341_ema_pullback_ETHUSDT_4h|ETHUSDT|4h",
-  "23b3020ad71f": "m20261215115345_donchian_trend_XAUUSD_1h|XAUUSD|1h"
+  "23b3020ad71f": "m20261215115345_donchian_trend_XAUUSD_1h|XAUUSD|1h",
+  "c95b914088b1": "g20261215135827_ibs_revert_XAUUSD_1D|XAUUSD|1D",
+  "51c655f1d3dc": "g20261215135832_ibs_revert_ETHUSDT_1D|ETHUSDT|1D",
+  "fcec21d2c45a": "g20261215135832_donchian_ens_US100_4h|US100|4h",
+  "3d462096118b": "g20261215135833_ema_pullback_US500_1D|US500|1D",
+  "e8f8fb6a5ce3": "m20261215135833_squeeze_release_XAUUSD_4h|XAUUSD|4h",
+  "3f41cf2fa225": "t20261215135835_hma_turn_XAUUSD_1h|XAUUSD|1h"
  },
  "srs": [
   0.030517,
@@ -802,7 +862,13 @@
   -0.015624,
   0.021577,
   0.044273,
-  0.019242
+  0.019242,
+  -0.024662,
+  0.028559,
+  0.039727,
+  0.012758,
+  0.029701,
+  0.041179
  ],
  "by_block": {
   "donchian_ens9": {
@@ -843,17 +909,18 @@
    }
   },
   "donchian_ens": {
-   "runs": 1,
+   "runs": 2,
    "best_score": 2.758372,
    "verdicts": {
-    "odrzucona": 1
+    "odrzucona": 1,
+    "słaba": 1
    }
   },
   "hma_turn": {
-   "runs": 4,
+   "runs": 5,
    "best_score": 1.621261,
    "verdicts": {
-    "obiecująca": 2,
+    "obiecująca": 3,
     "słaba": 1,
     "odrzucona": 1
    }
@@ -866,12 +933,12 @@
    }
   },
   "ema_pullback": {
-   "runs": 14,
+   "runs": 15,
    "best_score": 2.541785,
    "verdicts": {
     "mocny kandydat": 3,
     "obiecująca": 7,
-    "odrzucona": 3,
+    "odrzucona": 4,
     "słaba": 1
    }
   },
@@ -909,10 +976,11 @@
    }
   },
   "ibs_revert": {
-   "runs": 2,
+   "runs": 4,
    "best_score": 0.428302,
    "verdicts": {
-    "słaba": 2
+    "słaba": 2,
+    "odrzucona": 2
    }
   },
   "rsi_revert": {
@@ -987,11 +1055,12 @@
    }
   },
   "squeeze_release": {
-   "runs": 5,
+   "runs": 6,
    "best_score": 1.573529,
    "verdicts": {
     "odrzucona": 2,
-    "obiecująca": 3
+    "obiecująca": 3,
+    "słaba": 1
    }
   },
   "bb_revert": {
@@ -1037,24 +1106,24 @@
    "configs": 1103
   },
   "ETHUSDT": {
-   "runs": 19,
-   "configs": 1534
+   "runs": 20,
+   "configs": 1588
   },
   "SOLUSDT": {
    "runs": 1,
    "configs": 18
   },
   "XAUUSD": {
-   "runs": 17,
-   "configs": 979
+   "runs": 20,
+   "configs": 1279
   },
   "US500": {
-   "runs": 14,
-   "configs": 802
+   "runs": 15,
+   "configs": 826
   },
   "US100": {
-   "runs": 14,
-   "configs": 668
+   "runs": 15,
+   "configs": 680
   }
  },
  "holdout_used": 0,
@@ -1078,7 +1147,9 @@
   "m20261215002814_vol_breakout_ETHUSDT_1D|ETHUSDT|1D": 1,
   "g20261215091903_dip_buy_BTCUSDT_1h|BTCUSDT|1h": 1,
   "a20261215_ema_pullback_short_krypto|ETHUSDT|1h": 1,
-  "g20261214222826_vol_breakout_ETHUSDT_1D|ETHUSDT|1D": 1
+  "g20261214222826_vol_breakout_ETHUSDT_1D|ETHUSDT|1D": 1,
+  "r06_tsmom_pct_btc|ETHUSDT|1D": 1,
+  "m20261215025907_hma_turn_ETHUSDT_1h|ETHUSDT|1h": 1
  },
  "mutated": {
   "g20261214165447_ema_pullback_BTCUSDT_1h|BTCUSDT|1h": 1,
@@ -1090,7 +1161,7 @@
   "t20261214222825_ema_pullback_ETHUSDT_1h|ETHUSDT|1h": 2,
   "g20261214222826_vol_breakout_ETHUSDT_1D|ETHUSDT|1D": 1,
   "g20261214222816_inside_bar_XAUUSD_1h|XAUUSD|1h": 2,
-  "a20261215_squeeze_trend_htf|XAUUSD|1h": 1,
+  "a20261215_squeeze_trend_htf|XAUUSD|1h": 2,
   "m20261215091855_squeeze_release_XAUUSD_1h|XAUUSD|1h": 1,
   "g20261214222819_ema_pullback_ETHUSDT_4h|ETHUSDT|4h": 1,
   "u02_trend_wielorynkowy|XAUUSD|4h": 1
