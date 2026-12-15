@@ -9,6 +9,8 @@ python -m lab.agent_tools fetch-data BTCUSDT ETHUSDT XAUUSD US100 US500
 python -m lab.agent_tools summary --since <data i godzina ostatniej sekcji Wieczór w digest/>
 ```
 
+Przeczytaj też `LEKCJE.md` (wnioski z wcześniejszych wyników, m.in. nieudany HOLDOUT trendu BTC). Po każdym HOLDOUT dopisz tam nową lekcję.
+
 ## 1. Adwokat diabła (nowi kandydaci i mocni kandydaci, maks. 3)
 Dla każdego: `python -m lab.agent_tools review "<run_id>"` (pokazuje kryteria, pogłębione testy i kod klocków). Szukaj:
 - zaglądania w przyszłość, którego test mógł nie złapać (inne parametry, wyższy interwał, kalendarz),
