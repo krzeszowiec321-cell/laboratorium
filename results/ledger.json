@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 4361,
- "runs": 77,
- "hypotheses": 54,
+ "configs": 4700,
+ "runs": 83,
+ "hypotheses": 60,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -513,6 +513,60 @@
    "best_verdict": "odrzucona",
    "title": "bb_revert na BTCUSDT 1D (wyjście: mieszane)",
    "author": "generator"
+  },
+  "m20261215091855_squeeze_release_XAUUSD_1h": {
+   "at": "2026-12-15T09:19:03Z",
+   "runs": [
+    "m20261215091855_squeeze_release_XAUUSD_1h|XAUUSD|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Wariant: Wybicie ze ściśnięcia zmienności zgodnie z trendem wyższego interwału — wyjście mieszane",
+   "author": "generator"
+  },
+  "g20261215091903_dip_buy_BTCUSDT_1h": {
+   "at": "2026-12-15T09:19:04Z",
+   "runs": [
+    "g20261215091903_dip_buy_BTCUSDT_1h|BTCUSDT|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "dip_buy na BTCUSDT 1h (wyjście: mieszane)",
+   "author": "generator"
+  },
+  "g20261215091904_smma_bands_US500_1h": {
+   "at": "2026-12-15T09:19:06Z",
+   "runs": [
+    "g20261215091904_smma_bands_US500_1h|US500|1h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "smma_bands + adx_range na US500 1h (wyjście: trend)",
+   "author": "generator"
+  },
+  "m20261215091906_ema_pullback_ETHUSDT_1D": {
+   "at": "2026-12-15T09:19:06Z",
+   "runs": [
+    "m20261215091906_ema_pullback_ETHUSDT_1D|ETHUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Wariant: ema_pullback na BTCUSDT 1h (wyjście: trend) — interwał 1D",
+   "author": "generator"
+  },
+  "t20261215091906_donchian_breakout_US500_4h": {
+   "at": "2026-12-15T09:19:07Z",
+   "runs": [
+    "t20261215091906_donchian_breakout_US500_4h|US500|4h"
+   ],
+   "best_verdict": "słaba",
+   "title": "Transfer: Trend BTC (wybicie Donchiana) → US500",
+   "author": "generator"
+  },
+  "g20261215091907_macd_cross_US500_1h": {
+   "at": "2026-12-15T09:19:07Z",
+   "runs": [
+    "g20261215091907_macd_cross_US500_1h|US500|1h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "macd_cross na US500 1h (wyjście: trend)",
+   "author": "generator"
   }
  },
  "struct_hashes": {
@@ -592,7 +646,13 @@
   "d99370ef0bb2": "a20261215_nr_zloto_sesja|XAUUSD|1h",
   "3ca033e3e4b8": "a20261215_squeeze_trend_htf|XAUUSD|1h",
   "5626cb379af8": "a20261215_squeeze_trend_htf|US100|1h",
-  "86316283cce0": "g20261215065638_bb_revert_BTCUSDT_1D|BTCUSDT|1D"
+  "86316283cce0": "g20261215065638_bb_revert_BTCUSDT_1D|BTCUSDT|1D",
+  "adfc5253e3ac": "m20261215091855_squeeze_release_XAUUSD_1h|XAUUSD|1h",
+  "54d3c97012b7": "g20261215091903_dip_buy_BTCUSDT_1h|BTCUSDT|1h",
+  "f57afd5b8cf5": "g20261215091904_smma_bands_US500_1h|US500|1h",
+  "fb9fa2eea730": "m20261215091906_ema_pullback_ETHUSDT_1D|ETHUSDT|1D",
+  "a39fa5b6c01c": "t20261215091906_donchian_breakout_US500_4h|US500|4h",
+  "0af0b8a2a0f2": "g20261215091907_macd_cross_US500_1h|US500|1h"
  },
  "srs": [
   0.030517,
@@ -670,7 +730,13 @@
   0.011787,
   0.043717,
   0.046171,
-  -0.02722
+  -0.02722,
+  0.043717,
+  0.04463,
+  0.00364,
+  0.028051,
+  0.023482,
+  0.003455
  ],
  "by_block": {
   "donchian_ens9": {
@@ -688,11 +754,12 @@
    }
   },
   "donchian_breakout": {
-   "runs": 3,
+   "runs": 4,
    "best_score": 5.250778,
    "verdicts": {
     "obiecująca": 1,
-    "odrzucona": 2
+    "odrzucona": 2,
+    "słaba": 1
    }
   },
   "pma_band": {
@@ -733,12 +800,12 @@
    }
   },
   "ema_pullback": {
-   "runs": 11,
+   "runs": 12,
    "best_score": 2.541785,
    "verdicts": {
     "mocny kandydat": 3,
     "obiecująca": 6,
-    "odrzucona": 1,
+    "odrzucona": 2,
     "słaba": 1
    }
   },
@@ -854,11 +921,11 @@
    }
   },
   "squeeze_release": {
-   "runs": 4,
+   "runs": 5,
    "best_score": 1.573529,
    "verdicts": {
     "odrzucona": 2,
-    "obiecująca": 2
+    "obiecująca": 3
    }
   },
   "bb_revert": {
@@ -867,28 +934,49 @@
    "verdicts": {
     "odrzucona": 1
    }
+  },
+  "dip_buy": {
+   "runs": 1,
+   "best_score": 0.866288,
+   "verdicts": {
+    "obiecująca": 1
+   }
+  },
+  "smma_bands": {
+   "runs": 1,
+   "best_score": 0.039651,
+   "verdicts": {
+    "odrzucona": 1
+   }
+  },
+  "macd_cross": {
+   "runs": 1,
+   "best_score": -0.052596,
+   "verdicts": {
+    "odrzucona": 1
+   }
   }
  },
  "by_market": {
   "BTCUSDT": {
-   "runs": 23,
-   "configs": 1058
+   "runs": 24,
+   "configs": 1103
   },
   "ETHUSDT": {
-   "runs": 16,
-   "configs": 1318
+   "runs": 17,
+   "configs": 1342
   },
   "SOLUSDT": {
    "runs": 1,
    "configs": 18
   },
   "XAUUSD": {
-   "runs": 14,
-   "configs": 806
+   "runs": 15,
+   "configs": 926
   },
   "US500": {
-   "runs": 10,
-   "configs": 628
+   "runs": 13,
+   "configs": 778
   },
   "US100": {
    "runs": 13,
@@ -907,7 +995,7 @@
   "a20261215_hts_ger40_czas": "2026-12-15T06:56:34Z"
  },
  "transferred": {
-  "r02_btc_trend_wyjscia|BTCUSDT|4h": 1,
+  "r02_btc_trend_wyjscia|BTCUSDT|4h": 2,
   "u02_trend_wielorynkowy|ETHUSDT|4h": 2,
   "g20261214203902_close_streak_ETHUSDT_1D|ETHUSDT|1D": 1,
   "g20261214165447_ema_pullback_BTCUSDT_1h|BTCUSDT|1h": 1,
@@ -922,8 +1010,9 @@
   "g20261214165442_hma_turn_ETHUSDT_1h|ETHUSDT|1h": 3,
   "m20261214203859_ema_pullback_BTCUSDT_1h|BTCUSDT|1h": 1,
   "u02_trend_wielorynkowy|BTCUSDT|4h": 1,
-  "t20261214222825_ema_pullback_ETHUSDT_1h|ETHUSDT|1h": 1,
+  "t20261214222825_ema_pullback_ETHUSDT_1h|ETHUSDT|1h": 2,
   "g20261214222826_vol_breakout_ETHUSDT_1D|ETHUSDT|1D": 1,
-  "g20261214222816_inside_bar_XAUUSD_1h|XAUUSD|1h": 2
+  "g20261214222816_inside_bar_XAUUSD_1h|XAUUSD|1h": 2,
+  "a20261215_squeeze_trend_htf|XAUUSD|1h": 1
  }
 }
