@@ -98,9 +98,12 @@ def random_spec(lg, rng):
 def _short(title, n=70):
     """Tytuł bazowy bez narastających prefiksów i dopisków mutacji."""
     t = title
-    for pre in ("Wariant: ", "Transfer: "):
-        while t.startswith(pre):
-            t = t[len(pre):]
+    changed = True
+    while changed:
+        changed = False
+        for pre in ("Wariant: ", "Transfer: ", "Nowość — ", "Nowość: "):
+            if t.startswith(pre):
+                t, changed = t[len(pre):], True
     t = t.split(" — ")[0].split(" → ")[0]
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
