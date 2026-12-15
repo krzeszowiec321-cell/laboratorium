@@ -191,6 +191,28 @@ def transfer_spec(lg, rng):
     return s
 
 
+def _has_signals(s):
+    """Szybki test jednego zestawu: czy połączenie w ogóle daje wejścia (min. 10 w historii)."""
+    try:
+        from . import compose
+        sym, tf = s["markets"][0], s["tfs"][0]
+        if not E.available(sym):
+            return True
+        df = E.bars(sym, tf)
+        p = SP.expand(SP.param_lists(s), 1, 0, s)[0]
+        kw = compose.build(df, s, p)
+        n = 0
+        for k in ("long_sig", "short_sig"):
+            if kw.get(k) is not None:
+                n += int(np.sum(kw[k]))
+        for k in ("pend_long", "pend_short"):
+            if kw.get(k) is not None:
+                n += int(np.sum(~np.isnan(np.asarray(kw[k], float))))
+        return n >= 10
+    except Exception:
+        return True
+
+
 def make(lg, max_tries=40):
     rng = _rng()
     lb = store.leaderboard()
@@ -209,6 +231,8 @@ def make(lg, max_tries=40):
             continue
         hs = [SP.structure_hash(s, m, t) for m in s["markets"] for t in s["tfs"]]
         if all(h in lg["struct_hashes"] for h in hs):
+            continue
+        if not _has_signals(s):   # sprzeczne połączenie (np. wyprzedanie + filtr RSI > 50) — nie marnujemy przebiegu
             continue
         month = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
         path = os.path.join(C.QUEUE, "auto", f"{month}.jsonl")
