@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 3633,
- "runs": 66,
- "hypotheses": 48,
+ "configs": 4361,
+ "runs": 77,
+ "hypotheses": 54,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -454,6 +454,65 @@
    "best_verdict": "słaba",
    "title": "Transfer: vol_breakout + adx_trend na ETHUSDT 1D (wyjście: mieszane) → US100",
    "author": "generator"
+  },
+  "a20261215_ema_pullback_short_krypto": {
+   "at": "2026-12-15T06:56:24Z",
+   "runs": [
+    "a20261215_ema_pullback_short_krypto|BTCUSDT|1h",
+    "a20261215_ema_pullback_short_krypto|ETHUSDT|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Cofnięcie do EMA tylko na spadki (short) — BTC i ETH 1h",
+   "author": "agent-analityk"
+  },
+  "a20261215_di_cross_poza_krypto": {
+   "at": "2026-12-15T06:56:24Z",
+   "runs": [
+    "a20261215_di_cross_poza_krypto|XAUUSD|4h",
+    "a20261215_di_cross_poza_krypto|US100|4h",
+    "a20261215_di_cross_poza_krypto|US500|4h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Przecięcie linii +DI/−DI poza krypto — złoto, US100, US500 4h",
+   "author": "agent-analityk"
+  },
+  "a20261215_ema_pullback_funding": {
+   "at": "2026-12-15T06:56:30Z",
+   "runs": [
+    "a20261215_ema_pullback_funding|BTCUSDT|1h",
+    "a20261215_ema_pullback_funding|ETHUSDT|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Cofnięcie do EMA z filtrem przegrzania (funding) — BTC i ETH 1h",
+   "author": "agent-analityk"
+  },
+  "a20261215_nr_zloto_sesja": {
+   "at": "2026-12-15T06:56:34Z",
+   "runs": [
+    "a20261215_nr_zloto_sesja|XAUUSD|1h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Wąska świeca na złocie, wybicia tylko przed sesją COMEX — 1h",
+   "author": "agent-analityk"
+  },
+  "a20261215_squeeze_trend_htf": {
+   "at": "2026-12-15T06:56:38Z",
+   "runs": [
+    "a20261215_squeeze_trend_htf|XAUUSD|1h",
+    "a20261215_squeeze_trend_htf|US100|1h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Wybicie ze ściśnięcia zmienności zgodnie z trendem wyższego interwału — złoto i US100 1h",
+   "author": "agent-analityk"
+  },
+  "g20261215065638_bb_revert_BTCUSDT_1D": {
+   "at": "2026-12-15T06:56:40Z",
+   "runs": [
+    "g20261215065638_bb_revert_BTCUSDT_1D|BTCUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "bb_revert na BTCUSDT 1D (wyjście: mieszane)",
+   "author": "generator"
   }
  },
  "struct_hashes": {
@@ -522,7 +581,18 @@
   "023a35553445": "m20261215045656_inside_bar_XAUUSD_1D|XAUUSD|1D",
   "80ba65e50428": "g20261215045657_vol_breakout_ETHUSDT_1D|ETHUSDT|1D",
   "652e8d1bac70": "g20261215045657_chop_trend_start_BTCUSDT_4h|BTCUSDT|4h",
-  "4f11df29b010": "t20261215045659_vol_breakout_US100_1D|US100|1D"
+  "4f11df29b010": "t20261215045659_vol_breakout_US100_1D|US100|1D",
+  "2f4d16ceb2b6": "a20261215_ema_pullback_short_krypto|BTCUSDT|1h",
+  "86a8f43e7380": "a20261215_ema_pullback_short_krypto|ETHUSDT|1h",
+  "b21cb638fd35": "a20261215_di_cross_poza_krypto|XAUUSD|4h",
+  "3b3b7a1e3e34": "a20261215_di_cross_poza_krypto|US100|4h",
+  "039c21b8cd00": "a20261215_di_cross_poza_krypto|US500|4h",
+  "fa16ef7061c5": "a20261215_ema_pullback_funding|BTCUSDT|1h",
+  "7b5fb285a0c1": "a20261215_ema_pullback_funding|ETHUSDT|1h",
+  "d99370ef0bb2": "a20261215_nr_zloto_sesja|XAUUSD|1h",
+  "3ca033e3e4b8": "a20261215_squeeze_trend_htf|XAUUSD|1h",
+  "5626cb379af8": "a20261215_squeeze_trend_htf|US100|1h",
+  "86316283cce0": "g20261215065638_bb_revert_BTCUSDT_1D|BTCUSDT|1D"
  },
  "srs": [
   0.030517,
@@ -589,7 +659,18 @@
   0.027822,
   0.041094,
   0.059238,
-  0.024843
+  0.024843,
+  0.018931,
+  0.034227,
+  -0.00026,
+  0.007937,
+  -0.003496,
+  0.066633,
+  0.044839,
+  0.011787,
+  0.043717,
+  0.046171,
+  -0.02722
  ],
  "by_block": {
   "donchian_ens9": {
@@ -652,18 +733,21 @@
    }
   },
   "ema_pullback": {
-   "runs": 7,
+   "runs": 11,
    "best_score": 2.541785,
    "verdicts": {
     "mocny kandydat": 3,
-    "obiecująca": 4
+    "obiecująca": 6,
+    "odrzucona": 1,
+    "słaba": 1
    }
   },
   "di_cross": {
-   "runs": 1,
+   "runs": 4,
    "best_score": 1.569298,
    "verdicts": {
-    "mocny kandydat": 1
+    "mocny kandydat": 1,
+    "odrzucona": 3
    }
   },
   "tsmom": {
@@ -676,10 +760,11 @@
    }
   },
   "nr_breakout": {
-   "runs": 1,
+   "runs": 2,
    "best_score": 0.516317,
    "verdicts": {
-    "słaba": 1
+    "słaba": 1,
+    "odrzucona": 1
    }
   },
   "turn_of_month": {
@@ -769,37 +854,45 @@
    }
   },
   "squeeze_release": {
-   "runs": 2,
-   "best_score": 0.475487,
+   "runs": 4,
+   "best_score": 1.573529,
    "verdicts": {
-    "odrzucona": 2
+    "odrzucona": 2,
+    "obiecująca": 2
+   }
+  },
+  "bb_revert": {
+   "runs": 1,
+   "best_score": -0.204034,
+   "verdicts": {
+    "odrzucona": 1
    }
   }
  },
  "by_market": {
   "BTCUSDT": {
-   "runs": 20,
-   "configs": 738
+   "runs": 23,
+   "configs": 1058
   },
   "ETHUSDT": {
-   "runs": 14,
-   "configs": 1198
+   "runs": 16,
+   "configs": 1318
   },
   "SOLUSDT": {
    "runs": 1,
    "configs": 18
   },
   "XAUUSD": {
-   "runs": 11,
-   "configs": 582
+   "runs": 14,
+   "configs": 806
   },
   "US500": {
-   "runs": 9,
-   "configs": 620
+   "runs": 10,
+   "configs": 628
   },
   "US100": {
-   "runs": 11,
-   "configs": 477
+   "runs": 13,
+   "configs": 533
   }
  },
  "holdout_used": 0,
@@ -810,7 +903,8 @@
   "r05_spadki_blisko_szczytu": "2026-12-14T16:42:35Z",
   "r05b_connors_rsi2_indeksy": "2026-12-14T16:42:35Z",
   "u02_trend_wielorynkowy": "2026-12-14T16:42:35Z",
-  "u03_tsmom_wolne": "2026-12-14T16:42:35Z"
+  "u03_tsmom_wolne": "2026-12-14T16:42:35Z",
+  "a20261215_hts_ger40_czas": "2026-12-15T06:56:34Z"
  },
  "transferred": {
   "r02_btc_trend_wyjscia|BTCUSDT|4h": 1,
