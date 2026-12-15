@@ -1126,7 +1126,7 @@
    "configs": 680
   }
  },
- "holdout_used": 0,
+ "holdout_used": 1,
  "seen": {
   "r09_nr7_zloto_trend": "2026-12-14T16:42:34Z",
   "r03_przelom_miesiaca_indeksy": "2026-12-14T16:42:34Z",
