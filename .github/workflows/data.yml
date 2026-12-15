@@ -14,7 +14,18 @@ env:
 jobs:
   wydanie:
     runs-on: ubuntu-latest
+    outputs:
+      cfd: ${{ steps.lista.outputs.cfd }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Lista rynków CFD (także dopisanych przez dział nowości)
+        id: lista
+        run: echo "cfd=$(python -c "import json; from lab import config as C; print(json.dumps([m for m, v in C.MARKETS.items() if v['source'] == 'dukascopy']))")" >> "$GITHUB_OUTPUT"
       - name: Wydanie "dane" istnieje
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rynek: [XAUUSD, XAGUSD, US100, US500, GER40]
+        rynek: ${{ fromJSON(needs.wydanie.outputs.cfd) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

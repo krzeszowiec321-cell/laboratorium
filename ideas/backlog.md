@@ -20,5 +20,13 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 5. **Dryf przed posiedzeniem FOMC.** Daty posiedzeń jako plik `lab/custom/fomc_dates.py` (publiczne daty od 2013). Raport 26.11, nr 11.
 6. **Filtr godzin dla strategii bota (DTR Trap).** Sprawdzenie, które sesje UTC niosą wynik. Uwaga: to kalendarz, więc łatwo o dopasowanie do historii. Tylko jako opis, bez zmiany bota.
 
+## Nowe kierunki (dział nowości, agent-odkrywca)
+1. **Ropa WTI i Brent** (HistData `wtiusd`, `bcousd`). Trend i sezonowość zapasów: środowy raport EIA, okresy wysokiej zmienności.
+2. **USD/JPY i EUR/USD na 1h i 4h.** Powrót do średniej w sesji azjatyckiej, wybicia w sesji londyńskiej.
+3. **Indeksy spoza USA: Nikkei (`jpxjpy`), FTSE (`ukxgbp`), Euro Stoxx 50 (`etxeur`).** Przełom miesiąca i dip-buying, porównanie z US500.
+4. **Indeks dolara (`udxusd`) jako filtr reżimu dla złota i krypto.** Wymaga klocka z dostępem do drugiego rynku.
+5. **Różnica złoto–srebro (spread/ratio)** jako sygnał powrotu do średniej. Strategia własna z dwoma rynkami.
+6. **Krypto poza trendem:** powrót do średniej po skrajnym fundingu (z filtrem), weekendowe luki na altach, ETH/BTC jako filtr.
+
 ## Nie testujemy (dowody zerowe lub ujemne, z naszych badań i raportu 26.11)
 Ehlers i egzotyczne wskaźniki, Heikin-Ashi/Renko, ICT/SMC/FVG, Elliott, Fibonacci jako sygnał, Wyckoff, skrypty ML z TradingView, dzień tygodnia i miesiąca na BTC, halving, okrągłe liczby, kontrariański funding 1h–1D, luki CME, nocny dryf indeksów, sezonowość złota, realne stopy dla złota. Także rodziny już odrzucone wcześniej: STRB (wybicie zakresu sesji), TP1 50% + BE na BTC 5m, Auto Trend Lines / Chart Pattern Blueprint na sztywnym SL/TP, RSIM, WaveTrend, MCE, DTR, VWAP, MMZX.

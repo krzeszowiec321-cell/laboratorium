@@ -40,6 +40,8 @@ Zmiany 2026-12-15 (zaostrzenie, przed obejrzeniem wyników kolejnych hipotez): c
 
 Test w przód (obserwacja): każdy mocny kandydat jest liczony na nowych danych od chwili odkrycia, bez czekania na HOLDOUT.
 
+Dział nowości (od 2026-12-15): osobna ścieżka z tymi samymi kryteriami c1–c11 i tym samym rejestrem prób (deflowany Sharpe liczy próby obu ścieżek razem). Ranking działu porządkuje wyniki według werdyktu, a potem według wyniku pomnożonego przez nowość: 1 minus najwyższa korelacja dziennych wyników z czołówką obu rankingów. Nowe rynki dopisuje się tylko w `lab/markets_extra.py`. Finalistów z obu ścieżek zgłasza agent wieczorny, łączny limit to 2 tygodniowo.
+
 ## Pogłębione testy kandydatów (automatyczne)
 
 Opóźnienie wejścia o 1 bar, przesunięcie siatki barów o pół interwału, walk-forward wyboru parametrów (co rok najlepszy zestaw z przeszłości handluje kolejny rok). Agent wieczorny proponuje finalistę tylko wtedy, gdy wszystkie trzy wypadły dodatnio.

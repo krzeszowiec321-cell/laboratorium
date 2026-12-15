@@ -40,7 +40,7 @@ def daily_series(r, spread=False):
 
 
 def build():
-    lb = [r for r in store.leaderboard() if r.get("verdict") in ("mocny kandydat", "kandydat")]
+    lb = [r for r in store.leaderboard() + store.leaderboard_nov() if r.get("verdict") in ("mocny kandydat", "kandydat")]
     lb.sort(key=lambda r: (r["verdict"] == "mocny kandydat", r["best"].get("score") or 0), reverse=True)
     chosen, series, spreads, groups = [], {}, {}, set()
     for r in lb:

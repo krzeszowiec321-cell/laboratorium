@@ -39,10 +39,12 @@ def _f(x, d=2):
     return "—" if x is None else f"{x:+.{d}f}"
 
 
-def summary(since=None):
+def summary(since=None, track=None):
     runs = store.all_runs()
     if since:
         runs = [r for r in runs if r.get("finished", "") >= since]
+    if track:
+        runs = [r for r in runs if r.get("track", "glowny") == track]
     lg = store.ledger()
     print(f"Rejestr: {lg['hypotheses']} hipotez, {lg['runs']} przebiegów, {lg['configs']} zestawów; HOLDOUT użyty {lg.get('holdout_used', 0)}×")
     print(f"Przebiegi od {since or 'początku'}: {len(runs)}")
@@ -154,14 +156,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     a1 = sub.add_parser("fetch-data"); a1.add_argument("syms", nargs="*")
-    a2 = sub.add_parser("summary"); a2.add_argument("--since", default=None)
+    a2 = sub.add_parser("summary"); a2.add_argument("--since", default=None); a2.add_argument("--track", default=None)
     a3 = sub.add_parser("review"); a3.add_argument("run_id")
     a4 = sub.add_parser("dry-run"); a4.add_argument("path")
     a = ap.parse_args(argv)
     if a.cmd == "fetch-data":
         fetch_data(a.syms)
     elif a.cmd == "summary":
-        summary(a.since)
+        summary(a.since, a.track)
     elif a.cmd == "review":
         review(a.run_id)
     else:

@@ -58,6 +58,8 @@ def normalize(raw, path=None):
     s.setdefault("author", "nieznany")
     s.setdefault("source", "")
     s["priority"] = int(s.get("priority", 5))
+    # ścieżka: "glowny" (dotychczasowe laboratorium) albo "nowosci" (dział nowości: inne rynki i mechanizmy)
+    s["track"] = "nowosci" if (str(s.get("track", "")) == "nowosci" or (path and "/nowosci/" in str(path).replace("\\", "/"))) else "glowny"
     s["markets"] = [m for m in _as_list(s.get("markets", ["BTCUSDT"]))]
     for m in s["markets"]:
         if m not in C.MARKETS:

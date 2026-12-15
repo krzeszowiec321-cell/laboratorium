@@ -11,7 +11,7 @@ python -m lab.agent_tools summary --since <data i godzina ostatniej sekcji Wiecz
 
 Przeczytaj też `LEKCJE.md` (wnioski z wcześniejszych wyników, m.in. nieudany HOLDOUT trendu BTC). Po każdym HOLDOUT dopisz tam nową lekcję.
 
-## 1. Adwokat diabła (nowi kandydaci i mocni kandydaci, maks. 3)
+## 1. Adwokat diabła (nowi kandydaci i mocni kandydaci z obu ścieżek, maks. 3; ranking działu nowości: `docs/data/nowosci.json`)
 Dla każdego: `python -m lab.agent_tools review "<run_id>"` (pokazuje kryteria, pogłębione testy i kod klocków). Szukaj:
 - zaglądania w przyszłość, którego test mógł nie złapać (inne parametry, wyższy interwał, kalendarz),
 - reguły niewykonalnej na żywo (stała godzina przy szerokim spreadzie, zlecenie na cenie, której nie było),

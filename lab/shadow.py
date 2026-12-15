@@ -17,7 +17,7 @@ def main():
     tracked = {f.get("run_id") for f in fin}
     # obserwacja: każdy mocny kandydat od chwili odkrycia (zegar na nowych danych startuje od razu, HOLDOUT nietknięty)
     obs = []
-    for r in store.leaderboard():
+    for r in store.leaderboard() + store.leaderboard_nov():
         if r.get("verdict") == "mocny kandydat" and r["run_id"] not in tracked and r.get("best"):
             obs.append(dict(strategy_hash=r.get("strategy_hash"), run_id=r["run_id"], title=r["title"] + " (obserwacja)",
                             market=r["market"], tf=r["tf"], params=r["best"]["params"], spec_id=r["spec_id"],

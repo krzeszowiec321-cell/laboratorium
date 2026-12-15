@@ -60,7 +60,7 @@ jobs:
         run: gh release download dane -p '*_missing.json' -D data --clobber || true
 
       - name: Cykl badań
-        run: python -m lab.runner --budget ${{ github.event.inputs.budget || '10' }} --max-specs ${{ github.event.inputs.max_specs || '8' }}
+        run: python -m lab.runner --budget ${{ github.event.inputs.budget || '10' }} --max-specs ${{ github.event.inputs.max_specs || '8' }} --max-nov 4
 
       - name: Zapisz wyniki
         run: |

@@ -1174,7 +1174,7 @@ code { background: var(--well); }
 .mini-dot { background: var(--c-green) !important; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
 
 /* kolor każdej sekcji */
-#teraz { --sc: var(--c-violet); } #znaleziska { --sc: var(--c-green); } #zdarzenia { --sc: var(--c-blue); }
+#teraz { --sc: var(--c-violet); } #znaleziska { --sc: var(--c-green); } #nowosci { --sc: #e879f9; } #zdarzenia { --sc: var(--c-blue); }
 #historia { --sc: var(--c-orange); } #kolejka { --sc: var(--c-teal); } #cmentarz { --sc: var(--c-pink); }
 #notatki { --sc: var(--c-indigo); } #finalisci { --sc: var(--c-gold); } #portfel { --sc: var(--c-cyan); } #jak { --sc: var(--c-violet); }
 .sec { border-top: 1px solid var(--rule); }
@@ -1187,10 +1187,14 @@ code { background: var(--well); }
 /* menu: kolorowa kropka i podkreślenie w kolorze sekcji */
 .toc { background: rgba(31, 33, 38, 0.95); border-bottom-color: var(--rule); }
 .toc li:nth-child(1) { --sc: var(--c-violet); } .toc li:nth-child(2) { --sc: var(--c-green); }
-.toc li:nth-child(3) { --sc: var(--c-blue); }   .toc li:nth-child(4) { --sc: var(--c-orange); }
-.toc li:nth-child(5) { --sc: var(--c-teal); }   .toc li:nth-child(6) { --sc: var(--c-pink); }
-.toc li:nth-child(7) { --sc: var(--c-indigo); } .toc li:nth-child(8) { --sc: var(--c-gold); }
-.toc li:nth-child(9) { --sc: var(--c-cyan); }   .toc li:nth-child(10) { --sc: var(--c-violet); }
+.toc li:nth-child(3) { --sc: #e879f9; }          .toc li:nth-child(4) { --sc: var(--c-blue); }
+.toc li:nth-child(5) { --sc: var(--c-orange); } .toc li:nth-child(6) { --sc: var(--c-teal); }
+.toc li:nth-child(7) { --sc: var(--c-pink); }   .toc li:nth-child(8) { --sc: var(--c-indigo); }
+.toc li:nth-child(9) { --sc: var(--c-gold); }   .toc li:nth-child(10) { --sc: var(--c-cyan); }
+.toc li:nth-child(11) { --sc: var(--c-violet); }
+.nov-note { margin: -6px 0 22px 0; padding: 6px 12px; border-left: 3px solid #e879f9; background: rgba(232, 121, 249, 0.08);
+  border-radius: 0 6px 6px 0; color: var(--ink-2); font-size: 14px; }
+.nov-note b { color: #f0abfc; }
 .toc a { color: var(--ink-2); justify-content: flex-start; }
 .toc a::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); align-self: center; flex: none; margin-right: 2px; }
 .toc a:hover { color: var(--sc); }

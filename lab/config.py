@@ -57,9 +57,29 @@ MARKETS = {
     "GER40":   dict(start="2013-10-01", spread=("pts", 1.5), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00015, fin_s=0.00005,
                     group="index", day="de_cash", controls=["US500"], source="dukascopy", duka="deuidxeur"),
 }
+# rynki dopisane przez dział nowości (lab/markets_extra.py) — błędny plik nie może zatrzymać laboratorium
+EXTRA_MAIN = []
+try:
+    from .markets_extra import EXTRA as _EXTRA
+    for _k, _v in dict(_EXTRA).items():
+        if _k in MARKETS or not isinstance(_v, dict):
+            continue
+        _need = {"start", "spread", "comm", "comm_tp", "slip", "fin_l", "fin_s", "group", "day", "source"}
+        if _need <= set(_v) and _v["day"] in ("utc", "fx", "ny_cash", "de_cash") and _v["source"] in ("binance", "dukascopy"):
+            _v = dict(_v)
+            _v.setdefault("controls", [])
+            MARKETS[_k] = _v
+            EXTRA_MAIN.append(_k)
+except Exception as _e:  # pragma: no cover
+    import sys as _sys
+    print(f"UWAGA: pomijam lab/markets_extra.py ({_e})", file=_sys.stderr)
+
 # rynki, na których generator szuka (kontrolne służą do sprawdzania)
 MAIN = ["BTCUSDT", "ETHUSDT", "XAUUSD", "US100", "US500", "BNBUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "DOGEUSDT"]
 TFS = [60, 240, "D"]
+
+# dział nowości szuka na wszystkich rynkach głównych i na nowo dopisanych
+NOV_MAIN = MAIN + [m for m in EXTRA_MAIN if m not in MAIN]
 
 # Rynki kontrolne krypto: wszystkie pozostałe monety z wystarczającą historią (kryterium c6: większość z nich na plusie)
 CRYPTO_CONTROLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "DOGEUSDT"]

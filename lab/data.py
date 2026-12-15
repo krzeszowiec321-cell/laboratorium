@@ -306,7 +306,7 @@ def fetch_histdata_period(pair, year, month=None):
 
 def fetch_histdata(sym, start_ms, log=print):
     """Cała dostępna historia od start_ms: pełne lata jako pliki roczne, bieżący rok miesiącami."""
-    pair = HISTDATA[sym]
+    pair = C.MARKETS[sym].get("histdata") or HISTDATA[sym]
     now = pd.Timestamp.utcnow().tz_localize(None)
     y0 = pd.Timestamp(start_ms, unit="ms").year
     parts = []
@@ -335,6 +335,26 @@ def fetch_histdata(sym, start_ms, log=print):
     a = np.vstack(parts)
     a = a[a[:, 0] >= start_ms]
     return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5])
+
+
+def match_scale(new, old, fixed=None):
+    """Dopasowuje skalę cen Dukascopy do istniejącej historii (różne instrumenty mają różne dzielniki punktów)."""
+    if fixed:
+        new = new.copy(); new[:, 1:5] *= 1000.0 / float(fixed)   # fetch_dukascopy dzieli domyślnie przez ok. 1000
+    if len(old) == 0:
+        return new
+    ref = float(old[-1, 4])
+    first = float(np.median(new[: min(len(new), 288), 4]))
+    if ref <= 0 or first <= 0:
+        return new
+    r = first / ref
+    if 0.7 < r < 1.43:
+        return new
+    for f in (10.0, 100.0, 1000.0, 0.1, 0.01, 0.001):
+        if 0.7 < r / f < 1.43:
+            out = new.copy(); out[:, 1:5] /= f
+            return out
+    return None
 
 
 # ----------------------------------------------------------------------------- kontrola jakości
@@ -386,7 +406,7 @@ def update(sym, log=print):
         deadline = t0 + budget
         a_cur = old
         used = "dukascopy"
-        if len(old) == 0 and sym in HISTDATA:
+        if len(old) == 0 and (cfg.get("histdata") or sym in HISTDATA):
             log(f"  {sym}: pierwsze pobranie z HistData (historia M1)")
             hd = fetch_histdata(sym, start_ms, log)
             if len(hd):
@@ -416,6 +436,10 @@ def update(sym, log=print):
             failed_all += failed
             done_days += len(todo[i:i + 60])
             if len(got):
+                got = match_scale(got, a_cur, cfg.get("duka_scale"))
+                if got is None:
+                    log(f"  {sym}: skala cen Dukascopy nie pasuje do historii — pomijam tę porcję")
+                    continue
                 a_cur = merge_save(sym, a_cur, got)
             left = [d for d in missing if d not in set(todo[:i + 60])]   # z listy braków jeszcze nieruszone
             with open(mpath, "w") as f:

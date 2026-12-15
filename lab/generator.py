@@ -118,9 +118,10 @@ def _raw_from(s):
     return r
 
 
-def mutate_spec(lg, rng):
+def mutate_spec(lg, rng, source=None):
     used = lg.setdefault("mutated", {})
-    lb = [r for r in store.leaderboard() if r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca", "słaba")
+    src = source if source is not None else store.leaderboard()
+    lb = [r for r in src if r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca", "słaba")
           and used.get(r["run_id"], 0) < MAX_MUTATIONS]
     if not lb:
         return None
@@ -213,8 +214,65 @@ def _has_signals(s):
         return True
 
 
-def make(lg, max_tries=40):
+def _coverage():
+    """Ile wyników „obiecująca” i lepszych mamy na grupę rynków i na mechanizm (pierwszy tag wejścia)."""
+    from .blocks import load_all
+    reg = load_all()
+    by_group, by_tag = {}, {}
+    for r in store.leaderboard() + store.leaderboard_nov():
+        if r.get("verdict") not in ("mocny kandydat", "kandydat", "obiecująca"):
+            continue
+        g = C.MARKETS.get(r["market"], {}).get("group", "?")
+        by_group[g] = by_group.get(g, 0) + 1
+        blk = (r.get("structure") or "").split(" ")[0]
+        b = reg.get(blk)
+        tag = b.tags[0] if b is not None and b.tags else "inne"
+        by_tag[tag] = by_tag.get(tag, 0) + 1
+    return by_group, by_tag
+
+
+def novelty_spec(lg, rng):
+    """Dział nowości: losowanie z premią za to, czego w rankingach jeszcze nie ma (rynek, mechanizm)."""
+    mk = [m for m in C.NOV_MAIN if E.available(m)]
+    if not mk:
+        return None
+    by_group, by_tag = _coverage()
+    runs_m = lg.get("by_market", {})
+    wm = [1.0 / (1 + by_group.get(C.MARKETS[m]["group"], 0)) ** 2 / np.sqrt(1 + runs_m.get(m, {}).get("runs", 0)) for m in mk]
+    sym = mk[int(rng.choice(len(mk), p=_w(wm)))]
+    grp = C.MARKETS[sym]["group"]
+    ents = [b for b in by_kind("entry").values() if b.auto and grp in b.groups]
+    if not ents:
+        return None
+    we = []
+    for b in ents:
+        tag = b.tags[0] if b.tags else "inne"
+        w = 1.0 / (1 + by_tag.get(tag, 0)) ** 2 / np.sqrt(1 + lg["by_block"].get(b.name, {}).get("runs", 0))
+        if grp == "crypto" and "trend" in b.tags:
+            w *= 0.2          # trend na krypto to główna ścieżka — tu szukamy czegoś innego
+        we.append(w)
+    eb = ents[int(rng.choice(len(ents), p=_w(we)))]
+    tfs = [t for t in C.TFS if _tf_ok(eb, C.tf_key(t))]
+    tf = tfs[int(rng.integers(len(tfs)))]
+    side = "long" if eb.sides == ("long",) else ("both" if rng.random() < 0.6 else "long")
+    filters = []
+    if rng.random() < 0.5:
+        fl = [f for f in by_kind("filter").values() if f.auto and grp in f.groups and _tf_ok(f, C.tf_key(tf)) and not f.needs]
+        if fl:
+            filters.append({"block": fl[int(rng.integers(len(fl)))].name})
+    ex, style = _exit_for(eb, rng)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    fnames = "+".join(f["block"] for f in filters)
+    return dict(id=f"n{stamp}_{eb.name}_{sym}_{C.tf_label(tf)}", author="generator", track="nowosci",
+                title=f"Nowość: {eb.name}{' + ' + fnames if fnames else ''} na {sym} {C.tf_label(tf)} (wyjście: {style})",
+                source="dział nowości: losowanie z premią za brakujące rynki i mechanizmy", priority=9,
+                markets=[sym], tfs=[tf], side=side, entry={"block": eb.name}, filters=filters, exit=ex, mode="nowość")
+
+
+def make(lg, max_tries=40, track="glowny"):
     rng = _rng()
+    if track == "nowosci":
+        return _make_nov(lg, rng, max_tries)
     lb = store.leaderboard()
     has_prom = any(r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca") for r in lb)
     has_any = any(r.get("verdict") == "słaba" for r in lb) or has_prom
@@ -241,5 +299,35 @@ def make(lg, max_tries=40):
             f.write(json.dumps(raw, ensure_ascii=False, default=str) + "\n")
         s["_path"] = os.path.relpath(path, C.ROOT)
         store.log("generator", f"Generator ({mode}): {s['title']}", spec_id=s["id"])
+        return s
+    return None
+
+
+def _make_nov(lg, rng, max_tries=40):
+    has_good = any(r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca", "słaba") for r in store.leaderboard_nov())
+    for _ in range(max_tries):
+        if has_good and rng.random() < 0.3:
+            raw = mutate_spec(lg, rng, source=store.leaderboard_nov())
+            if raw is not None:
+                raw["track"] = "nowosci"
+                raw["title"] = "Nowość — " + raw["title"]
+        else:
+            raw = novelty_spec(lg, rng)
+        if raw is None:
+            continue
+        try:
+            s = SP.normalize(raw)
+        except Exception:
+            continue
+        hs = [SP.structure_hash(s, m, t) for m in s["markets"] for t in s["tfs"]]
+        if all(h in lg["struct_hashes"] for h in hs) or not _has_signals(s):
+            continue
+        month = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
+        path = os.path.join(C.QUEUE, "auto", f"{month}.jsonl")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(raw, ensure_ascii=False, default=str) + "\n")
+        s["_path"] = os.path.relpath(path, C.ROOT)
+        store.log("generator", f"Dział nowości ({raw.get('mode', 'nowość')}): {s['title']}", spec_id=s["id"])
         return s
     return None

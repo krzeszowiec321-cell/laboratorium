@@ -46,7 +46,7 @@ def digests(n=14):
 def write_all(lg, run_info=None):
     os.makedirs(C.DOCS_DATA, exist_ok=True)
     specs, errs = SP.load_queue()
-    queue = [dict(id=s["id"], title=s["title"], author=s["author"], priority=s["priority"], markets=s["markets"],
+    queue = [dict(id=s["id"], title=s["title"], author=s["author"], priority=s["priority"], markets=s["markets"], track=s.get("track", "glowny"),
                   tfs=[C.tf_label(t) for t in s["tfs"]], side=s["side"], structure=SP.describe(s), source=s.get("source", ""),
                   path=s.get("_path")) for s in specs if s["id"] not in lg["done"]]
     queue.sort(key=lambda q: (q["priority"], q["path"] or ""))
@@ -75,6 +75,7 @@ def write_all(lg, run_info=None):
     store.dump(os.path.join(C.DOCS_DATA, "status.json"), status, indent=1)
     store.dump(os.path.join(C.DOCS_DATA, "runs.json"), [_slim(r) for r in runs])
     store.dump(os.path.join(C.DOCS_DATA, "leaderboard.json"), lb)
+    store.dump(os.path.join(C.DOCS_DATA, "nowosci.json"), store.leaderboard_nov())
     store.dump(os.path.join(C.DOCS_DATA, "queue.json"), queue)
     store.dump(os.path.join(C.DOCS_DATA, "activity.json"), store.activity(300))
     store.dump(os.path.join(C.DOCS_DATA, "blocks.json"), blocks)

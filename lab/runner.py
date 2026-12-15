@@ -133,7 +133,8 @@ def run_family(s, sym, tf, lg):
     tfk = C.tf_key(tf)
     rec = dict(run_id=f"{s['id']}|{sym}|{C.tf_label(tf)}", spec_id=s["id"], title=s["title"], author=s["author"],
                source=s.get("source", ""), market=sym, tf=C.tf_label(tf), side=s["side"], structure=SP.describe(s),
-               struct_hash=SP.structure_hash(s, sym, tf), started=store.now(), path=s.get("_path"))
+               struct_hash=SP.structure_hash(s, sym, tf), started=store.now(), path=s.get("_path"),
+               track=s.get("track", "glowny"))
     if not E.available(sym):
         rec.update(verdict="brak danych", reason=f"Brak danych dla {sym}.", finished=store.now(), dur_s=0)
         return rec, 0
@@ -214,6 +215,12 @@ def run_family(s, sym, tf, lg):
         rec["equity"] = P.equity_monthly(t)
         rec["strategy_hash"] = SP.strategy_hash(s, sym, tf, p)
         rec["n_plateau_ok"] = len(plat_ok)
+        if store.VERDICT_RANK.get(v, 0) >= 3 or s.get("track") == "nowosci":
+            try:
+                from . import novelty
+                rec["novelty"] = novelty.score(t, rec["run_id"])
+            except Exception as e:
+                rec["novelty"] = dict(error=f"{type(e).__name__}: {str(e)[:120]}")
     # dzienny Sharpe najlepszego zestawu do rejestru (wariancja do deflowanego Sharpe'a)
     try:
         tb = run_combo(s, sym, tf, df, json.loads(rec["best"]["key"]))
@@ -265,11 +272,11 @@ def record(rec, n_configs, lg, s):
               run_id=rec["run_id"], verdict=v)
 
 
-def pick_next(specs, lg, wait_days=3):
+def pick_next(specs, lg, wait_days=3, track=None):
     """Następna hipoteza wg priorytetu. Hipoteza czeka na dane (do wait_days dni od pierwszego zauważenia),
     jeśli któregoś z jej rynków jeszcze nie ma — potem idzie z tym, co jest."""
     import datetime as dt
-    todo = [s for s in specs if s["id"] not in lg["done"]]
+    todo = [s for s in specs if s["id"] not in lg["done"] and (track is None or s.get("track", "glowny") == track)]
     todo.sort(key=lambda s: (s["priority"], s.get("_path", "")))
     seen = lg.setdefault("seen", {})
     now = dt.datetime.now(dt.timezone.utc)
@@ -315,7 +322,8 @@ def main(argv=None):
     ap.add_argument("--budget", type=float, default=12.0, help="minuty pracy")
     ap.add_argument("--spec", default=None, help="konkretny plik hipotezy")
     ap.add_argument("--no-generate", action="store_true")
-    ap.add_argument("--max-specs", type=int, default=6, help="maks. hipotez na cykl")
+    ap.add_argument("--max-specs", type=int, default=6, help="maks. hipotez głównej ścieżki na cykl")
+    ap.add_argument("--max-nov", type=int, default=4, help="maks. hipotez działu nowości na cykl")
     a = ap.parse_args(argv)
     t_end = time.time() + a.budget * 60
     lg = store.ledger()
@@ -329,24 +337,27 @@ def main(argv=None):
             n_done += 1
         store.save_ledger(lg)
     else:
-        while time.time() < t_end and n_done < a.max_specs:
-            specs, errs = SP.load_queue()
-            for path, msg in errs:
-                key = f"err:{path}"
-                if key not in lg["done"]:
-                    store.log("blad", f"Niepoprawna hipoteza {path}: {msg}")
-                    lg["done"][key] = dict(at=store.now(), error=msg)
-            s = pick_next(specs, lg)
-            if s is None:
-                if a.no_generate:
-                    break
-                from . import generator
-                s = generator.make(lg)
+        for track, quota in (("glowny", a.max_specs), ("nowosci", a.max_nov)):
+            k = 0
+            while time.time() < t_end and k < quota:
+                specs, errs = SP.load_queue()
+                for path, msg in errs:
+                    key = f"err:{path}"
+                    if key not in lg["done"]:
+                        store.log("blad", f"Niepoprawna hipoteza {path}: {msg}")
+                        lg["done"][key] = dict(at=store.now(), error=msg)
+                s = pick_next(specs, lg, track=track)
                 if s is None:
-                    break
-            process_spec(s, lg)
-            n_done += 1
-            store.save_ledger(lg)
+                    if a.no_generate:
+                        break
+                    from . import generator
+                    s = generator.make(lg, track=track)
+                    if s is None:
+                        break
+                process_spec(s, lg)
+                n_done += 1
+                k += 1
+                store.save_ledger(lg)
         store.save_ledger(lg)
     # po hipotezach: pogłębione testy kandydatów, propozycje finalistów, portfel, dane dla panelu
     from . import deep, holdout, portfolio, report

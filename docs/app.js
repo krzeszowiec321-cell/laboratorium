@@ -8,7 +8,7 @@
      Stałe i słowniki
      ===================================================================== */
 
-  const FILES = ['status', 'activity', 'runs', 'leaderboard', 'queue', 'blocks', 'digest', 'finalists', 'shadow', 'portfolio'];
+  const FILES = ['status', 'activity', 'runs', 'leaderboard', 'nowosci', 'queue', 'blocks', 'digest', 'finalists', 'shadow', 'portfolio'];
   const OBJECT_FILES = new Set(['status', 'portfolio']);
   const REFRESH_MS = 5 * 60 * 1000;
   const TICK_MS = 20 * 1000;
@@ -111,7 +111,7 @@
     lastFetch: null,
     fetching: false,
     open: new Set(),
-    ui: { lbLimit: 8, feedLimit: 25, histLimit: 50, graveLimit: 10, hist: { verdict: '', market: '', tf: '', author: '' } },
+    ui: { lbLimit: 8, novLimit: 6, feedLimit: 25, histLimit: 50, graveLimit: 10, hist: { verdict: '', market: '', tf: '', author: '' } },
     blockInfo: new Map(),
     lbIndex: new Map(),
   };
@@ -385,7 +385,8 @@
   function renderChanged(changed, all) {
     const has = (...names) => all || names.some((n) => changed.has(n));
     if (has('blocks')) buildBlockInfo();
-    if (has('leaderboard')) S.lbIndex = new Map(arr(S.data.leaderboard).map((r) => [r.run_id, r]));
+    if (has('leaderboard', 'nowosci')) S.lbIndex = new Map(arr(S.data.leaderboard).concat(arr(S.data.nowosci)).map((r) => [r.run_id, r]));
+    if (has('nowosci', 'blocks')) renderNov();
     if (has('status', 'runs', 'activity')) { renderNowHead(); renderStrip(); renderNowRest(); }
     if (has('leaderboard', 'blocks')) renderLB();
     if (has('activity', 'leaderboard')) renderFeed();
@@ -845,6 +846,45 @@
       const key = 'lb-weak';
       html += `<details class="fold" data-key="${key}"${S.open.has(key) || !good.length ? ' open' : ''} style="margin-top:22px"><summary>Słabe wyniki (${num(weak.length)}): przeszły podstawy, ale oblały testy odporności</summary>`
         + `<div>${weak.map((g, i) => findHTML(g, good.length + i + 1)).join('')}</div></details>`;
+    }
+    el.innerHTML = html;
+    fillOpenDetails(el);
+  }
+
+  // Dział nowości: osobny ranking, ten sam wygląd kart co w znaleziskach.
+  function renderNov() {
+    const el = $('#nov');
+    if (!el) return;
+    const lb = arr(S.data.nowosci);
+    if (!lb.length) {
+      el.innerHTML = emptyOr(['nowosci'], 'Dział nowości dopiero zaczyna.', 'Co cykl sprawdza kilka hipotez na rynkach i mechanizmach, których brakuje w znaleziskach. Agent-odkrywca dwa razy dziennie dodaje nowe rynki i pomysły. Pierwsze wyniki pojawią się tu po kilku cyklach.');
+      return;
+    }
+    const groups = [];
+    const byKey = new Map();
+    for (const r of lb) {
+      const k = groupKey(r);
+      let g = byKey.get(k);
+      if (!g) { g = { key: k, items: [] }; byKey.set(k, g); groups.push(g); }
+      g.items.push(r);
+    }
+    const good = groups.filter((g) => vrank(g.items[0].verdict) >= 3);
+    const weak = groups.filter((g) => vrank(g.items[0].verdict) < 3);
+    const novNote = (r) => {
+      const n = obj(r.novelty);
+      if (!isNum(n.score)) return '';
+      const w = n.with_run && S.lbIndex.has(n.with_run) ? ` Najbliżej mu do: <a href="#${lbId(n.with_run)}">${esc((S.lbIndex.get(n.with_run).title || n.with_run).slice(0, 70))}</a> (korelacja ${fPct(100 * (n.max_corr || 0), 0)}).` : '';
+      return `<p class="nov-note">Nowość: <b>${fPct(100 * n.score, 0)}</b>.${w}</p>`;
+    };
+    const shown = good.slice(0, S.ui.novLimit);
+    let html = `<p class="lb-tools">${pl(lb.length, 'wynik', 'wyniki', 'wyników')} w ${pl(groups.length, 'grupie', 'grupach', 'grupach')}.</p>`;
+    if (!good.length) html += empty('Nie ma jeszcze wyników obiecujących ani lepszych.', 'Poniżej są słabe wyniki działu nowości.');
+    html += shown.map((g, i) => findHTML(g, i + 1) + novNote(g.items[0])).join('');
+    if (good.length > shown.length) html += `<button class="btn" type="button" data-act="nov-more">Pokaż kolejne (${num(good.length - shown.length)})</button>`;
+    if (weak.length) {
+      const key = 'nov-weak';
+      html += `<details class="fold" data-key="${key}"${S.open.has(key) || !good.length ? ' open' : ''} style="margin-top:22px"><summary>Słabe wyniki działu nowości (${num(weak.length)})</summary>`
+        + `<div>${weak.map((g, i) => findHTML(g, good.length + i + 1) + novNote(g.items[0])).join('')}</div></details>`;
     }
     el.innerHTML = html;
     fillOpenDetails(el);
@@ -1558,6 +1598,7 @@
     const set = (k, n) => { const el = $(`[data-cnt="${k}"]`); if (el) el.textContent = n ? num(n) : ''; };
     const c = obj(obj(S.data.status).counters);
     set('lb', arr(S.data.leaderboard).length);
+    set('nov', arr(S.data.nowosci).length);
     set('feed', arr(S.data.activity).length);
     set('runs', isNum(c.runs) ? +c.runs : arr(S.data.runs).length);
     set('queue', arr(S.data.queue).length);
@@ -1912,6 +1953,7 @@
       if (act) {
         const a = act.dataset.act;
         const focusNth = (sel, i) => { const n = $$(sel)[i]; if (n) { n.setAttribute('tabindex', '-1'); n.focus({ preventScroll: false }); } };
+        if (a === 'nov-more') { S.ui.novLimit += 10; renderNov(); }
         if (a === 'lb-more') { const i = $$('#lb > .find').length; S.ui.lbLimit += 10; renderLB(); focusNth('#lb > .find', i); }
         else if (a === 'feed-more') { const i = $$('#feed .feed > li').length; S.ui.feedLimit += 50; renderFeed(); focusNth('#feed .feed > li', i); }
         else if (a === 'hist-more') { const i = $$('#hist-body > tr').length; S.ui.histLimit += 50; renderHistory(false); focusNth('#hist-body > tr', i); }

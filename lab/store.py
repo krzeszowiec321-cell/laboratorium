@@ -5,6 +5,7 @@ from . import config as C
 
 LEDGER = os.path.join(C.RESULTS, "ledger.json")
 LEADER = os.path.join(C.RESULTS, "leaderboard.json")
+LEADER_NOV = os.path.join(C.RESULTS, "leaderboard_nowosci.json")
 ACTIVITY = os.path.join(C.RESULTS, "activity.jsonl")
 RUNS_DIR = os.path.join(C.RESULTS, "runs")
 
@@ -127,7 +128,25 @@ def leaderboard():
     return load(LEADER, [])
 
 
+def leaderboard_nov():
+    return load(LEADER_NOV, [])
+
+
+def nov_key(r):
+    """Ranking działu nowości: werdykt, potem wynik pomnożony przez „nowość” (1 - najwyższa korelacja z resztą)."""
+    sc = (r.get("best") or {}).get("score") or -9
+    nv = (r.get("novelty") or {}).get("score")
+    return (VERDICT_RANK.get(r["verdict"], 0), sc * (nv if nv is not None else 0.5) if sc > 0 else sc)
+
+
 def update_leaderboard(rec, keep=120):
+    if rec.get("track") == "nowosci":
+        lb = [r for r in leaderboard_nov() if r.get("run_id") != rec["run_id"]]
+        if VERDICT_RANK.get(rec["verdict"], 0) >= 2 and rec.get("best"):
+            lb.append(rec)
+        lb.sort(key=nov_key, reverse=True)
+        dump(LEADER_NOV, lb[:keep])
+        return
     lb = [r for r in leaderboard() if r.get("run_id") != rec["run_id"]]
     if VERDICT_RANK.get(rec["verdict"], 0) >= 2 and rec.get("best"):
         lb.append(rec)
