@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T19:50:41Z",
- "next_cycle": "2026-12-15T20:17:00Z",
+ "updated": "2026-12-15T20:43:05Z",
+ "next_cycle": "2026-12-15T21:17:00Z",
  "last_cycle": {
   "finished": "2026-12-15T19:50:41Z",
   "hypotheses": 8,
@@ -26,7 +26,7 @@
  },
  "started_at": "2026-12-14T16:42:27Z",
  "data": {
-  "updated": "2026-12-15T15:34:34.602091+00:00",
+  "updated": "2026-12-15T20:42:58.024505+00:00",
   "markets": {
    "BTCUSDT": {
     "bars": 979465,
@@ -108,10 +108,10 @@
     "missing_days": 0
    },
    "GER40": {
-    "bars": 768144,
+    "bars": 768411,
     "first": "2013-08-22T07:00:00",
     "last": "2026-12-14T23:55:00",
-    "missing_days": 1
+    "missing_days": 0
    }
   },
   "failed": []
