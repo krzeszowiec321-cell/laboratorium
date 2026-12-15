@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-15T14:24:29Z",
+ "updated": "2026-12-15T14:30:13Z",
  "next_cycle": "2026-12-15T15:17:00Z",
  "last_cycle": {
-  "finished": "2026-12-15T13:58:39Z",
-  "hypotheses": 6,
+  "finished": "2026-12-15T14:30:13Z",
+  "hypotheses": 8,
   "budget_min": 10.0
  },
  "counters": {
-  "hypotheses": 72,
-  "runs": 95,
-  "configs": 5494,
-  "queue": 2,
+  "hypotheses": 80,
+  "runs": 103,
+  "configs": 6125,
+  "queue": 3,
   "candidates": 4,
   "strong": 4,
-  "promising": 28,
+  "promising": 33,
   "verdicts": {
-   "odrzucona": 39,
-   "obiecująca": 28,
-   "słaba": 24,
+   "odrzucona": 40,
+   "obiecująca": 33,
+   "słaba": 26,
    "mocny kandydat": 4
   },
   "holdout_used": 1,
@@ -25,7 +25,7 @@
  },
  "started_at": "2026-12-14T16:42:27Z",
  "data": {
-  "updated": null,
+  "updated": "2026-12-15T05:06:48.852467+00:00",
   "markets": {
    "BTCUSDT": {
     "bars": 979465,
@@ -45,27 +45,32 @@
    "XAUUSD": {
     "bars": 1203246,
     "first": "2009-11-22T23:45:00",
-    "last": "2026-12-14T23:55:00"
+    "last": "2026-12-14T23:55:00",
+    "missing_days": 0
    },
    "XAGUSD": {
     "bars": 1057283,
     "first": "2011-11-23T00:00:00",
-    "last": "2026-12-14T23:55:00"
+    "last": "2026-12-14T23:55:00",
+    "missing_days": 0
    },
    "US100": {
     "bars": 934501,
     "first": "2013-04-22T00:00:00",
-    "last": "2026-12-14T23:55:00"
+    "last": "2026-12-14T23:55:00",
+    "missing_days": 0
    },
    "US500": {
     "bars": 914313,
     "first": "2013-04-22T00:10:00",
-    "last": "2026-12-14T23:55:00"
+    "last": "2026-12-14T23:55:00",
+    "missing_days": 0
    },
    "GER40": {
     "bars": 720774,
     "first": "2013-08-22T07:00:00",
-    "last": "2026-12-13T23:55:00"
+    "last": "2026-12-13T23:55:00",
+    "missing_days": 181
    }
   },
   "failed": []
