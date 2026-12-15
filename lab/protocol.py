@@ -5,12 +5,13 @@ c2  R/transakcję >= 0,05 w TRAIN i w VALID (koszty bazowe)
 c3  co najmniej 60% lat (TRAIN+VALID) na plusie
 c4  plateau: mediana wyniku sąsiednich zestawów > 0 i >= 60% sąsiadów na plusie (krypto: 70%)
 c5  koszty x2: R/transakcję > 0 w TRAIN i VALID
-c6  niezależność: rynek kontrolny na plusie (>= 30 transakcji; dzienne 20), a bez danych kontrolnych: 4/4 podokresy na plusie
+c6  niezależność: co najmniej połowa rynków kontrolnych (>= 30 transakcji; dzienne 20) na plusie; bez danych: 4/4 podokresy
 c7  PBO rodziny (CSCV, <= 200 zestawów) <= 0,3
 c8  istotność: statystyka t (TRAIN+VALID) >= 2 i suma R w VALID >= 8 R/rok (dzienne: 4 R/rok)
 c9  losowe wejścia (ta sama strona, czas trzymania, ryzyko): p <= 0,05
 c10 koszty MEXC (taker 0,04%): R/transakcję > 0 w TRAIN i VALID
-c11 deflowany Sharpe (Bailey, López de Prado) przy globalnej liczbie hipotez w laboratorium >= 0,95
+c11 deflowany Sharpe (Bailey, López de Prado) >= 0,95; liczba prób = efektywna liczba niezależnych zestawów
+    w całym laboratorium (suma po przebiegach, z korelacji dziennych wyników), wariancja = ze wszystkich zestawów
 """
 import itertools, math
 import numpy as np, pandas as pd
@@ -209,3 +210,21 @@ def equity_monthly(t):
     full = pd.period_range(s.index.min(), s.index.max(), freq="M")
     s = s.reindex(full).fillna(0.0).cumsum()
     return [[str(k), round(float(v), 2)] for k, v in s.items()]
+
+
+def effective_trials(M):
+    """Efektywna liczba niezależnych prób w jednej rodzinie zestawów (współczynnik udziału wartości własnych macierzy
+    korelacji dziennych wyników) oraz dzienne Sharpe wszystkich zestawów (do wariancji w deflowanym Sharpe)."""
+    if M is None or M.empty:
+        return 1.0, []
+    X = M.values
+    sd = X.std(0, ddof=1)
+    srs = [float(X[:, j].mean() / sd[j]) if sd[j] > 0 else None for j in range(X.shape[1])]
+    ok = sd > 0
+    if ok.sum() < 2:
+        return 1.0, srs
+    Cm = np.corrcoef(X[:, ok], rowvar=False)
+    Cm = np.nan_to_num(Cm, nan=0.0)
+    lam = np.clip(np.linalg.eigvalsh(Cm), 0, None)
+    n_eff = float(lam.sum() ** 2 / max((lam ** 2).sum(), 1e-12))
+    return max(1.0, min(n_eff, float(ok.sum()))), srs

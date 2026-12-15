@@ -69,8 +69,11 @@ def full_check(s, sym, tf, df, p, results, pl, pbo_val, ledger_snapshot, t=None,
             ctl.append(dict(market=cm, n=0, Rtr=None, error=str(e)[:120]))
     sub = P.subperiods(t, sym)
     ck["controls"], ck["subperiods"] = ctl, sub
-    if ctl:
-        cr["c6"] = int(any((c["n"] or 0) >= C.CRIT["control_min_n"][tfk] and (c["Rtr"] or -1) > 0 for c in ctl))
+    qual = [c for c in ctl if (c["n"] or 0) >= C.CRIT["control_min_n"][tfk]]
+    if qual:
+        pos = sum(1 for c in qual if (c["Rtr"] or -1) > 0)
+        cr["c6"] = int(pos >= max(1, (len(qual) + 1) // 2))      # co najmniej połowa rynków kontrolnych na plusie
+        ck["controls_pos"] = f"{pos}/{len(qual)}"
     else:
         cr["c6"] = int(all(x > 0 for x in sub))
     ck["pbo"] = pbo_val
@@ -85,9 +88,15 @@ def full_check(s, sym, tf, df, p, results, pl, pbo_val, ledger_snapshot, t=None,
     cr["c10"] = int((evm["train_Rtr"] or -1) > 0 and (evm["valid_Rtr"] or -1) > 0) if evm["train_n"] and evm["valid_n"] else 0
     ck["mexc"] = dict(train=evm["train_Rtr"], valid=evm["valid_Rtr"])
     sr, T, sk, ku = P.daily_sr(t)
-    srs = ledger_snapshot["srs"]
-    var_sr = float(np.var(srs, ddof=1)) if len(srs) >= 10 else (1.0 / max(T, 1))
-    n_trials = ledger_snapshot["runs"] + 1
+    n_sr = ledger_snapshot.get("sr_n", 0)
+    if n_sr >= 200:
+        m1 = ledger_snapshot["sr_m1"] / n_sr
+        var_sr = max(ledger_snapshot["sr_m2"] / n_sr - m1 * m1, 1.0 / max(T, 1))
+    else:
+        srs = ledger_snapshot["srs"]
+        var_sr = float(np.var(srs, ddof=1)) if len(srs) >= 10 else (1.0 / max(T, 1))
+    n_trials = max(int(round(ledger_snapshot.get("n_eff_total", 0) + ledger_snapshot.get("n_eff_run", 1))),
+                   ledger_snapshot["runs"] + 1)
     d = P.dsr(sr, T, sk, ku, n_trials, var_sr)
     cr["c11"] = int(not pd.isna(d) and d >= C.CRIT["dsr_min"])
     ck["dsr"] = dict(value=d, sr_daily=sr, T=T, n_trials=n_trials, var_sr=var_sr)
@@ -165,7 +174,12 @@ def run_family(s, sym, tf, lg):
                        median_tv_Rtr=float(np.median(tv)) if len(tv) else None,
                        pre_pass=len(passed))
     best_k = best_of(results, list(results))
-    snapshot = dict(runs=lg["runs"], srs=list(lg["srs"]))
+    M_all = P.daily_matrix(daily)
+    n_eff_run, sr_list = P.effective_trials(M_all)
+    rec["n_eff"] = round(n_eff_run, 2)
+    rec["_sr_list"] = sr_list
+    snapshot = dict(runs=lg["runs"], srs=list(lg["srs"]), n_eff_total=lg.get("n_eff_total", 0.0), n_eff_run=n_eff_run,
+                    sr_n=lg.get("sr_n", 0), sr_m1=lg.get("sr_m1", 0.0), sr_m2=lg.get("sr_m2", 0.0))
     if not passed:
         ev = results[best_k]
         rec.update(verdict="odrzucona", reason=explain_reject(ev, tfk), best=_best(best_k, ev))
@@ -179,7 +193,7 @@ def run_family(s, sym, tf, lg):
             if nn > 0 and med > 0 and frac >= need:
                 plat_ok.append(k)
         cands = sorted(plat_ok or passed, key=lambda k: results[k]["score"], reverse=True)[:C.MAX_FULL_CHECKS]
-        M = P.daily_matrix(daily)
+        M = M_all
         keys = list(M.columns)
         if len(keys) > C.MAX_COMBOS:
             rng = np.random.default_rng(seed)
@@ -227,6 +241,11 @@ def record(rec, n_configs, lg, s):
     lg["runs"] += 1
     if rec.get("sr_daily") is not None and not pd.isna(rec["sr_daily"]):
         lg["srs"].append(float(rec["sr_daily"]))
+    lg["n_eff_total"] = float(lg.get("n_eff_total", 0.0)) + float(rec.get("n_eff") or 0.0)
+    srl = [x for x in (rec.pop("_sr_list", None) or []) if x is not None and np.isfinite(x)]
+    lg["sr_n"] = int(lg.get("sr_n", 0)) + len(srl)
+    lg["sr_m1"] = float(lg.get("sr_m1", 0.0)) + float(np.sum(srl)) if srl else float(lg.get("sr_m1", 0.0))
+    lg["sr_m2"] = float(lg.get("sr_m2", 0.0)) + float(np.sum(np.square(srl))) if srl else float(lg.get("sr_m2", 0.0))
     lg["struct_hashes"][rec["struct_hash"]] = rec["run_id"]
     blk = s["custom"]["module"] if "custom" in s else s["entry"]["block"]
     bb = lg["by_block"].setdefault(blk, dict(runs=0, best_score=None, verdicts={}))

@@ -23,12 +23,16 @@ def _params(space, which):
 
 
 @pytest.mark.parametrize("mod", MODS)
-@pytest.mark.parametrize("tf", ["D", 240])
+@pytest.mark.parametrize("tfi", [0, 1])
 @pytest.mark.parametrize("which", [0, 2])
-def test_custom_causal(mod, tf, which):
+def test_custom_causal(mod, tfi, which):
     if not E.available("BTCUSDT"):
         pytest.skip("brak danych BTC")
     m = importlib.import_module(f"lab.custom.{mod}")
+    tfs = list(getattr(m, "TFS", ("D", 240)))
+    if tfi >= len(tfs):
+        pytest.skip("moduł ma jeden interwał")
+    tf = tfs[tfi]
     df = E.bars("BTCUSDT", tf)
     if tf != "D":
         df = df.iloc[-4000:].reset_index(drop=True)

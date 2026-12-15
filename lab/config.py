@@ -29,6 +29,23 @@ MARKETS = {
                     group="crypto", day="utc", controls=["BTCUSDT", "SOLUSDT"], source="binance"),
     "SOLUSDT": dict(start="2020-09-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0001, fin_l=0.0003, fin_s=0.0,
                     group="crypto", day="utc", controls=["BTCUSDT", "ETHUSDT"], source="binance"),
+    # monety z bota użytkownika (dodane 15.12): poślizg 0,01–0,02%, bo płytsze rynki
+    "BNBUSDT":  dict(start="2017-12-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0001, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "XRPUSDT":  dict(start="2018-06-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0001, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "ADAUSDT":  dict(start="2018-05-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0001, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "LINKUSDT": dict(start="2019-02-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0001, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "DOGEUSDT": dict(start="2019-08-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0001, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "AAVEUSDT": dict(start="2020-11-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0002, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "INJUSDT":  dict(start="2020-11-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0002, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
+    "OPUSDT":   dict(start="2022-07-01", spread=None, comm=0.0002, comm_tp=0.0, slip=0.0002, fin_l=0.0003, fin_s=0.0,
+                     group="crypto", day="utc", controls=[], source="binance"),
     "XAUUSD":  dict(start="2010-01-01", spread=("bp", 1.2), comm=0.000015, comm_tp=0.000015, slip=0.00002, fin_l=0.0001, fin_s=0.0001,
                     group="metal", day="fx", controls=["XAGUSD"], source="dukascopy", duka="xauusd"),
     "XAGUSD":  dict(start="2012-01-02", spread=("bp", 6.0), comm=0.000015, comm_tp=0.000015, slip=0.00002, fin_l=0.0001, fin_s=0.0001,
@@ -41,8 +58,14 @@ MARKETS = {
                     group="index", day="de_cash", controls=["US500"], source="dukascopy", duka="deuidxeur"),
 }
 # rynki, na których generator szuka (kontrolne służą do sprawdzania)
-MAIN = ["BTCUSDT", "XAUUSD", "US100", "US500", "ETHUSDT"]
+MAIN = ["BTCUSDT", "ETHUSDT", "XAUUSD", "US100", "US500", "BNBUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "DOGEUSDT"]
 TFS = [60, 240, "D"]
+
+# Rynki kontrolne krypto: wszystkie pozostałe monety z wystarczającą historią (kryterium c6: większość z nich na plusie)
+CRYPTO_CONTROLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "DOGEUSDT"]
+for _m, _v in MARKETS.items():
+    if _v["group"] == "crypto":
+        _v["controls"] = [x for x in CRYPTO_CONTROLS if x != _m]
 
 # Koszty MEXC (kryterium c10): standardowa stawka bazowa futures wg mexc.com/zero-fee (stan 12.2026): maker 0%, taker 0,04%;
 # plus poślizg 0,005%. Promocje (np. BTC 0%/0,01%, pary „0 Fee Fest”) celowo pomijamy — mogą się skończyć.
@@ -50,18 +73,18 @@ MEXC_COST = dict(comm=0.0004, comm_tp=0.0, slip=0.00005)
 
 # Progi kryteriów (protokół, wersja z 2026-12-14). Klucz "D" = świece dzienne.
 CRIT = {
-    "min_train_n": {60: 60, 240: 60, "D": 25},   # 1D: TRAIN krypto trwa tylko 3,3 roku (od 09.2017)
-    "min_valid_n": {60: 30, 240: 30, "D": 20},
+    "min_train_n": {30: 60, 60: 60, 240: 60, "D": 25},   # 1D: TRAIN krypto trwa tylko 3,3 roku (od 09.2017)
+    "min_valid_n": {30: 30, 60: 30, 240: 30, "D": 20},
     "min_rtr": 0.05,          # c2: R/transakcję w TRAIN i VALID
     "years_frac": 0.6,        # c3: odsetek lat na plusie
     "plateau_frac": 0.6,      # c4: odsetek sąsiadów na plusie (krypto: 0.7)
     "plateau_frac_crypto": 0.7,
     "pbo_max": 0.3,           # c7
-    "valid_R_per_year": {60: 8.0, 240: 8.0, "D": 4.0},   # c8: suma R rocznie w VALID
+    "valid_R_per_year": {30: 8.0, 60: 8.0, 240: 8.0, "D": 4.0},   # c8: suma R rocznie w VALID
     "t_min": 2.0,             # c8: statystyka t średniego R (TRAIN+VALID)
     "rand_p": 0.05,           # c9: test losowych wejść
     "dsr_min": 0.95,          # c11: deflowany Sharpe przy globalnej liczbie prób
-    "control_min_n": {60: 30, 240: 30, "D": 20},
+    "control_min_n": {30: 30, 60: 30, 240: 30, "D": 20},
 }
 MAX_COMBOS = 200              # maks. zestawów na hipotezę (plus sąsiedzi najlepszych)
 MAX_FULL_CHECKS = 4           # ilu najlepszych zestawów przechodzi pełne kontrole c4..c11
@@ -76,4 +99,7 @@ def tf_key(tf):
 
 def tf_label(tf):
     k = tf_key(tf)
-    return {60: "1h", 240: "4h", "D": "1D"}.get(k, f"{k}m")
+    return {30: "30m", 60: "1h", 240: "4h", "D": "1D"}.get(k, f"{k}m")
+
+
+TF_FROM_LABEL = {"30m": 30, "1h": 60, "4h": 240, "1D": "D"}

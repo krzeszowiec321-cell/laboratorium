@@ -1,0 +1,14 @@
+# Strategia, którą bot użytkownika testuje na żywo (forward test od 08.11.2026, konto K1).
+- id: u04_bot_dtr_trap_k1
+  title: Strategia bota K1 — Trap z Day Type Radar + filtr połowy kanału 44 dni, 30 min, cel 3R
+  author: uzytkownik
+  source: worker bota DTR (paper trading), replikacja silnika zdarzeń z 11.2026
+  priority: 1
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, ADAUSDT, LINKUSDT, DOGEUSDT, AAVEUSDT, INJUSDT, OPUSDT]
+  tfs: [30]
+  side: both
+  custom: {module: dtr_trap}
+  notes: >
+    Siatka wokół ustawień bota (trap 40 min, filtr 44 dni, cel 3R) służy do sprawdzenia plateau. Monety notowane
+    od 2020+ mają krótki TRAIN, więc mogą nie przejść c1 — ich wynik i tak jest informacją. Forward test bota
+    (32 transakcje, +0,40 R) to osobny dowód; tu sprawdzamy całą historię.

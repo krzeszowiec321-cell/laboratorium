@@ -130,7 +130,7 @@ def mutate_spec(lg, rng):
     if s0 is None or "custom" in s0:
         return None
     s = _raw_from(s0)
-    s["markets"], s["tfs"] = [base["market"]], [{"1h": 60, "4h": 240, "1D": "D"}[base["tf"]]]
+    s["markets"], s["tfs"] = [base["market"]], [C.TF_FROM_LABEL[base["tf"]]]
     kind = str(rng.choice(["filtr", "wyjscie", "interwal", "strona"], p=[0.4, 0.3, 0.2, 0.1]))
     grp = C.MARKETS[base["market"]]["group"]
     tfk = s["tfs"][0]
@@ -181,7 +181,7 @@ def transfer_spec(lg, rng):
     if not mk:
         return None
     sym = mk[int(rng.integers(len(mk)))]
-    tfk = {"1h": 60, "4h": 240, "1D": "D"}.get(base["tf"], 240)
+    tfk = C.TF_FROM_LABEL.get(base["tf"], 240)
     s["markets"], s["tfs"] = [sym], [tfk]
     used[base["run_id"]] = used.get(base["run_id"], 0) + 1
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")

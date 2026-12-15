@@ -7,7 +7,7 @@ Cel: zamienić wyniki z ostatniej doby w lepsze następne pytania. Nie szukasz �
 pip install -q -r requirements.txt
 python -m lab.agent_tools fetch-data BTCUSDT ETHUSDT XAUUSD US100 US500   # tylko potrzebne rynki
 ```
-Przeczytaj `PROTOCOL.md` (zasady), `docs/data/status.json` i ostatni plik w `digest/`.
+Przeczytaj `LEKCJE.md` (wnioski z wcześniejszych wyników), `PROTOCOL.md` (zasady), `docs/data/status.json` i ostatni plik w `digest/`.
 
 ## 1. Co się wydarzyło
 `python -m lab.agent_tools summary --since <data ostatniego pliku w digest/>`. Pokazuje werdykty, najlepsze przebiegi, pogłębione testy, błędy kolejki i klocków.

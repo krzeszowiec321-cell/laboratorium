@@ -8,11 +8,12 @@ Nic tu nie handluje i nie ma żadnych kluczy. Laboratorium używa wyłącznie pu
 
 | Co | Kiedy | Gdzie |
 |---|---|---|
-| Cykl badań: do 6 hipotez, pogłębione testy kandydatów, portfel, panel | co godzinę (:17 UTC) | `.github/workflows/lab.yml` |
-| Aktualizacja danych 5m + test w przód finalistów | codziennie 01:23 UTC | `.github/workflows/data.yml` |
+| Cykl badań: do 8 hipotez, pogłębione testy kandydatów, portfel, panel | co 30 min (:17 i :47 UTC) | `.github/workflows/lab.yml` |
+| Aktualizacja danych 5m + test w przód finalistów i mocnych kandydatów | 4× dziennie | `.github/workflows/data.yml` |
 | HOLDOUT finalisty (raz na strategię, tylko ręcznie) | na żądanie | `.github/workflows/holdout.yml` |
 | Testy silnika i klocków (zaglądanie w przyszłość) | przy każdej zmianie kodu | `.github/workflows/testy.yml` |
 | Agent rano: analiza wyników, nowe hipotezy i klocki | 07:40 czasu PL | `agents/RANO.md` |
+| Agent w południe: inżynier — nowe typy strategii, klocki, obserwacja | 13:40 czasu PL | `agents/POLUDNIE.md` |
 | Agent wieczorem: adwokat diabła, propozycje finalistów, dziennik | 19:40 czasu PL | `agents/WIECZOR.md` |
 
 Hipoteza przechodzi drogę: **kolejka → siatka parametrów (≤ 200 zestawów) → kryteria c1–c11 → pogłębione testy → finalista → HOLDOUT (raz) → test w przód na nowych danych → dopiero wtedy bot**.

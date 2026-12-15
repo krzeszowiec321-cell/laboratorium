@@ -2,7 +2,7 @@ name: Laboratorium — cykl co godzinę
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       budget:
@@ -10,7 +10,7 @@ on:
         default: "10"
       max_specs:
         description: "Maks. hipotez w cyklu"
-        default: "6"
+        default: "8"
 
 permissions:
   contents: write
@@ -60,7 +60,7 @@ jobs:
         run: gh release download dane -p '*_missing.json' -D data --clobber || true
 
       - name: Cykl badań
-        run: python -m lab.runner --budget ${{ github.event.inputs.budget || '10' }} --max-specs ${{ github.event.inputs.max_specs || '6' }}
+        run: python -m lab.runner --budget ${{ github.event.inputs.budget || '10' }} --max-specs ${{ github.event.inputs.max_specs || '8' }}
 
       - name: Zapisz wyniki
         run: |

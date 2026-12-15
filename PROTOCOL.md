@@ -27,14 +27,18 @@ Struktura (wejście, filtry, wyjścia) plus siatka parametrów. Maks. 200 zestaw
 | c3 | lata na plusie | ≥ 60% lat TRAIN+VALID |
 | c4 | plateau | mediana sąsiednich zestawów > 0 i ≥ 60% sąsiadów na plusie (krypto 70%) |
 | c5 | koszty ×2 | R/transakcję > 0 w TRAIN i VALID przy podwójnych kosztach i finansowaniu |
-| c6 | niezależność | rynek kontrolny na plusie przy ≥ 30 transakcjach (1D: 20); bez danych kontrolnych: 4/4 podokresy na plusie |
+| c6 | niezależność | co najmniej połowa rynków kontrolnych z ≥ 30 transakcjami (1D: 20) na plusie; bez danych kontrolnych: 4/4 podokresy na plusie |
 | c7 | PBO | ≤ 0,3 (CSCV, 10 bloków, cała rodzina na rynku i interwale) |
 | c8 | istotność | t ≥ 2 (TRAIN+VALID) i VALID ≥ 8 R/rok (1D: 4 R/rok) |
 | c9 | losowe wejścia | p ≤ 0,05 (300 symulacji, ta sama strona, czas trzymania i ryzyko) |
 | c10 | koszty MEXC | R/transakcję > 0 w TRAIN i VALID przy takerze 0,04% |
-| c11 | deflowany Sharpe | ≥ 0,95 przy liczbie prób = wszystkie przebiegi w laboratorium |
+| c11 | deflowany Sharpe | ≥ 0,95; liczba prób = efektywna liczba niezależnych zestawów w całym laboratorium (z korelacji dziennych wyników w każdym przebiegu), wariancja Sharpe'a ze wszystkich zestawów |
 
-Rynki kontrolne: BTC ↔ ETH, SOL; złoto ↔ srebro; US100, US500 ↔ GER40.
+Rynki kontrolne: krypto ↔ pozostałe monety z długą historią (BTC, ETH, SOL, BNB, XRP, ADA, LINK, DOGE); złoto ↔ srebro; US100, US500 ↔ GER40.
+
+Zmiany 2026-12-15 (zaostrzenie, przed obejrzeniem wyników kolejnych hipotez): c6 wymaga większości rynków kontrolnych zamiast jednego, c11 liczy efektywną liczbę prób zamiast liczby przebiegów (uwaga agenta wieczornego z 14.12). Przebiegi sprzed zmiany wchodzą do licznika jako 1 próba na 10 zestawów. Werdykty sprzed zmiany nie są przeliczane. Dodany interwał 30 min (strategia bota K1).
+
+Test w przód (obserwacja): każdy mocny kandydat jest liczony na nowych danych od chwili odkrycia, bez czekania na HOLDOUT.
 
 ## Pogłębione testy kandydatów (automatyczne)
 

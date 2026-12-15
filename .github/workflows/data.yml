@@ -2,7 +2,7 @@ name: Dane — codzienna aktualizacja i test w przód
 
 on:
   schedule:
-    - cron: "23 1 * * *"
+    - cron: "23 1,7,13,19 * * *"
   workflow_dispatch:
 
 permissions:
@@ -39,11 +39,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p data
-          for f in BTCUSDT_5m.npy ETHUSDT_5m.npy SOLUSDT_5m.npy BTCUSDT_funding.npy ETHUSDT_funding.npy; do
-            gh release download dane -p "$f" -D data --clobber || true
-          done
+          gh release download dane -p '*USDT_5m.npy' -p '*USDT_funding.npy' -D data --clobber || true
       - name: Aktualizacja
-        run: python -m lab.data update --markets BTCUSDT ETHUSDT SOLUSDT
+        run: python -m lab.data update --markets $(python -c "from lab import config as C; print(' '.join(m for m, v in C.MARKETS.items() if v['source'] == 'binance'))")
       - name: Wyślij
         env:
           GH_TOKEN: ${{ github.token }}

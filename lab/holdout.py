@@ -16,7 +16,7 @@ from . import config as C, engine as E, protocol as P, spec as SP, compose, stor
 
 FIN = os.path.join(C.RESULTS, "finalists.json")
 HLOG = os.path.join(C.RESULTS, "holdout_log.jsonl")
-TFMAP = {"1h": 60, "4h": 240, "1D": "D"}
+TFMAP = C.TF_FROM_LABEL
 
 
 def find_run(run_id):

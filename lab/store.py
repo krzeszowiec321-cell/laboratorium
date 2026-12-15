@@ -50,7 +50,11 @@ def ledger():
     lg = load(LEDGER, None)
     if lg is None:
         lg = dict(version=1, started_at=now(), configs=0, runs=0, hypotheses=0, done={}, struct_hashes={},
-                  srs=[], by_block={}, by_market={}, holdout_used=0)
+                  srs=[], by_block={}, by_market={}, holdout_used=0, n_eff_total=0.0, sr_n=0, sr_m1=0.0, sr_m2=0.0)
+    if "n_eff_total" not in lg:
+        # protokół 2026-12-15: przebiegi sprzed zmiany liczone ostrożnie jako 1 efektywna próba na 10 zestawów
+        lg["n_eff_total"] = float(lg.get("configs", 0)) / 10.0
+        lg.setdefault("sr_n", 0); lg.setdefault("sr_m1", 0.0); lg.setdefault("sr_m2", 0.0)
     return lg
 
 

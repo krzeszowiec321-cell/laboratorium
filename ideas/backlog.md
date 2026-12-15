@@ -12,5 +12,13 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 7. [wzięty 2026-12-15 → a20261215_squeeze_trend_htf] **Wybicie z kompresji zmienności (squeeze) z filtrem trendu wyższego interwału**, na złocie i indeksach 1h/4h.
 8. [wzięty 2026-12-15 → a20261215_hts_ger40_czas] **Wstęgi HTS na GER40 z wyjściem czasowym do 2,5 h** (tak trzymają uczniowie kanału) zamiast TP/trailingu.
 
+## Do zbudowania (agent południowy, od góry)
+1. **Filtr siły względnej wobec BTC.** Long na altcoinie tylko wtedy, gdy jego zwrot z n barów jest większy niż zwrot BTC (short odwrotnie). Klocek ma dostęp do BTC wyrównany po czasie.
+2. **Momentum ostatniego pół godziny na US500 i US100 (30m).** Zwrot od otwarcia sesji do 15:30 NY wyznacza kierunek pozycji na ostatnie 30 minut. Tylko przy dużej zmienności. Raport 26.11, nr 7.
+3. **Strefa szumu (noise area) na US500 i US100 (30m).** Wejście, gdy cena wyjdzie poza średni zakres ruchu z ostatnich 14 dni o tej samej porze. Wersja niskoobrotowa. Raport 26.11, nr 10.
+4. **Wyjście czasowe do 2,5 h dla wstęg HTS na GER40.** Tak trzymają pozycje uczniowie kanału. GER40 wraca po uzupełnieniu danych.
+5. **Dryf przed posiedzeniem FOMC.** Daty posiedzeń jako plik `lab/custom/fomc_dates.py` (publiczne daty od 2013). Raport 26.11, nr 11.
+6. **Filtr godzin dla strategii bota (DTR Trap).** Sprawdzenie, które sesje UTC niosą wynik. Uwaga: to kalendarz, więc łatwo o dopasowanie do historii. Tylko jako opis, bez zmiany bota.
+
 ## Nie testujemy (dowody zerowe lub ujemne, z naszych badań i raportu 26.11)
 Ehlers i egzotyczne wskaźniki, Heikin-Ashi/Renko, ICT/SMC/FVG, Elliott, Fibonacci jako sygnał, Wyckoff, skrypty ML z TradingView, dzień tygodnia i miesiąca na BTC, halving, okrągłe liczby, kontrariański funding 1h–1D, luki CME, nocny dryf indeksów, sezonowość złota, realne stopy dla złota. Także rodziny już odrzucone wcześniej: STRB (wybicie zakresu sesji), TP1 50% + BE na BTC 5m, Auto Trend Lines / Chart Pattern Blueprint na sztywnym SL/TP, RSIM, WaveTrend, MCE, DTR, VWAP, MMZX.
