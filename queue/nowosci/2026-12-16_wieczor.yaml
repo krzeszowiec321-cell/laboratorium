@@ -1,0 +1,50 @@
+# Dział nowości, 16 grudnia 2026 (wieczór). Bez hipotez zależnych od godzin w czasie letnim USA: historia z HistData ma
+# wtedy przesunięcie +1 h (szczegóły w digest/2026-12-16.md).
+- id: n20261216w_eurgbp_fixing
+  title: EUR/GBP — powrót kursu po fixingu o 16:00 w Londynie (30 min, tylko czas zimowy)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Krohn, Mueller, Whelan, Foreign Exchange Fixings and Returns Around the Clock, https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf; Evans, https://mpra.ub.uni-muenchen.de/60171/1/MPRA_paper_60171.pdf"
+  priority: 2
+  markets: [EURGBP]
+  tfs: [30]
+  side: both
+  custom: {module: fixing_powrot, params: {m: [1, 2], k: [0.5, 1.0, 1.5], dni: [3, 31], hold: [2, 4, 8], sl_atr: [1.5, 3.0]}}
+  notes: >-
+    Mechanizm: fundusze i firmy muszą wymienić walutę po kursie fixingu, bez względu na cenę, i to one płacą za
+    wypchnięcie kursu przed 16:00. Najwięcej takich zleceń jest na koniec miesiąca (dni: 3). Nie jest to kopia:
+    poranny powrót na EUR/GBP brał odchylenie od średniej na 4h i 1D, tutaj wywołuje go konkretne wydarzenie i pozycja
+    trwa najwyżej 4 godziny. Ryzyka: publikacja opisuje głównie dolara, a nie EUR/GBP, efekt jest znany, a spread
+    zjada sporą część ruchu. Tylko czas zimowy w USA z powodu błędu godzin w danych, a nie z powodu wyników.
+
+- id: n20261216w_krypto_kaskada
+  title: BTC i ETH — powrót po gwałtownej świecy z dużym wolumenem (1h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog, Nowe kierunki nr 6 (krypto poza trendem); własne uzasadnienie: wymuszone likwidacje"
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT]
+  tfs: [60]
+  side: both
+  custom: {module: skrajna_swieca, params: {k: [2.0, 3.0, 4.0], v: [2.0, 4.0], hold: [4, 12, 24], sl_atr: [1.5, 3.0]}}
+  notes: >-
+    Mechanizm: przy gwałtownym ruchu giełdy same zamykają pozycje z dźwignią po każdej cenie. Tracą likwidowani,
+    a zarabia ten, kto dostarcza im płynność. Nie jest to kopia: gra przeciw ruchowi, po obu stronach i krótko,
+    czyli odwrotnie niż trend na krypto. Ryzyka: duża świeca bywa początkiem trendu, a wolumen pochodzi z rynku spot,
+    więc likwidacji nie widać wprost.
+
+- id: n20261216w_srebro_skrajna_swieca
+  title: Srebro — powrót po gwałtownej świecy (1h), ten sam mechanizm poza krypto
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261216w_krypto_kaskada (przeniesienie)
+  priority: 3
+  markets: [XAGUSD]
+  tfs: [60]
+  side: both
+  custom: {module: skrajna_swieca, params: {k: [2.0, 3.0, 4.0], v: [0], hold: [4, 12, 24], sl_atr: [1.5, 3.0]}}
+  notes: >-
+    Mechanizm: srebro jest płytkie i często grane z dźwignią, więc wezwania do uzupełnienia depozytu i zlecenia
+    obronne mogą pchać cenę za daleko. Tracą ci, których pozycje zamyka broker. Nie jest to kopia porannego testu
+    srebra do złota: tu liczy się jeden nagły ruch, a nie odchylenie między metalami. Bez warunku wolumenu, bo dane CFD
+    nie mają wiarygodnego wolumenu. Rynek kontrolny to złoto. Ryzyko: wysoki spread srebra.

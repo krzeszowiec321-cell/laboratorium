@@ -26,9 +26,11 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 3. **Indeksy spoza USA: Nikkei (`jpxjpy`), FTSE (`ukxgbp`), Euro Stoxx 50 (`etxeur`).** Przełom miesiąca i dip-buying, porównanie z US500.
 4. **Indeks dolara (`udxusd`) jako filtr reżimu dla złota i krypto.** Wymaga klocka z dostępem do drugiego rynku.
 5. [wzięty 2026-12-16 → n20261216r_srebro_zloto_reszta] **Różnica złoto–srebro (spread/ratio)** jako sygnał powrotu do średniej. Strategia własna z dwoma rynkami.
-6. **Krypto poza trendem:** powrót do średniej po skrajnym fundingu (z filtrem), weekendowe luki na altach, ETH/BTC jako filtr.
+6. [częściowo wzięty 2026-12-16 → n20261216w_krypto_kaskada, inny mechanizm: skrajna świeca z wolumenem] **Krypto poza trendem:** powrót do średniej po skrajnym fundingu (z filtrem), weekendowe luki na altach, ETH/BTC jako filtr.
 
 7. **Perełki z GitHuba: `ideas/github_perelki.md`.** Kolejność: BTC EMA 600 h z filtrem fundingu, US100/US500 powrót stosunku do średniej, FVG z limitem na złocie i BTC, trend na złocie z filtrem realnych stóp (czeka na dane FRED). Nowe kandydatury co tydzień w `ideas/github_nowe.md`.
+
+8. **Czeka na naprawę godzin w danych HistData (digest 2026-12-16, wieczór).** Do tego czasu nie dodawać na CFD i FX hipotez zależnych od godziny w czasie letnim USA. Po naprawie: raport EIA na WTI jeszcze raz (nowe id), fixing EUR/GBP na cały rok, fixing złota o 15:00 w Londynie, powrót po luce otwarcia na US500 i US100.
 
 ## Nie testujemy (dowody zerowe lub ujemne, z naszych badań i raportu 26.11)
 Ehlers i egzotyczne wskaźniki, Heikin-Ashi/Renko, ICT/SMC/FVG, Elliott, Fibonacci jako sygnał, Wyckoff, skrypty ML z TradingView, dzień tygodnia i miesiąca na BTC, halving, okrągłe liczby, kontrariański funding 1h–1D, luki CME, nocny dryf indeksów, sezonowość złota, realne stopy dla złota. Także rodziny już odrzucone wcześniej: STRB (wybicie zakresu sesji), TP1 50% + BE na BTC 5m, Auto Trend Lines / Chart Pattern Blueprint na sztywnym SL/TP, RSIM, WaveTrend, MCE, DTR, VWAP, MMZX.
