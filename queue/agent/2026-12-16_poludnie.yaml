@@ -1,0 +1,50 @@
+# Hipotezy agenta południowego, 16 grudnia 2026: nowy filtr siły względnej wobec BTC (klocek rel_strength_btc).
+- id: a20261216p_sila_btc_pullback_long
+  title: Cofnięcie w trendzie tylko na monecie silniejszej od BTC — ETH i LINK 1h, long
+  author: agent-inzynier
+  source: ideas/backlog.md, „Do zbudowania” nr 1
+  priority: 2
+  markets: [ETHUSDT, LINKUSDT]
+  tfs: [60]
+  side: long
+  entry: {block: ema_pullback, params: {fast: [20, 50], slow: [100, 200]}}
+  filters:
+    - {block: rel_strength_btc, params: {n: [20, 50, 100]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3, 5], hold: [0]}
+  notes: >-
+    Wejście, wyjście i ich siatka są takie same jak w przebiegach bez filtra (t20261214222825 na ETH, t20261215225622
+    na LINK), więc różnicę widać wprost. Jeśli kapitał płynie do najsilniejszych monet, średni R na transakcję powinien
+    wzrosnąć na obu rynkach. Jeśli spada tylko liczba transakcji, filtr nic nie wnosi.
+
+- id: a20261216p_sila_btc_pullback_short
+  title: Cofnięcie w trendzie spadkowym tylko na monecie słabszej od BTC — ETH 1h, short
+  author: agent-inzynier
+  source: ideas/backlog.md, „Do zbudowania” nr 1; a20261215_ema_pullback_short_krypto
+  priority: 3
+  markets: [ETHUSDT]
+  tfs: [60]
+  side: short
+  entry: {block: ema_pullback, params: {fast: [20, 50], slow: [100, 200]}}
+  filters:
+    - {block: rel_strength_btc, params: {n: [20, 50, 100]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3, 5], hold: [0]}
+  notes: >-
+    Próba obalenia. Ta sama siatka co w wersji bez filtra. Siła względna powinna działać w obie strony; jeśli pomaga
+    tylko longom, wynik może być skutkiem hossy na altcoinach, a nie mechanizmu.
+
+- id: a20261216p_sila_btc_wybicie
+  title: Wybicie z kanału tylko w stronę siły wobec BTC — SOL, BNB i XRP 4h
+  author: agent-inzynier
+  source: ideas/backlog.md, „Do zbudowania” nr 1
+  priority: 3
+  markets: [SOLUSDT, BNBUSDT, XRPUSDT]
+  tfs: [240]
+  side: both
+  entry: {block: donchian_breakout, params: {n: [20, 55, 100]}}
+  filters:
+    - {block: rel_strength_btc, params: {n: [20, 50]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [3, 5], hold: [0]}
+  notes: >-
+    Altcoiny zwykle wybijają się razem z BTC, a taki ruch to tylko droższa wersja trendu BTC. Filtr zostawia wybicia,
+    w których moneta prowadzi (long) albo odstaje (short). Trzy rynki z góry, bez wybierania najlepszego po fakcie.
+    Wcześniejsze wybicia na BNB miały inne filtry, więc nie są czystym porównaniem.

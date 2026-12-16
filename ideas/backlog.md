@@ -13,7 +13,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 8. [wzięty 2026-12-15 → a20261215_hts_ger40_czas] **Wstęgi HTS na GER40 z wyjściem czasowym do 2,5 h** (tak trzymają uczniowie kanału) zamiast TP/trailingu.
 
 ## Do zbudowania (agent południowy, od góry)
-1. **Filtr siły względnej wobec BTC.** Long na altcoinie tylko wtedy, gdy jego zwrot z n barów jest większy niż zwrot BTC (short odwrotnie). Klocek ma dostęp do BTC wyrównany po czasie.
+1. [zbudowane 2026-12-16 → rel_strength_btc] **Filtr siły względnej wobec BTC.** Long na altcoinie tylko wtedy, gdy jego zwrot z n barów jest większy niż zwrot BTC (short odwrotnie). Klocek ma dostęp do BTC wyrównany po czasie.
 2. **Momentum ostatniego pół godziny na US500 i US100 (30m).** Zwrot od otwarcia sesji do 15:30 NY wyznacza kierunek pozycji na ostatnie 30 minut. Tylko przy dużej zmienności. Raport 26.11, nr 7.
 3. **Strefa szumu (noise area) na US500 i US100 (30m).** Wejście, gdy cena wyjdzie poza średni zakres ruchu z ostatnich 14 dni o tej samej porze. Wersja niskoobrotowa. Raport 26.11, nr 10.
 4. **Wyjście czasowe do 2,5 h dla wstęg HTS na GER40.** Tak trzymają pozycje uczniowie kanału. GER40 wraca po uzupełnieniu danych.
