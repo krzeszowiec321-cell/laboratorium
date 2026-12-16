@@ -12,4 +12,11 @@ Przykład (zakomentowany):
                    group="energy", day="fx", controls=[], source="dukascopy", histdata="wtiusd", duka="lightcmdusd"),
 """
 EXTRA = {
+    # 2026-12-16 rano. Koszty ostrożne, jak u brokera detalicznego. Rynki kontrolne puste: c6 = 4/4 podokresy na plusie
+    # (Brent byłby prawie kopią WTI, więc nie jest niezależnym sprawdzeniem).
+    # Uwaga WTI: to CFD na kontrakt terminowy, zmiana serii może dać skok ceny — unikać długiego trzymania pozycji.
+    "WTIUSD": dict(start="2011-01-03", spread=("pts", 0.04), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0002, fin_s=0.0002,
+                   group="energy", day="fx", controls=[], source="dukascopy", histdata="wtiusd", duka="lightcmdusd"),
+    "EURGBP": dict(start="2010-01-04", spread=("bp", 1.5), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00005, fin_s=0.00005,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="eurgbp", duka="eurgbp"),
 }

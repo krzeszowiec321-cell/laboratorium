@@ -21,11 +21,11 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 6. **Filtr godzin dla strategii bota (DTR Trap).** Sprawdzenie, które sesje UTC niosą wynik. Uwaga: to kalendarz, więc łatwo o dopasowanie do historii. Tylko jako opis, bez zmiany bota.
 
 ## Nowe kierunki (dział nowości, agent-odkrywca)
-1. **Ropa WTI i Brent** (HistData `wtiusd`, `bcousd`). Trend i sezonowość zapasów: środowy raport EIA, okresy wysokiej zmienności.
-2. **USD/JPY i EUR/USD na 1h i 4h.** Powrót do średniej w sesji azjatyckiej, wybicia w sesji londyńskiej.
+1. [częściowo wzięty 2026-12-16 → n20261216r_wti_raport_eia, n20261216r_wti_squeeze_htf; Brent czeka] **Ropa WTI i Brent** (HistData `wtiusd`, `bcousd`). Trend i sezonowość zapasów: środowy raport EIA, okresy wysokiej zmienności.
+2. [częściowo wzięty 2026-12-16 → n20261216r_eurgbp_powrot, inna para: EUR/GBP] **USD/JPY i EUR/USD na 1h i 4h.** Powrót do średniej w sesji azjatyckiej, wybicia w sesji londyńskiej.
 3. **Indeksy spoza USA: Nikkei (`jpxjpy`), FTSE (`ukxgbp`), Euro Stoxx 50 (`etxeur`).** Przełom miesiąca i dip-buying, porównanie z US500.
 4. **Indeks dolara (`udxusd`) jako filtr reżimu dla złota i krypto.** Wymaga klocka z dostępem do drugiego rynku.
-5. **Różnica złoto–srebro (spread/ratio)** jako sygnał powrotu do średniej. Strategia własna z dwoma rynkami.
+5. [wzięty 2026-12-16 → n20261216r_srebro_zloto_reszta] **Różnica złoto–srebro (spread/ratio)** jako sygnał powrotu do średniej. Strategia własna z dwoma rynkami.
 6. **Krypto poza trendem:** powrót do średniej po skrajnym fundingu (z filtrem), weekendowe luki na altach, ETH/BTC jako filtr.
 
 ## Nie testujemy (dowody zerowe lub ujemne, z naszych badań i raportu 26.11)

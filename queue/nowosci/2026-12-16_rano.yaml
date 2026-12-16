@@ -1,0 +1,71 @@
+# Dział nowości, 16 grudnia 2026 (rano). WTIUSD i EURGBP czekają na pierwsze pobranie danych (workflow „Dane”).
+- id: n20261216r_srebro_zloto_reszta
+  title: Srebro względem złota — powrót odchylenia do zera (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog, Nowe kierunki nr 5; literatura o spreadzie złoto–srebro (J. Futures Markets 1994)"
+  priority: 2
+  markets: [XAGUSD]
+  tfs: [D, 240]
+  side: both
+  custom: {module: metal_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0, 4.0]}}
+  notes: >-
+    Mechanizm: srebro ma płytszy rynek, więc duże zlecenia i wymuszone zamknięcia pozycji wypychają je bardziej,
+    niż uzasadnia ruch złota. Po drugiej stronie tracą ci, którzy muszą handlować od razu. Nie jest to kopia:
+    pierwszy sygnał liczony z dwóch rynków, gra przeciw odchyleniu, a nie z trendem. Ryzyko: pozycja jest tylko
+    na srebrze, więc ruch całego sektora metali zostaje jako szum. Rynek kontrolny to złoto względem srebra.
+
+- id: n20261216r_wti_raport_eia
+  title: Ropa WTI — dalszy ruch po środowym raporcie o zapasach (30 min)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Intraday Return Predictability in the Crude Oil Market: The Role of EIA Inventory Announcements, https://ideas.repec.org/a/aen/journl/ej44-5-xu.html"
+  priority: 2
+  markets: [WTIUSD]
+  tfs: [30]
+  side: both
+  custom: {module: eia_reakcja, params: {k: [0.0, 0.5, 1.0], hold: [2, 4, 7], sl_atr: [1.5, 2.5, 4.0]}}
+  notes: >-
+    Mechanizm: raport EIA (środa 10:30 NY) niesie nową informację, którą część rynku wbudowuje w cenę z opóźnieniem.
+    Tracą ci, którzy od razu grają przeciw reakcji. W publikacji zwrot z półgodziny raportu przewiduje zwrot
+    z końca sesji; wejście od razu po tej półgodzinie to nasze uproszczenie, a nie wierna kopia. Nie jest to kopia
+    wyników laboratorium: nowy rynek, jedna pozycja w tygodniu wywołana wydarzeniem, trzymana najwyżej 3,5 godziny.
+
+- id: n20261216r_wti_squeeze_htf
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — przeniesienie bez zmian na ropę WTI 1h
+  author: agent-odkrywca
+  track: nowosci
+  source: a20261215_squeeze_trend_htf (US100) i a20261216_squeeze_htf_us500_ger40 (GER40) — obiecujące
+  priority: 3
+  markets: [WTIUSD]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Mechanizm: w ciszy zbierają się zlecenia obronne po obu stronach, a po wybiciu tracą ci, którzy muszą zamykać
+    pozycje przeciw ruchowi. Siatka identyczna jak na indeksach, bez dopasowania do ropy. Mechanizm nie jest nowy,
+    nowy jest rynek: ropę napędza podaż i zapasy, a nie hossa na akcjach. Wynik pokaże, czy przewaga z indeksów
+    to coś więcej niż wspólny wzrost giełd.
+
+- id: n20261216r_eurgbp_powrot
+  title: EUR/GBP — powrót do średniej po skrajnym odchyleniu, tylko bez silnego trendu (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog, Nowe kierunki nr 2; Quantpedia, How to Build Mean Reversion Strategies in Currencies (wynik słaby, Sharpe 0,12-0,35)"
+  priority: 3
+  markets: [EURGBP]
+  tfs: [D, 240]
+  side: both
+  entry: {block: zscore_revert, params: {n: [20, 50], z: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: adx_range, params: {th: [20, 25]}}
+  exit: {sl_atr: [2.5, 4.0], tp_r: [0], trail_atr: [0], hold: [10, 20], signal: {block: channel_mid_exit, params: {n: [20]}}}
+  notes: >-
+    Mechanizm: gospodarki strefy euro i Wielkiej Brytanii są mocno powiązane, więc kurs rzadko ucieka na stałe,
+    a przepływy firm i funduszy wypychają go na krótko. Tracą ci, którzy muszą wymienić walutę natychmiast.
+    Nie jest to kopia: pierwsza para walutowa i gra przeciw ruchowi. Ryzyka: literatura pokazuje słabą przewagę,
+    Brexit 2016 to ruch bez powrotu, a wiedza o szerokim zakresie tej pary z ostatnich lat to częściowo
+    wiedza po fakcie. Interwał 1h pominięty celowo, bo koszty są tam za duże wobec zmienności.
