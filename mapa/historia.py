@@ -1,6 +1,6 @@
 """Historia BTCUSDT do statystyk mapy: świece 15m/1h/4h/1d z archiwum Binance (z wolumenem kupujących „taker buy”).
 Tylko do 2024-12 (HOLDOUT laboratorium zostaje nietknięty). Zapis: <tf>.f64 = float64, wiersze [t_ms, o, h, l, c, v, tb]."""
-import io, json, os, sys, time, zipfile, urllib.request
+import io, json, os, sys, time, zipfile, urllib.request, urllib.error
 import numpy as np
 
 BASE = "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/{tf}/BTCUSDT-{tf}-{y}-{m:02d}.zip"
@@ -29,8 +29,16 @@ def main(out, kontrakty=False):
     base, start, pref = (BASE_KONTRAKTY, (2019, 9), "perp_") if kontrakty else (BASE, (2017, 8), "")
     for tf in TFS:
         rows = []
+        brak = []
         for y, m in months(start):
-            z = zipfile.ZipFile(io.BytesIO(get(base.format(tf=tf, y=y, m=m))))
+            try:
+                dane = get(base.format(tf=tf, y=y, m=m))
+            except urllib.error.HTTPError as e:
+                if e.code == 404:                      # archiwum nie ma tego miesiąca (np. początek kontraktów)
+                    brak.append(f"{y}-{m:02d}")
+                    continue
+                raise
+            z = zipfile.ZipFile(io.BytesIO(dane))
             txt = z.read(z.namelist()[0]).decode()
             for line in txt.splitlines():
                 p = line.split(",")
@@ -41,7 +49,7 @@ def main(out, kontrakty=False):
         a = a[np.argsort(a[:, 0], kind="stable")]
         a = a[np.r_[True, np.diff(a[:, 0]) > 0]]
         a.tofile(os.path.join(out, f"{pref}{tf}.f64"))
-        meta[pref + tf] = dict(n=int(len(a)), od=int(a[0, 0]), do=int(a[-1, 0]), kolumny=["t", "o", "h", "l", "c", "v", "tb"])
+        meta[pref + tf] = dict(n=int(len(a)), od=int(a[0, 0]), do=int(a[-1, 0]), kolumny=["t", "o", "h", "l", "c", "v", "tb"], brak_miesiecy=brak)
         print(tf, meta[tf], flush=True)
     json.dump(meta, open(os.path.join(out, "historia_kontrakty.json" if kontrakty else "historia.json"), "w"), indent=1)
 
