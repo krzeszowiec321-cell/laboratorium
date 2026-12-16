@@ -1,0 +1,69 @@
+# Hipotezy agenta porannego, 16 grudnia 2026.
+- id: a20261216_squeeze_htf_us500_ger40
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — przeniesienie bez zmian na US500 i GER40 1h
+  author: agent-analityk
+  source: a20261215_squeeze_trend_htf (US100 1h obiecująca); sekcja „Co dalej” z dziennika 15.12
+  priority: 2
+  markets: [US500, GER40]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Ta sama struktura i siatka co na US100, bez dopasowania do nowych rynków. Jeśli po ściśnięciu zmienność
+    naprawdę wraca w stronę trendu, powinno to być widać także na innych indeksach. Nowa informacja to głównie
+    US500: GER40 był już rynkiem kontrolnym najlepszego zestawu z US100 i wypadł tam na plus, tu sprawdzamy całą
+    siatkę. Porażka na US500 oznacza, że wynik US100 to najpewniej przypadek albo specyfika jednego rynku.
+
+- id: a20261216_squeeze_htf_short
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — tylko spadki (short), US100 i złoto 1h
+  author: agent-analityk
+  source: a20261215_squeeze_trend_htf (US100 i XAUUSD 1h obiecujące)
+  priority: 2
+  markets: [US100, XAUUSD]
+  tfs: [60]
+  side: short
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Próba obalenia. US100 w latach 2013–2024 głównie rósł, więc wynik wersji w obie strony może pochodzić
+    z samych longów. Jeśli działa mechanizm, short nie powinien wyraźnie tracić. Ta sama siatka co w oryginale.
+
+- id: a20261216_squeeze_htf_szeroki_sl
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — szerszy stop i dłuższe trzymanie, US100 i złoto 1h
+  author: agent-analityk
+  source: a20261215_squeeze_trend_htf, niezaliczone c10 (koszty MEXC)
+  priority: 3
+  markets: [US100, XAUUSD]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [3.0, 4.0, 5.0], tp_r: [0], trail_atr: [4, 6], hold: [0]}
+  notes: >-
+    Oryginał nie przeszedł testu kosztów MEXC. Koszt w R jest odwrotnie proporcjonalny do odległości stopa,
+    więc stop 3–5 ATR zmniejsza go mniej więcej o połowę. Pytanie brzmi, czy ruch po ściśnięciu jest na tyle
+    długi, żeby zarobić przy szerszym stopie.
+
+- id: a20261216_squeeze_htf_sesja_usa
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — tylko w godzinach sesji USA, US100 i US500 1h
+  author: agent-analityk
+  source: a20261215_squeeze_trend_htf (US100 1h obiecująca)
+  priority: 3
+  markets: [US100, US500]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+    - {block: session_hours, params: {start: [13, 14], end: [20, 21]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Noc na indeksach to mała płynność, więc ściśnięcie może wtedy wynikać z braku handlu, a nie z równowagi
+    kupujących i sprzedających. Wybicie w godzinach giełdy w USA powinno nieść prawdziwy przepływ zleceń.
+    Godziny są w UTC, bez korekty na czas letni. Jedna szeroka sesja, bez szukania najlepszej godziny.
