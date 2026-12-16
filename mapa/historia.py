@@ -4,10 +4,11 @@ import io, json, os, sys, time, zipfile, urllib.request
 import numpy as np
 
 BASE = "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/{tf}/BTCUSDT-{tf}-{y}-{m:02d}.zip"
+BASE_KONTRAKTY = "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/{tf}/BTCUSDT-{tf}-{y}-{m:02d}.zip"
 TFS = ["15m", "1h", "4h", "1d"]
 
-def months():
-    y, m = 2017, 8
+def months(start=(2017, 8)):
+    y, m = start
     while (y, m) <= (2024, 12):
         yield y, m
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
@@ -22,13 +23,14 @@ def get(url, tries=4):
                 raise
             time.sleep(2 + 3 * k)
 
-def main(out):
+def main(out, kontrakty=False):
     os.makedirs(out, exist_ok=True)
     meta = {}
+    base, start, pref = (BASE_KONTRAKTY, (2019, 9), "perp_") if kontrakty else (BASE, (2017, 8), "")
     for tf in TFS:
         rows = []
-        for y, m in months():
-            z = zipfile.ZipFile(io.BytesIO(get(BASE.format(tf=tf, y=y, m=m))))
+        for y, m in months(start):
+            z = zipfile.ZipFile(io.BytesIO(get(base.format(tf=tf, y=y, m=m))))
             txt = z.read(z.namelist()[0]).decode()
             for line in txt.splitlines():
                 p = line.split(",")
@@ -38,10 +40,10 @@ def main(out):
         a = np.array(rows, dtype="<f8")
         a = a[np.argsort(a[:, 0], kind="stable")]
         a = a[np.r_[True, np.diff(a[:, 0]) > 0]]
-        a.tofile(os.path.join(out, f"{tf}.f64"))
-        meta[tf] = dict(n=int(len(a)), od=int(a[0, 0]), do=int(a[-1, 0]), kolumny=["t", "o", "h", "l", "c", "v", "tb"])
+        a.tofile(os.path.join(out, f"{pref}{tf}.f64"))
+        meta[pref + tf] = dict(n=int(len(a)), od=int(a[0, 0]), do=int(a[-1, 0]), kolumny=["t", "o", "h", "l", "c", "v", "tb"])
         print(tf, meta[tf], flush=True)
-    json.dump(meta, open(os.path.join(out, "historia.json"), "w"), indent=1)
+    json.dump(meta, open(os.path.join(out, "historia_kontrakty.json" if kontrakty else "historia.json"), "w"), indent=1)
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "historia")
+    main(sys.argv[1] if len(sys.argv) > 1 else "historia", kontrakty="--kontrakty" in sys.argv)
