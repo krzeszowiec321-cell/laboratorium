@@ -17,3 +17,9 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
 - Siatka 27 ustawień: tylko DOGE dostała „słaba”, pozostałe monety „odrzucona”. Wybranie DOGE po fakcie byłoby dopasowaniem do wyniku (1 z 11 rynków, t = 1,7).
 - Test w przód bota (+0,40 R z 32 transakcji) mieści się w szumie. Losując 32 transakcje z rozkładu z lat 2017–2024, średnia ≥ +0,40 R wychodzi w ok. 4–6% prób.
 - Wniosek: nie budować kolejnych wariantów K1 bez nowego mechanizmu. Bot zostaje w trybie papierowym, dopóki test w przód nie zbierze ok. 120 transakcji.
+
+## 2026-12-16 — indeks dolara (DXY) jako wskazówka dla BTC
+- W tej samej chwili związek jest, ale słaby i zmienny. Korelacja dziennych zmian 2017–2024: od +0,09 (2017) do −0,36 (2022), w 2024 −0,02. Godzinowo w 2021–2024: −0,085 w tej samej godzinie.
+- Wyprzedzenia brak. Zmiana DXY w godzinie t nie mówi nic o BTC w t+1..t+3 (korelacje 0,000 do −0,009). Na danych dziennych na 18 kombinacji (1, 5, 20 dni wstecz i do przodu) tylko jedna miała |t| ≈ 2 w 2017–2020 i nie powtórzyła się w 2021–2024.
+- Filtr „BTC long tylko przy słabym dolarze (DXY < SMA50)” był dużo gorszy od trzymania: 2017–2020 +11% wobec +575%, 2021–2024 −13% wobec +224%. W 2021–2024 BTC rósł nawet szybciej przy mocnym dolarze (t = −1,3, nieistotne).
+- Wniosek: DXY nie służy do wybierania kierunku na BTC. Może być tylko tłem, które pokazuje, że rynek reaguje na dane z USA.
