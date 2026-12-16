@@ -89,6 +89,32 @@ def ocen(info, tekst, dzis):
     return dict(f, rynki=rynki, wynik=round(wynik, 2), readme=len(tekst))
 
 
+PLIK_PERELKI = os.path.join(TU, "..", "ideas", "github_perelki.md")
+
+
+def dobre(v):
+    return v["rygor"] and v["liczby"] and v["koszty"] and not v["lista"]
+
+
+def zapisz_liste(znane, przejrzano, nowe, dzis):
+    """Kolejka dla odkrywcy: najlepsze NIEPRZEJRZANE kandydatury (nieobecne w github_perelki.md), nowe oznaczone."""
+    przejrzane = set()
+    if os.path.exists(PLIK_PERELKI):
+        przejrzane = set(re.findall(r"github\.com/([\w.-]+/[\w.-]+)", open(PLIK_PERELKI).read()))
+    wszystkie = [(n, v) for n, v in znane.items() if dobre(v)]
+    kolejka = sorted([(n, v) for n, v in wszystkie if n not in przejrzane], key=lambda x: -x[1]["wynik"])
+    linie = [f"# Kandydatury z GitHuba do przejrzenia ({dzis.isoformat()})", "",
+             f"Przejrzano {przejrzano} repozytoriów. W bazie z rygorem, liczbami i kosztami: {len(wszystkie)}, "
+             f"z tego nieprzejrzanych: {len(kolejka)}, nowych w tym przeglądzie: {len(nowe)}. Poniżej 15 najlepszych nieprzejrzanych.",
+             "Odkrywca: przeczytaj README, sprawdź, czy reguły są jawne i dają się przetestować u nas, i wpisz decyzję w `ideas/github_perelki.md` "
+             "(wtedy pozycja znika z tej listy).", "",
+             "| Ocena | Gwiazdki | Rynki | Repozytorium | Opis | Na żywo | Nowe |", "|---|---|---|---|---|---|---|"]
+    for n, v in kolejka[:15]:
+        linie.append(f"| {v['wynik']} | {v['gwiazdki']} | {', '.join(v['rynki']) or '—'} | [{n}]({v['url']}) | "
+                     f"{v['opis'].replace('|', '/')[:90]} | {'tak' if v['na_zywo'] else ''} | {'tak' if n in nowe else ''} |")
+    open(PLIK_MD, "w").write("\n".join(linie) + "\n")
+
+
 def main():
     dzis = date.today()
     znane = json.load(open(PLIK_JSON)) if os.path.exists(PLIK_JSON) else {}
@@ -110,24 +136,18 @@ def main():
         info.update(ocen(info, teksty[nazwa], dzis))
         stare = znane.get(nazwa)
         info["pierwszy_raz"] = stare["pierwszy_raz"] if stare else dzis.isoformat()
-        dobre = info["rygor"] and info["liczby"] and info["koszty"] and not info["lista"]
-        if dobre and (not stare or info["wynik"] >= stare.get("wynik", 0) + 1):   # nowe albo wyraźnie lepiej opisane
+        if dobre(info) and (not stare or info["wynik"] >= stare.get("wynik", 0) + 1):   # nowe albo wyraźnie lepiej opisane
             nowe.append((nazwa, info, bool(stare)))
         znane[nazwa] = info
     json.dump(znane, open(PLIK_JSON, "w"), ensure_ascii=False, indent=0, sort_keys=True)
-    nowe.sort(key=lambda x: -x[1]["wynik"])
-    dobre_wszystkie = [v for v in znane.values() if v["rygor"] and v["liczby"] and v["koszty"] and not v["lista"]]
-    linie = [f"# Nowe kandydatury z GitHuba ({dzis.isoformat()})", "",
-             f"Przejrzano {len(repo)} repozytoriów. Z rygorem, liczbami i kosztami w całej bazie: {len(dobre_wszystkie)}. "
-             f"Nowych albo zmienionych od ostatniego przeglądu: {len(nowe)} (poniżej najlepsze 15).",
-             "Odkrywca: przeczytaj README, sprawdź, czy reguły są jawne i dają się przetestować u nas, i wpisz decyzję w `ideas/github_perelki.md`.", "",
-             "| Ocena | Gwiazdki | Rynki | Repozytorium | Opis | Na żywo | Nowe? |", "|---|---|---|---|---|---|---|"]
-    for nazwa, v, zmienione in nowe[:15]:
-        linie.append(f"| {v['wynik']} | {v['gwiazdki']} | {', '.join(v['rynki']) or '—'} | [{nazwa}]({v['url']}) | "
-                     f"{v['opis'].replace('|', '/')[:90]} | {'tak' if v['na_zywo'] else ''} | {'lepszy opis' if zmienione else 'nowe'} |")
-    open(PLIK_MD, "w").write("\n".join(linie) + "\n")
-    print(f"nowych/zmienionych dobrych: {len(nowe)}; zapisano {os.path.relpath(PLIK_MD)}", flush=True)
+    zapisz_liste(znane, len(repo), {n for n, _, _ in nowe}, dzis)
+    print(f"nowych albo lepiej opisanych: {len(nowe)}; zapisano {os.path.relpath(PLIK_MD)}", flush=True)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if "--lista" in sys.argv:                                  # tylko odśwież kolejkę z zapisanej bazy, bez szukania
+        baza = json.load(open(PLIK_JSON))
+        zapisz_liste(baza, len(baza), set(), date.today())
+        print("odświeżono", os.path.relpath(PLIK_MD))
+    else:
+        sys.exit(main())
