@@ -50,7 +50,7 @@ def main(out, kontrakty=False):
         a = a[np.r_[True, np.diff(a[:, 0]) > 0]]
         a.tofile(os.path.join(out, f"{pref}{tf}.f64"))
         meta[pref + tf] = dict(n=int(len(a)), od=int(a[0, 0]), do=int(a[-1, 0]), kolumny=["t", "o", "h", "l", "c", "v", "tb"], brak_miesiecy=brak)
-        print(tf, meta[tf], flush=True)
+        print(pref + tf, meta[pref + tf], flush=True)
     json.dump(meta, open(os.path.join(out, "historia_kontrakty.json" if kontrakty else "historia.json"), "w"), indent=1)
 
 if __name__ == "__main__":
