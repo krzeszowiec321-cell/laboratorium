@@ -15,6 +15,7 @@ Nic tu nie handluje i nie ma żadnych kluczy. Laboratorium używa wyłącznie pu
 | Agent rano: analiza wyników, nowe hipotezy i klocki | 07:40 czasu PL | `agents/RANO.md` |
 | Agent w południe: inżynier — nowe typy strategii, klocki, obserwacja | 13:40 czasu PL | `agents/POLUDNIE.md` |
 | Dział nowości: agent-odkrywca — nowe rynki i mechanizmy, osobna ścieżka i ranking | 10:40 i 22:10 czasu PL | `agents/ODKRYWCA.md` |
+| Zwiadowca GitHub (automat): publiczne strategie ze wszystkich rynków, ocena rygoru → `ideas/github_nowe.md`, przegląd ręczny w `ideas/github_perelki.md` | poniedziałek 6:13 czasu PL | `lab/zwiadowca_github.py` |
 | Agent wieczorem: adwokat diabła, propozycje finalistów, dziennik | 19:40 czasu PL | `agents/WIECZOR.md` |
 
 Są dwie ścieżki: **główna** (do 8 hipotez na cykl) i **dział nowości** (do 4 hipotez na cykl, osobny ranking „Nowe kierunki”, premia za brak korelacji z czołówką, nowe rynki w `lab/markets_extra.py`). Protokół i kryteria są te same.

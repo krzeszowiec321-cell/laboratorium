@@ -1,0 +1,29 @@
+# Perełki z GitHuba (wszystkie rynki)
+
+Ręcznie przejrzane kandydatury z publicznych repozytoriów. Liczby podajemy za autorami, nie są sprawdzone. Każda perełka przechodzi u nas pełny protokół c1–c11, a HOLDOUT może puścić tylko człowiek.
+Nowe kandydatury szuka co tydzień automat (`lab/zwiadowca_github.py` → `ideas/github_nowe.md`). Odkrywca przegląda je i dopisuje tutaj decyzję.
+
+Status: **do zrobienia** · **wzięty → id hipotezy** · **odrzucony (powód)** · **do obserwacji**
+
+## Do przetestowania
+
+| # | Rynek, interwał | Repozytorium | Reguły według autora | Dowód autora | Jak testujemy u nas | Status |
+|---|---|---|---|---|---|---|
+| 1 | BTC, 1h | [Chshjohnnyhappy119/btc-strategy-lab](https://github.com/Chshjohnnyhappy119/btc-strategy-lab) | EMA z 600 h. Kupno, gdy cena przebije ją w górę; sprzedaż, gdy zamknięcie wypadnie 2% pod nią. Bez nowych wejść, gdy funding jest w górnych 45% zakresu z 180 dni. Tylko long. | 8 lat, koszt 0,1% na stronę. +1604% przy kupnie i trzymaniu +781%; Sharpe 1,31; DD −33,8%; 96 transakcji. PBO 0,21, ocena krocząca 8 z 13 okien. Ich okres obejmuje nasz HOLDOUT. | Strategia własna w `lab/custom/` z fundingiem z `data/BTCUSDT_funding.npy`. ETH jako rynek kontrolny. Nowością jest filtr fundingu. | do zrobienia |
+| 2 | Złoto, 1D | [burugupallyprem-coder/Gold_Research](https://github.com/burugupallyprem-coder/Gold_Research) | Trend dzienny (time-series momentum) z filtrem realnych stóp (10-letnie TIPS) i dopasowaniem wielkości pozycji do zmienności. | Sharpe ok. 1,7 na danych spoza okresu dopasowania, przetrwało 5× wyższe koszty. Na całej próbie Sharpe ok. 0,5 i DD ok. 36%. Autor zaznacza, że okres testowy pokrywa się z hossą złota. | Potrzebne realne stopy z FRED (seria DFII10). Dane dodaje koordynator w `data.py`. Do tego czasu wariant bez filtru stóp. | do zrobienia (czeka na dane FRED) |
+| 3 | Indeksy, 1D | [paappraiser/Quantloopp-Top-stratagies](https://github.com/paappraiser/Quantloopp-Top-stratagies) | Gdy stosunek QQQ/SPY odbiega o więcej niż 1 odchylenie od średniej z 252 dni, gra na powrót do średniej. | Sharpe 1,18 w backteście, najlepszy z ponad 550 prób. Autor przyznał, że błąd w kodzie unieważnił część wcześniejszych wyników. | US100 / US500: strategia własna na dwóch rynkach (stosunek, z-score, powrót). | do zrobienia |
+| 4 | Złoto, M15–1h | [foeed/FvgGold-EA](https://github.com/foeed/FvgGold-EA) | Zlecenie z limitem przy krawędzi FVG, stop za przeciwną krawędzią z buforem. | Tylko backtest. | XAU i BTC na 1h. Nasza mapa: FVG na 1h daje lekką przewagę (odbicie 53,5% przy 51,4% losowo). | do zrobienia |
+| 5 | Złoto | [ilahuerta-IA/backtrader-pullback-window-xauusd](https://github.com/ilahuerta-IA/backtrader-pullback-window-xauusd) | Okno wejścia po korekcie w trendzie. | Tylko backtest: Sharpe 0,89, PF 1,64, DD 5,8%. | XAU 1h i 4h. | do zrobienia (niski priorytet) |
+
+## Do obserwacji (brak jawnych reguł albo za mało informacji)
+- [nerdfilip/NISS-Algorithm](https://github.com/nerdfilip/NISS-Algorithm): kontrakty na indeksy. Backtest: CAGR 19,6%, Sharpe 1,41, DD −13,1% przy kupnie i trzymaniu 16,9% / 0,85 / −36,1%. Na żywo od listopada 2026, bez potwierdzonych wyników.
+- [Iftekhar-mobin/quant-market-regime-research](https://github.com/Iftekhar-mobin/quant-market-regime-research): reżimy rynku na FX i złocie. „Każdy model znajduje tę samą małą przewagę”.
+- [DIO1009/resonance-breakout](https://github.com/DIO1009/resonance-breakout): wybicie potwierdzone na kilku interwałach, tylko long. PF 1,57, za mało transakcji na żywo.
+
+## Nie testujemy (autorzy sami pokazali brak przewagi)
+- **SMC/ICT na złocie w krótkim terminie** ([Gold_Research](https://github.com/burugupallyprem-coder/Gold_Research)): na danych spoza okresu dopasowania −0,016 R na transakcję, przy 5× kosztach PF < 1. Zgodne z naszą mapą: CRT −0,30 R na 15m.
+- **Wybicie zakresu otwarcia (ORB) na złocie** ([datxbt/xauusd-research-ORB](https://github.com/datxbt/xauusd-research-ORB)): efekt z lat 2024–2026 nie powtarza się na 2020–2023.
+- **Domyślny Supertrend (10, 3) na SPY** ([lucky8drummer-ai](https://github.com/lucky8drummer-ai/supertrend-walk-forward-case-study)): traci na 5m, 15m i 60m, zarówno w próbie, jak i poza nią.
+- **Uczenie ze wzmocnieniem na złocie** ([zero-was-here/tradingbot](https://github.com/zero-was-here/tradingbot), 243★): autor sam pisze o braku wykazanej przewagi (najlepszy DSR w ocenie kroczącej 0,05).
+- **Strategie dzienne na BTC po opłatach** ([btc-strategy-lab](https://github.com/Chshjohnnyhappy119/btc-strategy-lab)): zyskowna 1 z 22.
+- **Cechy z modeli akcji przeniesione na BTC** ([solarkyle/trading-lab](https://github.com/solarkyle/trading-lab)): Sharpe −0,19.
