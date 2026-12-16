@@ -1192,6 +1192,7 @@ code { background: var(--well); }
 .toc li:nth-child(7) { --sc: var(--c-pink); }   .toc li:nth-child(8) { --sc: var(--c-indigo); }
 .toc li:nth-child(9) { --sc: var(--c-gold); }   .toc li:nth-child(10) { --sc: var(--c-cyan); }
 .toc li:nth-child(11) { --sc: var(--c-violet); }
+.toc li:nth-child(12) { --sc: var(--c-gold); }
 .nov-note { margin: -6px 0 22px 0; padding: 6px 12px; border-left: 3px solid #e879f9; background: rgba(232, 121, 249, 0.08);
   border-radius: 0 6px 6px 0; color: var(--ink-2); font-size: 14px; }
 .nov-note b { color: #f0abfc; }

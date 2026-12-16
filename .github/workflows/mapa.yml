@@ -38,3 +38,35 @@ jobs:
         run: |
           gh release view mapa >/dev/null 2>&1 || gh release create mapa --title "Mapa BTC: historia" --notes "Świece BTCUSDT 15m/1h/4h/1d 2017–2024 z wolumenem kupujących (do statystyk mapy)."
           gh release upload mapa historia/* --clobber
+
+  statystyki:
+    if: github.event.inputs.zadanie == 'statystyki'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Historia z wydania „mapa”
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download mapa -p '*.f64' -D hist --clobber
+      - name: Statystyki, model i biblioteka wzorców (2017–2024)
+        run: node --max-old-space-size=6144 mapa/statystyki.mjs hist
+      - name: Testy silnika
+        run: |
+          mkdir -p /tmp/mapa_hist && cp hist/4h.f64 /tmp/mapa_hist/
+          node mapa/test_silnik.mjs
+      - name: Zapisz
+        run: |
+          git config user.name "laboratorium-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/mapa
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Mapa BTC: statystyki i model $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs && git push -q && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

@@ -1,0 +1,2318 @@
+{
+ "wygenerowano": "2026-12-16T10:36:15.206Z",
+ "okres": {
+  "train": "2017-08-17 – 2020-12-31",
+  "valid": "2021-01-01 – 2024-12-31"
+ },
+ "probkowanie": {
+  "biblioteka_krok": {
+   "15m": 10,
+   "1h": 3,
+   "4h": 1,
+   "1d": 1
+  },
+  "wyrocznia_walidacja_krok": {
+   "15m": 16,
+   "1h": 4,
+   "4h": 1,
+   "1d": 1
+  },
+  "werdykt_krok": {
+   "15m": 8,
+   "1h": 2,
+   "4h": 1,
+   "1d": 1
+  },
+  "magnes": "co 16. świeca (okna 16 świec się nie nakładają); baza = dokładne P(dotknięcia) dla tej samej odległości w ATR z wszystkich świec okresu",
+  "odbicie": "bariera ±1 ATR od zamknięcia świecy zdarzenia, do 48 świec; baza = to samo na wszystkich świecach okresu",
+  "rozgrzewka": 200,
+  "koszt_crt": "MEXC 0,04% + 0,005% poślizgu na stronę"
+ },
+ "tf": {
+  "15m": {
+   "biblioteka": {
+    "plik": "biblioteka_15m.bin",
+    "n": 25800,
+    "L": 32,
+    "H": 16,
+    "krok": 10,
+    "bajty": 2167200,
+    "od": "2017-08-17T12:00Z",
+    "do": "2024-12-31T18:00Z"
+   },
+   "bariera_baza": {
+    "train": 0.5162,
+    "valid": 0.5018
+   },
+   "wyrocznia": {
+    "kierunek": 0.5141,
+    "kierunek_ci": 0.0109,
+    "kierunek_n": 8088,
+    "bez_kierunku": 0.0768,
+    "zawsze_w_gore": 0.5109,
+    "korelacja": 0.0095,
+    "stozek80": 0.8068,
+    "stozek50": 0.5857,
+    "stozek_n": 8761
+   },
+   "werdykt": {
+    "n_train": 14706,
+    "n_valid": 17521,
+    "wzrosty_train": 0.5216,
+    "wzrosty_valid": 0.5111,
+    "lambda": 1000,
+    "trafnosc": 0.5151,
+    "trafnosc_niezal": 0.5115,
+    "trafnosc_niezal_ci": 0.0105,
+    "n_niezal": 8761,
+    "auc": 0.5348,
+    "brier": 0.2494,
+    "brier_bazowy": 0.25,
+    "kalibracja": [
+     [
+      0.4918,
+      0.4852,
+      1752
+     ],
+     [
+      0.5035,
+      0.4532,
+      1752
+     ],
+     [
+      0.5099,
+      0.4606,
+      1752
+     ],
+     [
+      0.5148,
+      0.4989,
+      1752
+     ],
+     [
+      0.519,
+      0.5211,
+      1752
+     ],
+     [
+      0.523,
+      0.5268,
+      1752
+     ],
+     [
+      0.5271,
+      0.5154,
+      1752
+     ],
+     [
+      0.5318,
+      0.5417,
+      1752
+     ],
+     [
+      0.538,
+      0.5736,
+      1752
+     ],
+     [
+      0.5496,
+      0.5345,
+      1753
+     ]
+    ],
+    "wagi_train": {
+     "analogi": 0.0144,
+     "dyw_rsi": 0.0198,
+     "dyw_cvd": 0.0616,
+     "fibo_ote": 0.0364,
+     "fibo_gp": 0.0024,
+     "fvg": 0.0339,
+     "ob": 0.0234,
+     "crt": 0.0168,
+     "rsi": -0.0809,
+     "ped": -0.0891,
+     "plynnosc": -0.0159,
+     "wolumen": -0.0312
+    },
+    "w0_train": 0.0899
+   },
+   "elementy": {
+    "gp": {
+     "nazwa": "Golden pocket 0,618–0,65",
+     "typ": "odbicie",
+     "train": {
+      "n": 707,
+      "trafnosc": 0.5219,
+      "baza": 0.5001
+     },
+     "valid": {
+      "n": 967,
+      "trafnosc": 0.5388,
+      "baza": 0.5001
+     },
+     "razem": {
+      "n": 1674,
+      "trafnosc": 0.5317,
+      "baza": 0.5001,
+      "z": 2.5844
+     },
+     "ocena": "pomaga"
+    },
+    "ote": {
+     "nazwa": "OTE: wejście na 0,705 (strefa 0,62–0,79)",
+     "typ": "odbicie",
+     "train": {
+      "n": 640,
+      "trafnosc": 0.5625,
+      "baza": 0.5001
+     },
+     "valid": {
+      "n": 876,
+      "trafnosc": 0.5205,
+      "baza": 0.5
+     },
+     "razem": {
+      "n": 1516,
+      "trafnosc": 0.5383,
+      "baza": 0.5,
+      "z": 2.9788
+     },
+     "ocena": "pomaga"
+    },
+    "fib_0382": {
+     "nazwa": "Fibo 0,382 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 1113,
+      "trafnosc": 0.558,
+      "baza": 0.4999
+     },
+     "valid": {
+      "n": 1506,
+      "trafnosc": 0.5286,
+      "baza": 0.5
+     },
+     "razem": {
+      "n": 2619,
+      "trafnosc": 0.541,
+      "baza": 0.5,
+      "z": 4.2069
+     },
+     "ocena": "pomaga"
+    },
+    "fib_05": {
+     "nazwa": "Fibo 0,5 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 866,
+      "trafnosc": 0.5427,
+      "baza": 0.4997
+     },
+     "valid": {
+      "n": 1160,
+      "trafnosc": 0.5379,
+      "baza": 0.5
+     },
+     "razem": {
+      "n": 2026,
+      "trafnosc": 0.54,
+      "baza": 0.4999,
+      "z": 3.6109
+     },
+     "ocena": "pomaga"
+    },
+    "fib_0786": {
+     "nazwa": "Fibo 0,786 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 583,
+      "trafnosc": 0.5626,
+      "baza": 0.5
+     },
+     "valid": {
+      "n": 780,
+      "trafnosc": 0.5244,
+      "baza": 0.5
+     },
+     "razem": {
+      "n": 1363,
+      "trafnosc": 0.5407,
+      "baza": 0.5,
+      "z": 3.0064
+     },
+     "ocena": "pomaga"
+    },
+    "fvg_byk": {
+     "nazwa": "FVG wzrostowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 6971,
+      "trafnosc": 0.5282,
+      "baza": 0.5162
+     },
+     "valid": {
+      "n": 10236,
+      "trafnosc": 0.5068,
+      "baza": 0.5018
+     },
+     "razem": {
+      "n": 17207,
+      "trafnosc": 0.5155,
+      "baza": 0.5076,
+      "z": 2.0583
+     },
+     "ocena": "pomaga"
+    },
+    "fvg_niedzwiedz": {
+     "nazwa": "FVG spadkowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 6296,
+      "trafnosc": 0.4946,
+      "baza": 0.4838
+     },
+     "valid": {
+      "n": 9533,
+      "trafnosc": 0.5016,
+      "baza": 0.4982
+     },
+     "razem": {
+      "n": 15829,
+      "trafnosc": 0.4988,
+      "baza": 0.4925,
+      "z": 1.6031
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_byk": {
+     "nazwa": "Order block wzrostowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 2651,
+      "trafnosc": 0.5043,
+      "baza": 0.5162
+     },
+     "valid": {
+      "n": 3007,
+      "trafnosc": 0.4922,
+      "baza": 0.5018
+     },
+     "razem": {
+      "n": 5658,
+      "trafnosc": 0.4979,
+      "baza": 0.5086,
+      "z": -1.606
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_niedzwiedz": {
+     "nazwa": "Order block spadkowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 2279,
+      "trafnosc": 0.4814,
+      "baza": 0.4838
+     },
+     "valid": {
+      "n": 2950,
+      "trafnosc": 0.4925,
+      "baza": 0.4982
+     },
+     "razem": {
+      "n": 5229,
+      "trafnosc": 0.4877,
+      "baza": 0.4919,
+      "z": -0.615
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_byk": {
+     "nazwa": "Dywergencja RSI wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 722,
+      "trafnosc": 0.5097,
+      "baza": 0.5162
+     },
+     "valid": {
+      "n": 924,
+      "trafnosc": 0.5108,
+      "baza": 0.5018
+     },
+     "razem": {
+      "n": 1646,
+      "trafnosc": 0.5103,
+      "baza": 0.5081,
+      "z": 0.1789
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_niedzwiedz": {
+     "nazwa": "Dywergencja RSI spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 900,
+      "trafnosc": 0.4978,
+      "baza": 0.4838
+     },
+     "valid": {
+      "n": 1013,
+      "trafnosc": 0.4916,
+      "baza": 0.4982
+     },
+     "razem": {
+      "n": 1913,
+      "trafnosc": 0.4945,
+      "baza": 0.4914,
+      "z": 0.2704
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_byk": {
+     "nazwa": "Dywergencja CVD wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 1228,
+      "trafnosc": 0.5301,
+      "baza": 0.5162
+     },
+     "valid": {
+      "n": 760,
+      "trafnosc": 0.5382,
+      "baza": 0.5018
+     },
+     "razem": {
+      "n": 1988,
+      "trafnosc": 0.5332,
+      "baza": 0.5107,
+      "z": 2.0081
+     },
+     "ocena": "pomaga"
+    },
+    "dyw_cvd_niedzwiedz": {
+     "nazwa": "Dywergencja CVD spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 1149,
+      "trafnosc": 0.5039,
+      "baza": 0.4838
+     },
+     "valid": {
+      "n": 1758,
+      "trafnosc": 0.5148,
+      "baza": 0.4982
+     },
+     "razem": {
+      "n": 2907,
+      "trafnosc": 0.5105,
+      "baza": 0.4925,
+      "z": 1.9408
+     },
+     "ocena": "bez przewagi"
+    },
+    "crt_byk": {
+     "nazwa": "CRT wzrostowe (wybicie dołka i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 5052,
+      "trafnosc": 0.4155,
+      "sredniR": 0.0244,
+      "sredniR_mexc": -0.2421,
+      "t": -14.0901,
+      "baza": 0
+     },
+     "valid": {
+      "n": 6011,
+      "trafnosc": 0.3911,
+      "sredniR": -0.0186,
+      "sredniR_mexc": -0.3573,
+      "t": -21.762,
+      "baza": 0
+     },
+     "razem": {
+      "n": 11063,
+      "trafnosc": 0.4022,
+      "sredniR": 0.0011,
+      "sredniR_mexc": -0.3047,
+      "t": -25.6207,
+      "baza": 0,
+      "z": -25.6207
+     },
+     "sredniR_mexc": -0.3047,
+     "ocena": "szkodzi"
+    },
+    "crt_niedzwiedz": {
+     "nazwa": "CRT spadkowe (wybicie szczytu i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 5197,
+      "trafnosc": 0.3783,
+      "sredniR": 0.011,
+      "sredniR_mexc": -0.2911,
+      "t": -15.5238,
+      "baza": 0
+     },
+     "valid": {
+      "n": 5971,
+      "trafnosc": 0.3748,
+      "sredniR": -0.0238,
+      "sredniR_mexc": -0.3786,
+      "t": -22.5316,
+      "baza": 0
+     },
+     "razem": {
+      "n": 11168,
+      "trafnosc": 0.3764,
+      "sredniR": -0.0076,
+      "sredniR_mexc": -0.3379,
+      "t": -26.9653,
+      "baza": 0,
+      "z": -26.9653
+     },
+     "sredniR_mexc": -0.3379,
+     "ocena": "szkodzi"
+    },
+    "pdh": {
+     "nazwa": "Szczyt poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 1452,
+      "trafnosc": 0.4449,
+      "baza": 0.4808
+     },
+     "valid": {
+      "n": 1505,
+      "trafnosc": 0.4844,
+      "baza": 0.5108
+     },
+     "razem": {
+      "n": 2957,
+      "trafnosc": 0.465,
+      "baza": 0.4961,
+      "z": -3.7694
+     },
+     "ocena": "szkodzi"
+    },
+    "pwh": {
+     "nazwa": "Szczyt poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 408,
+      "trafnosc": 0.5245,
+      "baza": 0.5335
+     },
+     "valid": {
+      "n": 466,
+      "trafnosc": 0.4893,
+      "baza": 0.5217
+     },
+     "razem": {
+      "n": 874,
+      "trafnosc": 0.5057,
+      "baza": 0.5272,
+      "z": -1.4391
+     },
+     "ocena": "bez przewagi"
+    },
+    "eqh": {
+     "nazwa": "Równe szczyty (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 517,
+      "trafnosc": 0.4081,
+      "baza": 0.4409
+     },
+     "valid": {
+      "n": 449,
+      "trafnosc": 0.4655,
+      "baza": 0.4446
+     },
+     "razem": {
+      "n": 966,
+      "trafnosc": 0.4348,
+      "baza": 0.4426,
+      "z": -0.5219
+     },
+     "ocena": "bez przewagi"
+    },
+    "pdl": {
+     "nazwa": "Dołek poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 1050,
+      "trafnosc": 0.48,
+      "baza": 0.4983
+     },
+     "valid": {
+      "n": 1372,
+      "trafnosc": 0.5131,
+      "baza": 0.5251
+     },
+     "razem": {
+      "n": 2422,
+      "trafnosc": 0.4988,
+      "baza": 0.5135,
+      "z": -1.6023
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwl": {
+     "nazwa": "Dołek poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 257,
+      "trafnosc": 0.5253,
+      "baza": 0.5375
+     },
+     "valid": {
+      "n": 364,
+      "trafnosc": 0.544,
+      "baza": 0.5567
+     },
+     "razem": {
+      "n": 621,
+      "trafnosc": 0.5362,
+      "baza": 0.5487,
+      "z": -0.7033
+     },
+     "ocena": "bez przewagi"
+    },
+    "eql": {
+     "nazwa": "Równe dołki (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 369,
+      "trafnosc": 0.4282,
+      "baza": 0.4301
+     },
+     "valid": {
+      "n": 344,
+      "trafnosc": 0.4709,
+      "baza": 0.4436
+     },
+     "razem": {
+      "n": 713,
+      "trafnosc": 0.4488,
+      "baza": 0.4366,
+      "z": 0.691
+     },
+     "ocena": "bez przewagi"
+    }
+   }
+  },
+  "1h": {
+   "biblioteka": {
+    "plik": "biblioteka_1h.bin",
+    "n": 21493,
+    "L": 32,
+    "H": 16,
+    "krok": 3,
+    "bajty": 1805412,
+    "od": "2017-08-18T12:00Z",
+    "do": "2024-12-31T07:00Z"
+   },
+   "bariera_baza": {
+    "train": 0.5238,
+    "valid": 0.5075
+   },
+   "wyrocznia": {
+    "kierunek": 0.5273,
+    "kierunek_ci": 0.0216,
+    "kierunek_n": 2050,
+    "bez_kierunku": 0.0639,
+    "zawsze_w_gore": 0.4995,
+    "korelacja": 0.0488,
+    "stozek80": 0.781,
+    "stozek50": 0.5619,
+    "stozek_n": 8759
+   },
+   "werdykt": {
+    "n_train": 14630,
+    "n_valid": 17517,
+    "wzrosty_train": 0.5258,
+    "wzrosty_valid": 0.5095,
+    "lambda": 100000,
+    "trafnosc": 0.5095,
+    "trafnosc_niezal": 0.5151,
+    "trafnosc_niezal_ci": 0.0209,
+    "n_niezal": 2190,
+    "auc": 0.5027,
+    "brier": 0.2502,
+    "brier_bazowy": 0.2502,
+    "kalibracja": [
+     [
+      0.5251,
+      0.4917,
+      1751
+     ],
+     [
+      0.5254,
+      0.5137,
+      1752
+     ],
+     [
+      0.5255,
+      0.5086,
+      1752
+     ],
+     [
+      0.5256,
+      0.5214,
+      1751
+     ],
+     [
+      0.5257,
+      0.5154,
+      1752
+     ],
+     [
+      0.5259,
+      0.5051,
+      1752
+     ],
+     [
+      0.526,
+      0.5009,
+      1751
+     ],
+     [
+      0.5261,
+      0.5211,
+      1752
+     ],
+     [
+      0.5262,
+      0.5086,
+      1752
+     ],
+     [
+      0.5265,
+      0.5086,
+      1752
+     ]
+    ],
+    "wagi_train": {
+     "analogi": 0.0004,
+     "dyw_rsi": 0.0006,
+     "dyw_cvd": 0.0018,
+     "fibo_ote": -0.0003,
+     "fibo_gp": -0.0002,
+     "fvg": 0.0005,
+     "ob": -0.0001,
+     "crt": 0.0009,
+     "rsi": -0.0001,
+     "ped": 0.0002,
+     "plynnosc": -0.0014,
+     "wolumen": 0.0004
+    },
+    "w0_train": 0.1035
+   },
+   "elementy": {
+    "gp": {
+     "nazwa": "Golden pocket 0,618–0,65",
+     "typ": "odbicie",
+     "train": {
+      "n": 155,
+      "trafnosc": 0.4323,
+      "baza": 0.5026
+     },
+     "valid": {
+      "n": 219,
+      "trafnosc": 0.4886,
+      "baza": 0.4993
+     },
+     "razem": {
+      "n": 374,
+      "trafnosc": 0.4652,
+      "baza": 0.5007,
+      "z": -1.3708
+     },
+     "ocena": "bez przewagi"
+    },
+    "ote": {
+     "nazwa": "OTE: wejście na 0,705 (strefa 0,62–0,79)",
+     "typ": "odbicie",
+     "train": {
+      "n": 145,
+      "trafnosc": 0.4759,
+      "baza": 0.5015
+     },
+     "valid": {
+      "n": 203,
+      "trafnosc": 0.532,
+      "baza": 0.4995
+     },
+     "razem": {
+      "n": 348,
+      "trafnosc": 0.5086,
+      "baza": 0.5003,
+      "z": 0.3092
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_0382": {
+     "nazwa": "Fibo 0,382 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 273,
+      "trafnosc": 0.5678,
+      "baza": 0.5003
+     },
+     "valid": {
+      "n": 338,
+      "trafnosc": 0.4852,
+      "baza": 0.4995
+     },
+     "razem": {
+      "n": 611,
+      "trafnosc": 0.5221,
+      "baza": 0.4998,
+      "z": 1.1005
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_05": {
+     "nazwa": "Fibo 0,5 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 189,
+      "trafnosc": 0.5132,
+      "baza": 0.5021
+     },
+     "valid": {
+      "n": 277,
+      "trafnosc": 0.509,
+      "baza": 0.4995
+     },
+     "razem": {
+      "n": 466,
+      "trafnosc": 0.5107,
+      "baza": 0.5006,
+      "z": 0.4377
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_0786": {
+     "nazwa": "Fibo 0,786 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 133,
+      "trafnosc": 0.5188,
+      "baza": 0.4987
+     },
+     "valid": {
+      "n": 183,
+      "trafnosc": 0.5082,
+      "baza": 0.4998
+     },
+     "razem": {
+      "n": 316,
+      "trafnosc": 0.5127,
+      "baza": 0.4994,
+      "z": 0.4733
+     },
+     "ocena": "bez przewagi"
+    },
+    "fvg_byk": {
+     "nazwa": "FVG wzrostowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 1531,
+      "trafnosc": 0.5441,
+      "baza": 0.5238
+     },
+     "valid": {
+      "n": 2172,
+      "trafnosc": 0.5281,
+      "baza": 0.5075
+     },
+     "razem": {
+      "n": 3703,
+      "trafnosc": 0.5347,
+      "baza": 0.5142,
+      "z": 2.4924
+     },
+     "ocena": "pomaga"
+    },
+    "fvg_niedzwiedz": {
+     "nazwa": "FVG spadkowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 1429,
+      "trafnosc": 0.4948,
+      "baza": 0.4762
+     },
+     "valid": {
+      "n": 2000,
+      "trafnosc": 0.5105,
+      "baza": 0.4925
+     },
+     "razem": {
+      "n": 3429,
+      "trafnosc": 0.5039,
+      "baza": 0.4857,
+      "z": 2.1355
+     },
+     "ocena": "pomaga"
+    },
+    "ob_byk": {
+     "nazwa": "Order block wzrostowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 636,
+      "trafnosc": 0.5204,
+      "baza": 0.5238
+     },
+     "valid": {
+      "n": 753,
+      "trafnosc": 0.502,
+      "baza": 0.5075
+     },
+     "razem": {
+      "n": 1389,
+      "trafnosc": 0.5104,
+      "baza": 0.515,
+      "z": -0.3371
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_niedzwiedz": {
+     "nazwa": "Order block spadkowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 558,
+      "trafnosc": 0.4821,
+      "baza": 0.4762
+     },
+     "valid": {
+      "n": 717,
+      "trafnosc": 0.4644,
+      "baza": 0.4925
+     },
+     "razem": {
+      "n": 1275,
+      "trafnosc": 0.4722,
+      "baza": 0.4854,
+      "z": -0.9442
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_byk": {
+     "nazwa": "Dywergencja RSI wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 221,
+      "trafnosc": 0.4751,
+      "baza": 0.5238
+     },
+     "valid": {
+      "n": 268,
+      "trafnosc": 0.5597,
+      "baza": 0.5075
+     },
+     "razem": {
+      "n": 489,
+      "trafnosc": 0.5215,
+      "baza": 0.5149,
+      "z": 0.2925
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_niedzwiedz": {
+     "nazwa": "Dywergencja RSI spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 271,
+      "trafnosc": 0.4723,
+      "baza": 0.4762
+     },
+     "valid": {
+      "n": 320,
+      "trafnosc": 0.475,
+      "baza": 0.4925
+     },
+     "razem": {
+      "n": 591,
+      "trafnosc": 0.4738,
+      "baza": 0.485,
+      "z": -0.5476
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_byk": {
+     "nazwa": "Dywergencja CVD wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 328,
+      "trafnosc": 0.5427,
+      "baza": 0.5238
+     },
+     "valid": {
+      "n": 144,
+      "trafnosc": 0.5139,
+      "baza": 0.5075
+     },
+     "razem": {
+      "n": 472,
+      "trafnosc": 0.5339,
+      "baza": 0.5188,
+      "z": 0.6552
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_niedzwiedz": {
+     "nazwa": "Dywergencja CVD spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 293,
+      "trafnosc": 0.4744,
+      "baza": 0.4762
+     },
+     "valid": {
+      "n": 510,
+      "trafnosc": 0.4902,
+      "baza": 0.4925
+     },
+     "razem": {
+      "n": 803,
+      "trafnosc": 0.4844,
+      "baza": 0.4866,
+      "z": -0.1206
+     },
+     "ocena": "bez przewagi"
+    },
+    "crt_byk": {
+     "nazwa": "CRT wzrostowe (wybicie dołka i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 1212,
+      "trafnosc": 0.4101,
+      "sredniR": 0.028,
+      "sredniR_mexc": -0.0941,
+      "t": -2.8424,
+      "baza": 0
+     },
+     "valid": {
+      "n": 1496,
+      "trafnosc": 0.3837,
+      "sredniR": -0.0291,
+      "sredniR_mexc": -0.1786,
+      "t": -6.0868,
+      "baza": 0
+     },
+     "razem": {
+      "n": 2708,
+      "trafnosc": 0.3955,
+      "sredniR": -0.0035,
+      "sredniR_mexc": -0.1408,
+      "t": -6.4067,
+      "baza": 0,
+      "z": -6.4067
+     },
+     "sredniR_mexc": -0.1408,
+     "ocena": "szkodzi"
+    },
+    "crt_niedzwiedz": {
+     "nazwa": "CRT spadkowe (wybicie szczytu i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 1314,
+      "trafnosc": 0.3607,
+      "sredniR": -0.0275,
+      "sredniR_mexc": -0.1771,
+      "t": -4.8071,
+      "baza": 0
+     },
+     "valid": {
+      "n": 1513,
+      "trafnosc": 0.3569,
+      "sredniR": -0.0434,
+      "sredniR_mexc": -0.2068,
+      "t": -6.3776,
+      "baza": 0
+     },
+     "razem": {
+      "n": 2827,
+      "trafnosc": 0.3587,
+      "sredniR": -0.036,
+      "sredniR_mexc": -0.193,
+      "t": -7.9169,
+      "baza": 0,
+      "z": -7.9169
+     },
+     "sredniR_mexc": -0.193,
+     "ocena": "szkodzi"
+    },
+    "pdh": {
+     "nazwa": "Szczyt poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 881,
+      "trafnosc": 0.4518,
+      "baza": 0.5051
+     },
+     "valid": {
+      "n": 1038,
+      "trafnosc": 0.5289,
+      "baza": 0.5183
+     },
+     "razem": {
+      "n": 1919,
+      "trafnosc": 0.4935,
+      "baza": 0.5123,
+      "z": -1.8048
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwh": {
+     "nazwa": "Szczyt poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 217,
+      "trafnosc": 0.5622,
+      "baza": 0.5263
+     },
+     "valid": {
+      "n": 262,
+      "trafnosc": 0.5458,
+      "baza": 0.5678
+     },
+     "razem": {
+      "n": 479,
+      "trafnosc": 0.5532,
+      "baza": 0.549,
+      "z": 0.21
+     },
+     "ocena": "bez przewagi"
+    },
+    "eqh": {
+     "nazwa": "Równe szczyty (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 103,
+      "trafnosc": 0.4951,
+      "baza": 0.4413
+     },
+     "valid": {
+      "n": 81,
+      "trafnosc": 0.4815,
+      "baza": 0.4644
+     },
+     "razem": {
+      "n": 184,
+      "trafnosc": 0.4891,
+      "baza": 0.4515,
+      "z": 1.097
+     },
+     "ocena": "bez przewagi"
+    },
+    "pdl": {
+     "nazwa": "Dołek poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 766,
+      "trafnosc": 0.4556,
+      "baza": 0.4686
+     },
+     "valid": {
+      "n": 926,
+      "trafnosc": 0.5043,
+      "baza": 0.5124
+     },
+     "razem": {
+      "n": 1692,
+      "trafnosc": 0.4823,
+      "baza": 0.4926,
+      "z": -0.9218
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwl": {
+     "nazwa": "Dołek poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 155,
+      "trafnosc": 0.471,
+      "baza": 0.5034
+     },
+     "valid": {
+      "n": 223,
+      "trafnosc": 0.5247,
+      "baza": 0.509
+     },
+     "razem": {
+      "n": 378,
+      "trafnosc": 0.5026,
+      "baza": 0.5067,
+      "z": -0.1746
+     },
+     "ocena": "bez przewagi"
+    },
+    "eql": {
+     "nazwa": "Równe dołki (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 76,
+      "trafnosc": 0.4211,
+      "baza": 0.4297
+     },
+     "valid": {
+      "n": 78,
+      "trafnosc": 0.5,
+      "baza": 0.4831
+     },
+     "razem": {
+      "n": 154,
+      "trafnosc": 0.461,
+      "baza": 0.4567,
+      "z": 0.1132
+     },
+     "ocena": "bez przewagi"
+    }
+   }
+  },
+  "4h": {
+   "biblioteka": {
+    "plik": "biblioteka_4h.bin",
+    "n": 16098,
+    "L": 32,
+    "H": 16,
+    "krok": 1,
+    "bajty": 1352232,
+    "od": "2017-08-22T12:00Z",
+    "do": "2024-12-29T04:00Z"
+   },
+   "bariera_baza": {
+    "train": 0.5371,
+    "valid": 0.505
+   },
+   "wyrocznia": {
+    "kierunek": 0.4934,
+    "kierunek_ci": 0.0426,
+    "kierunek_n": 529,
+    "bez_kierunku": 0.0329,
+    "zawsze_w_gore": 0.5137,
+    "korelacja": -0.0414,
+    "stozek80": 0.7774,
+    "stozek50": 0.5385,
+    "stozek_n": 8750
+   },
+   "werdykt": {
+    "n_train": 7164,
+    "n_valid": 8750,
+    "wzrosty_train": 0.5412,
+    "wzrosty_valid": 0.5182,
+    "lambda": 100000,
+    "trafnosc": 0.5182,
+    "trafnosc_niezal": 0.5265,
+    "trafnosc_niezal_ci": 0.0418,
+    "n_niezal": 547,
+    "auc": 0.4934,
+    "brier": 0.2502,
+    "brier_bazowy": 0.2502,
+    "kalibracja": [
+     [
+      0.5409,
+      0.5394,
+      875
+     ],
+     [
+      0.541,
+      0.5497,
+      875
+     ],
+     [
+      0.5411,
+      0.52,
+      875
+     ],
+     [
+      0.5411,
+      0.496,
+      875
+     ],
+     [
+      0.5412,
+      0.5177,
+      875
+     ],
+     [
+      0.5412,
+      0.5051,
+      875
+     ],
+     [
+      0.5412,
+      0.4937,
+      875
+     ],
+     [
+      0.5413,
+      0.5086,
+      875
+     ],
+     [
+      0.5413,
+      0.5131,
+      875
+     ],
+     [
+      0.5414,
+      0.5383,
+      875
+     ]
+    ],
+    "wagi_train": {
+     "analogi": 0,
+     "dyw_rsi": 0,
+     "dyw_cvd": 0.0001,
+     "fibo_ote": 0,
+     "fibo_gp": 0,
+     "fvg": -0.0004,
+     "ob": -0.0001,
+     "crt": 0,
+     "rsi": 0.0003,
+     "ped": 0.0006,
+     "plynnosc": -0.0004,
+     "wolumen": 0.0004
+    },
+    "w0_train": 0.165
+   },
+   "elementy": {
+    "gp": {
+     "nazwa": "Golden pocket 0,618–0,65",
+     "typ": "odbicie",
+     "train": {
+      "n": 35,
+      "trafnosc": 0.6286,
+      "baza": 0.5074
+     },
+     "valid": {
+      "n": 58,
+      "trafnosc": 0.4483,
+      "baza": 0.5007
+     },
+     "razem": {
+      "n": 93,
+      "trafnosc": 0.5161,
+      "baza": 0.5032,
+      "z": 0.2493
+     },
+     "ocena": "bez przewagi"
+    },
+    "ote": {
+     "nazwa": "OTE: wejście na 0,705 (strefa 0,62–0,79)",
+     "typ": "odbicie",
+     "train": {
+      "n": 24,
+      "trafnosc": 0.5833,
+      "baza": 0.5031
+     },
+     "valid": {
+      "n": 50,
+      "trafnosc": 0.42,
+      "baza": 0.5012
+     },
+     "razem": {
+      "n": 74,
+      "trafnosc": 0.473,
+      "baza": 0.5018,
+      "z": -0.4966
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_0382": {
+     "nazwa": "Fibo 0,382 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 55,
+      "trafnosc": 0.5273,
+      "baza": 0.5074
+     },
+     "valid": {
+      "n": 86,
+      "trafnosc": 0.5,
+      "baza": 0.5006
+     },
+     "razem": {
+      "n": 141,
+      "trafnosc": 0.5106,
+      "baza": 0.5032,
+      "z": 0.1758
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_05": {
+     "nazwa": "Fibo 0,5 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 37,
+      "trafnosc": 0.5946,
+      "baza": 0.507
+     },
+     "valid": {
+      "n": 65,
+      "trafnosc": 0.4462,
+      "baza": 0.5007
+     },
+     "razem": {
+      "n": 102,
+      "trafnosc": 0.5,
+      "baza": 0.503,
+      "z": -0.0603
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_0786": {
+     "nazwa": "Fibo 0,786 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 26,
+      "trafnosc": 0.6923,
+      "baza": 0.4971
+     },
+     "valid": {
+      "n": 45,
+      "trafnosc": 0.3556,
+      "baza": 0.5014
+     },
+     "razem": {
+      "n": 71,
+      "trafnosc": 0.4789,
+      "baza": 0.4999,
+      "z": -0.3542
+     },
+     "ocena": "bez przewagi"
+    },
+    "fvg_byk": {
+     "nazwa": "FVG wzrostowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 468,
+      "trafnosc": 0.5726,
+      "baza": 0.5371
+     },
+     "valid": {
+      "n": 554,
+      "trafnosc": 0.5,
+      "baza": 0.505
+     },
+     "razem": {
+      "n": 1022,
+      "trafnosc": 0.5333,
+      "baza": 0.5197,
+      "z": 0.8706
+     },
+     "ocena": "bez przewagi"
+    },
+    "fvg_niedzwiedz": {
+     "nazwa": "FVG spadkowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 369,
+      "trafnosc": 0.5068,
+      "baza": 0.4629
+     },
+     "valid": {
+      "n": 491,
+      "trafnosc": 0.4786,
+      "baza": 0.495
+     },
+     "razem": {
+      "n": 860,
+      "trafnosc": 0.4907,
+      "baza": 0.4813,
+      "z": 0.5544
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_byk": {
+     "nazwa": "Order block wzrostowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 156,
+      "trafnosc": 0.4359,
+      "baza": 0.5371
+     },
+     "valid": {
+      "n": 186,
+      "trafnosc": 0.5,
+      "baza": 0.505
+     },
+     "razem": {
+      "n": 342,
+      "trafnosc": 0.4708,
+      "baza": 0.5196,
+      "z": -1.8092
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_niedzwiedz": {
+     "nazwa": "Order block spadkowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 128,
+      "trafnosc": 0.5234,
+      "baza": 0.4629
+     },
+     "valid": {
+      "n": 173,
+      "trafnosc": 0.5029,
+      "baza": 0.495
+     },
+     "razem": {
+      "n": 301,
+      "trafnosc": 0.5116,
+      "baza": 0.4814,
+      "z": 1.0509
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_byk": {
+     "nazwa": "Dywergencja RSI wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 50,
+      "trafnosc": 0.5,
+      "baza": 0.5371
+     },
+     "valid": {
+      "n": 61,
+      "trafnosc": 0.4918,
+      "baza": 0.505
+     },
+     "razem": {
+      "n": 111,
+      "trafnosc": 0.4955,
+      "baza": 0.5194,
+      "z": -0.505
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_niedzwiedz": {
+     "nazwa": "Dywergencja RSI spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 58,
+      "trafnosc": 0.5862,
+      "baza": 0.4629
+     },
+     "valid": {
+      "n": 86,
+      "trafnosc": 0.4884,
+      "baza": 0.495
+     },
+     "razem": {
+      "n": 144,
+      "trafnosc": 0.5278,
+      "baza": 0.4821,
+      "z": 1.0975
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_byk": {
+     "nazwa": "Dywergencja CVD wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 92,
+      "trafnosc": 0.5109,
+      "baza": 0.5371
+     },
+     "valid": {
+      "n": 23,
+      "trafnosc": 0.6957,
+      "baza": 0.505
+     },
+     "razem": {
+      "n": 115,
+      "trafnosc": 0.5478,
+      "baza": 0.5306,
+      "z": 0.3693
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_niedzwiedz": {
+     "nazwa": "Dywergencja CVD spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 85,
+      "trafnosc": 0.4824,
+      "baza": 0.4629
+     },
+     "valid": {
+      "n": 151,
+      "trafnosc": 0.4503,
+      "baza": 0.495
+     },
+     "razem": {
+      "n": 236,
+      "trafnosc": 0.4619,
+      "baza": 0.4835,
+      "z": -0.6644
+     },
+     "ocena": "bez przewagi"
+    },
+    "crt_byk": {
+     "nazwa": "CRT wzrostowe (wybicie dołka i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 185,
+      "trafnosc": 0.3892,
+      "sredniR": -0.0409,
+      "sredniR_mexc": -0.0819,
+      "t": -0.8684,
+      "baza": 0
+     },
+     "valid": {
+      "n": 229,
+      "trafnosc": 0.393,
+      "sredniR": -0.0054,
+      "sredniR_mexc": -0.061,
+      "t": -0.7498,
+      "baza": 0
+     },
+     "razem": {
+      "n": 414,
+      "trafnosc": 0.3913,
+      "sredniR": -0.0212,
+      "sredniR_mexc": -0.0703,
+      "t": -1.1422,
+      "baza": 0,
+      "z": -1.1422
+     },
+     "sredniR_mexc": -0.0703,
+     "ocena": "bez przewagi"
+    },
+    "crt_niedzwiedz": {
+     "nazwa": "CRT spadkowe (wybicie szczytu i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 171,
+      "trafnosc": 0.3509,
+      "sredniR": 0.0285,
+      "sredniR_mexc": -0.0269,
+      "t": -0.2512,
+      "baza": 0
+     },
+     "valid": {
+      "n": 243,
+      "trafnosc": 0.3786,
+      "sredniR": 0.0044,
+      "sredniR_mexc": -0.0516,
+      "t": -0.6067,
+      "baza": 0
+     },
+     "razem": {
+      "n": 414,
+      "trafnosc": 0.3671,
+      "sredniR": 0.0144,
+      "sredniR_mexc": -0.0414,
+      "t": -0.6216,
+      "baza": 0,
+      "z": -0.6216
+     },
+     "sredniR_mexc": -0.0414,
+     "ocena": "bez przewagi"
+    },
+    "pdh": {
+     "nazwa": "Szczyt poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 351,
+      "trafnosc": 0.6125,
+      "baza": 0.648
+     },
+     "valid": {
+      "n": 403,
+      "trafnosc": 0.6377,
+      "baza": 0.6441
+     },
+     "razem": {
+      "n": 754,
+      "trafnosc": 0.626,
+      "baza": 0.6459,
+      "z": -1.2562
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwh": {
+     "nazwa": "Szczyt poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 122,
+      "trafnosc": 0.5492,
+      "baza": 0.5594
+     },
+     "valid": {
+      "n": 170,
+      "trafnosc": 0.5176,
+      "baza": 0.5272
+     },
+     "razem": {
+      "n": 292,
+      "trafnosc": 0.5308,
+      "baza": 0.5406,
+      "z": -0.3789
+     },
+     "ocena": "bez przewagi"
+    },
+    "eqh": {
+     "nazwa": "Równe szczyty (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 12,
+      "trafnosc": 0.5833,
+      "baza": 0.587
+     },
+     "valid": {
+      "n": 24,
+      "trafnosc": 0.4167,
+      "baza": 0.507
+     },
+     "razem": {
+      "n": 36,
+      "trafnosc": 0.4722,
+      "baza": 0.5337,
+      "z": -0.8013
+     },
+     "ocena": "bez przewagi"
+    },
+    "pdl": {
+     "nazwa": "Dołek poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 350,
+      "trafnosc": 0.5371,
+      "baza": 0.5557
+     },
+     "valid": {
+      "n": 411,
+      "trafnosc": 0.5888,
+      "baza": 0.6014
+     },
+     "razem": {
+      "n": 761,
+      "trafnosc": 0.565,
+      "baza": 0.5804,
+      "z": -0.9405
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwl": {
+     "nazwa": "Dołek poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 106,
+      "trafnosc": 0.4528,
+      "baza": 0.452
+     },
+     "valid": {
+      "n": 128,
+      "trafnosc": 0.5234,
+      "baza": 0.5163
+     },
+     "razem": {
+      "n": 234,
+      "trafnosc": 0.4915,
+      "baza": 0.4872,
+      "z": 0.1464
+     },
+     "ocena": "bez przewagi"
+    },
+    "eql": {
+     "nazwa": "Równe dołki (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 17,
+      "trafnosc": 0.3529,
+      "baza": 0.3547
+     },
+     "valid": {
+      "n": 34,
+      "trafnosc": 0.5882,
+      "baza": 0.484
+     },
+     "razem": {
+      "n": 51,
+      "trafnosc": 0.5098,
+      "baza": 0.4409,
+      "z": 1.0482
+     },
+     "ocena": "bez przewagi"
+    }
+   }
+  },
+  "1d": {
+   "biblioteka": {
+    "plik": "biblioteka_1d.bin",
+    "n": 2646,
+    "L": 32,
+    "H": 16,
+    "krok": 1,
+    "bajty": 222264,
+    "od": "2017-09-18T00:00Z",
+    "do": "2024-12-15T00:00Z"
+   },
+   "bariera_baza": {
+    "train": 0.5569,
+    "valid": 0.5637
+   },
+   "wyrocznia": {
+    "kierunek": 0.5,
+    "kierunek_ci": 0.1033,
+    "kierunek_n": 90,
+    "bez_kierunku": 0.011,
+    "zawsze_w_gore": 0.5165,
+    "korelacja": -0.0095,
+    "stozek80": 0.7599,
+    "stozek50": 0.5315,
+    "stozek_n": 1445
+   },
+   "werdykt": {
+    "n_train": 1017,
+    "n_valid": 1445,
+    "wzrosty_train": 0.5693,
+    "wzrosty_valid": 0.528,
+    "lambda": 10,
+    "trafnosc": 0.5003,
+    "trafnosc_niezal": 0.5556,
+    "trafnosc_niezal_ci": 0.1027,
+    "n_niezal": 90,
+    "auc": 0.4993,
+    "brier": 0.2619,
+    "brier_bazowy": 0.2509,
+    "kalibracja": [
+     [
+      0.3184,
+      0.4306,
+      144
+     ],
+     [
+      0.45,
+      0.6759,
+      145
+     ],
+     [
+      0.4951,
+      0.5556,
+      144
+     ],
+     [
+      0.5197,
+      0.5172,
+      145
+     ],
+     [
+      0.5469,
+      0.5208,
+      144
+     ],
+     [
+      0.5726,
+      0.4138,
+      145
+     ],
+     [
+      0.5979,
+      0.5139,
+      144
+     ],
+     [
+      0.6238,
+      0.5724,
+      145
+     ],
+     [
+      0.6576,
+      0.6181,
+      144
+     ],
+     [
+      0.7582,
+      0.4621,
+      145
+     ]
+    ],
+    "wagi_train": {
+     "analogi": -0.2824,
+     "dyw_rsi": 0.0236,
+     "dyw_cvd": 0.151,
+     "fibo_ote": -1.0478,
+     "fibo_gp": -0.2674,
+     "fvg": -0.811,
+     "ob": 0.4717,
+     "crt": 0.2212,
+     "rsi": 0.2619,
+     "ped": 0.4368,
+     "plynnosc": -0.0418,
+     "wolumen": -0.0731
+    },
+    "w0_train": 0.3028,
+    "bezpiecznik": "Na 2021–2024 model był gorszy od stałej, więc strona pokazuje tylko częstość wzrostów."
+   },
+   "elementy": {
+    "gp": {
+     "nazwa": "Golden pocket 0,618–0,65",
+     "typ": "odbicie",
+     "train": {
+      "n": 4,
+      "trafnosc": 0.5,
+      "baza": 0.4716
+     },
+     "valid": {
+      "n": 7,
+      "trafnosc": 0.2857,
+      "baza": 0.4909
+     },
+     "razem": {
+      "n": 11,
+      "trafnosc": 0.3636,
+      "baza": 0.4839,
+      "z": -0.8036
+     },
+     "ocena": "bez przewagi"
+    },
+    "ote": {
+     "nazwa": "OTE: wejście na 0,705 (strefa 0,62–0,79)",
+     "typ": "odbicie",
+     "train": {
+      "n": 3,
+      "trafnosc": 0,
+      "baza": 0.481
+     },
+     "valid": {
+      "n": 9,
+      "trafnosc": 0.4444,
+      "baza": 0.4929
+     },
+     "razem": {
+      "n": 12,
+      "trafnosc": 0.3333,
+      "baza": 0.49,
+      "z": -1.0936
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_0382": {
+     "nazwa": "Fibo 0,382 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 7,
+      "trafnosc": 0.5714,
+      "baza": 0.4919
+     },
+     "valid": {
+      "n": 12,
+      "trafnosc": 0.75,
+      "baza": 0.5212
+     },
+     "razem": {
+      "n": 19,
+      "trafnosc": 0.6842,
+      "baza": 0.5104,
+      "z": 1.5267
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_05": {
+     "nazwa": "Fibo 0,5 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 6,
+      "trafnosc": 0.6667,
+      "baza": 0.481
+     },
+     "valid": {
+      "n": 10,
+      "trafnosc": 0.6,
+      "baza": 0.5127
+     },
+     "razem": {
+      "n": 16,
+      "trafnosc": 0.625,
+      "baza": 0.5009,
+      "z": 1.0007
+     },
+     "ocena": "bez przewagi"
+    },
+    "fib_0786": {
+     "nazwa": "Fibo 0,786 (porównanie)",
+     "typ": "odbicie",
+     "train": {
+      "n": 4,
+      "trafnosc": 0.25,
+      "baza": 0.5
+     },
+     "valid": {
+      "n": 7,
+      "trafnosc": 0.2857,
+      "baza": 0.5091
+     },
+     "razem": {
+      "n": 11,
+      "trafnosc": 0.2727,
+      "baza": 0.5058,
+      "z": -1.5577
+     },
+     "ocena": "bez przewagi"
+    },
+    "fvg_byk": {
+     "nazwa": "FVG wzrostowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 74,
+      "trafnosc": 0.5811,
+      "baza": 0.5569
+     },
+     "valid": {
+      "n": 106,
+      "trafnosc": 0.5,
+      "baza": 0.5637
+     },
+     "razem": {
+      "n": 180,
+      "trafnosc": 0.5333,
+      "baza": 0.5609,
+      "z": -0.7442
+     },
+     "ocena": "bez przewagi"
+    },
+    "fvg_niedzwiedz": {
+     "nazwa": "FVG spadkowe",
+     "typ": "odbicie",
+     "train": {
+      "n": 73,
+      "trafnosc": 0.4247,
+      "baza": 0.4431
+     },
+     "valid": {
+      "n": 81,
+      "trafnosc": 0.5062,
+      "baza": 0.4363
+     },
+     "razem": {
+      "n": 154,
+      "trafnosc": 0.4675,
+      "baza": 0.4396,
+      "z": 0.6992
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_byk": {
+     "nazwa": "Order block wzrostowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 17,
+      "trafnosc": 0.5294,
+      "baza": 0.5569
+     },
+     "valid": {
+      "n": 35,
+      "trafnosc": 0.5429,
+      "baza": 0.5637
+     },
+     "razem": {
+      "n": 52,
+      "trafnosc": 0.5385,
+      "baza": 0.5614,
+      "z": -0.3339
+     },
+     "ocena": "bez przewagi"
+    },
+    "ob_niedzwiedz": {
+     "nazwa": "Order block spadkowy",
+     "typ": "odbicie",
+     "train": {
+      "n": 19,
+      "trafnosc": 0.3684,
+      "baza": 0.4431
+     },
+     "valid": {
+      "n": 32,
+      "trafnosc": 0.2813,
+      "baza": 0.4363
+     },
+     "razem": {
+      "n": 51,
+      "trafnosc": 0.3137,
+      "baza": 0.4389,
+      "z": -1.8011
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_byk": {
+     "nazwa": "Dywergencja RSI wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 6,
+      "trafnosc": 0.5,
+      "baza": 0.5569
+     },
+     "valid": {
+      "n": 13,
+      "trafnosc": 0.5385,
+      "baza": 0.5637
+     },
+     "razem": {
+      "n": 19,
+      "trafnosc": 0.5263,
+      "baza": 0.5615,
+      "z": -0.3092
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_rsi_niedzwiedz": {
+     "nazwa": "Dywergencja RSI spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 7,
+      "trafnosc": 0.2857,
+      "baza": 0.4431
+     },
+     "valid": {
+      "n": 15,
+      "trafnosc": 0.5333,
+      "baza": 0.4363
+     },
+     "razem": {
+      "n": 22,
+      "trafnosc": 0.4545,
+      "baza": 0.4385,
+      "z": 0.1516
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_byk": {
+     "nazwa": "Dywergencja CVD wzrostowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 16,
+      "trafnosc": 0.375,
+      "baza": 0.5569
+     },
+     "valid": {
+      "n": 3,
+      "trafnosc": 0.6667,
+      "baza": 0.5637
+     },
+     "razem": {
+      "n": 19,
+      "trafnosc": 0.4211,
+      "baza": 0.5579,
+      "z": -1.2013
+     },
+     "ocena": "bez przewagi"
+    },
+    "dyw_cvd_niedzwiedz": {
+     "nazwa": "Dywergencja CVD spadkowa",
+     "typ": "odbicie",
+     "train": {
+      "n": 8,
+      "trafnosc": 0.375,
+      "baza": 0.4431
+     },
+     "valid": {
+      "n": 37,
+      "trafnosc": 0.5676,
+      "baza": 0.4363
+     },
+     "razem": {
+      "n": 45,
+      "trafnosc": 0.5333,
+      "baza": 0.4375,
+      "z": 1.2952
+     },
+     "ocena": "bez przewagi"
+    },
+    "crt_byk": {
+     "nazwa": "CRT wzrostowe (wybicie dołka i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 27,
+      "trafnosc": 0.4074,
+      "sredniR": 0.3576,
+      "sredniR_mexc": 0.3365,
+      "t": 0.6384,
+      "baza": 0
+     },
+     "valid": {
+      "n": 29,
+      "trafnosc": 0.6207,
+      "sredniR": 0.7261,
+      "sredniR_mexc": 0.7095,
+      "t": 1.5456,
+      "baza": 0
+     },
+     "razem": {
+      "n": 56,
+      "trafnosc": 0.5179,
+      "sredniR": 0.5485,
+      "sredniR_mexc": 0.5296,
+      "t": 1.5321,
+      "baza": 0,
+      "z": 1.5321
+     },
+     "sredniR_mexc": 0.5296,
+     "ocena": "bez przewagi"
+    },
+    "crt_niedzwiedz": {
+     "nazwa": "CRT spadkowe (wybicie szczytu i powrót)",
+     "typ": "transakcja",
+     "train": {
+      "n": 23,
+      "trafnosc": 0.3478,
+      "sredniR": 0.1019,
+      "sredniR_mexc": 0.0854,
+      "t": 0.2974,
+      "baza": 0
+     },
+     "valid": {
+      "n": 45,
+      "trafnosc": 0.3556,
+      "sredniR": -0.2472,
+      "sredniR_mexc": -0.2709,
+      "t": -1.641,
+      "baza": 0
+     },
+     "razem": {
+      "n": 68,
+      "trafnosc": 0.3529,
+      "sredniR": -0.1292,
+      "sredniR_mexc": -0.1504,
+      "t": -1.0272,
+      "baza": 0,
+      "z": -1.0272
+     },
+     "sredniR_mexc": -0.1504,
+     "ocena": "bez przewagi"
+    },
+    "pdh": {
+     "nazwa": "Szczyt poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 64,
+      "trafnosc": 0.8125,
+      "baza": 0.878
+     },
+     "valid": {
+      "n": 90,
+      "trafnosc": 0.9,
+      "baza": 0.8745
+     },
+     "razem": {
+      "n": 154,
+      "trafnosc": 0.8636,
+      "baza": 0.876,
+      "z": -0.4866
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwh": {
+     "nazwa": "Szczyt poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 41,
+      "trafnosc": 0.4878,
+      "baza": 0.6259
+     },
+     "valid": {
+      "n": 57,
+      "trafnosc": 0.7719,
+      "baza": 0.6594
+     },
+     "razem": {
+      "n": 98,
+      "trafnosc": 0.6531,
+      "baza": 0.6454,
+      "z": 0.1732
+     },
+     "ocena": "bez przewagi"
+    },
+    "eqh": {
+     "nazwa": "Równe szczyty (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 2,
+      "trafnosc": 0.5,
+      "baza": 0.3712
+     },
+     "valid": {
+      "n": 2,
+      "trafnosc": 0.5,
+      "baza": 0.4612
+     },
+     "razem": {
+      "n": 4,
+      "trafnosc": 0.5,
+      "baza": 0.4162,
+      "z": 0.3433
+     },
+     "ocena": "bez przewagi"
+    },
+    "pdl": {
+     "nazwa": "Dołek poprzedniego dnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 65,
+      "trafnosc": 0.7692,
+      "baza": 0.7825
+     },
+     "valid": {
+      "n": 90,
+      "trafnosc": 0.8222,
+      "baza": 0.7982
+     },
+     "razem": {
+      "n": 155,
+      "trafnosc": 0.8,
+      "baza": 0.7916,
+      "z": 0.2799
+     },
+     "ocena": "bez przewagi"
+    },
+    "pwl": {
+     "nazwa": "Dołek poprzedniego tygodnia (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 46,
+      "trafnosc": 0.4783,
+      "baza": 0.5094
+     },
+     "valid": {
+      "n": 60,
+      "trafnosc": 0.5833,
+      "baza": 0.5447
+     },
+     "razem": {
+      "n": 106,
+      "trafnosc": 0.5377,
+      "baza": 0.5294,
+      "z": 0.1921
+     },
+     "ocena": "bez przewagi"
+    },
+    "eql": {
+     "nazwa": "Równe dołki (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 4,
+      "trafnosc": 0.5,
+      "baza": 0.4242
+     },
+     "valid": {
+      "n": 0,
+      "trafnosc": null,
+      "baza": null
+     },
+     "razem": {
+      "n": 4,
+      "trafnosc": 0.5,
+      "baza": 0.4242,
+      "z": 0.3342
+     },
+     "ocena": "bez przewagi"
+    }
+   }
+  }
+ }
+}

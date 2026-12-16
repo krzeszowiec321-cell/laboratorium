@@ -2,9 +2,9 @@ name: Testy klocków (przy każdej zmianie kodu)
 
 on:
   push:
-    paths: ["lab/**", "tests/**"]
+    paths: ["lab/**", "tests/**", "mapa/**", "docs/mapa/silnik.js"]
   pull_request:
-    paths: ["lab/**", "tests/**"]
+    paths: ["lab/**", "tests/**", "mapa/**", "docs/mapa/silnik.js"]
   workflow_dispatch:
 
 permissions:
@@ -31,3 +31,13 @@ jobs:
         run: python -c "from lab import spec; s, e = spec.load_queue(); print(len(s), 'hipotez'); [print('BŁĄD', p, m) for p, m in e]; raise SystemExit(1 if e else 0)"
       - name: Testy
         run: python -m pytest -q tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: "Mapa BTC: testy silnika (w tym brak podglądania przyszłości)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/mapa_hist
+          gh release download mapa -p '4h.f64' -D /tmp/mapa_hist --clobber || echo "Brak historii — test na danych syntetycznych."
+          node mapa/test_silnik.mjs

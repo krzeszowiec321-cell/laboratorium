@@ -57,6 +57,13 @@ Klocki (wejścia, filtry, wyjścia) są w `lab/blocks/`, strategie nietypowe w `
 
 Agenci zgłaszają finalistów w `finalists/*.yaml`. Uruchamia go człowiek: GitHub → Actions → „HOLDOUT — ręczny test finalisty” → Run workflow → wpisz `run_id` (albo `WSZYSTKIE`). Można też napisać do Claude w czacie.
 
+## Mapa BTC (`docs/mapa/`, panel → „Mapa BTC”)
+Wykres BTCUSDT na żywo (Binance) na 15m/1h/4h/1D. Na wykresie: wyrocznia (podobne układy z historii: ścieżka, świece-duchy i stożek 50%/80%), Fibonacci z golden pocket i OTE, FVG, order blocki, CRT, płynność (PDH/PDL, PWH/PWL, równe szczyty i dołki), dywergencje RSI i CVD oraz profil wolumenu. Werdykt łączy wszystko w jedno prawdopodobieństwo wzrostu w 16 świec (regresja logistyczna).
+- Jeden silnik dla strony i statystyk: `docs/mapa/silnik.js`. Testy: `node mapa/test_silnik.mjs`, w tym test braku podglądania przyszłości.
+- Statystyki i model liczy `node mapa/statystyki.mjs <katalog .f64>` (workflow „Mapa BTC”, zadanie `statystyki`) na latach 2017–2024: TRAIN do 2020, sprawdzian 2021–2024. Każdy element jest porównany z bazą z losowych momentów. Danych od 2025 statystyki nie używają.
+- Historię świec z wolumenem kupujących pobiera zadanie `historia` do wydania „mapa”.
+- Rozliczenie na żywo: `mapa/rozliczenie.mjs` w każdym cyklu (co 30 min). Zapisuje prognozy do `results/mapa_prognozy.jsonl` i rozlicza je po 16 świecach (`docs/data/mapa/rozliczenie.json`). Zapisuje też świeże świece jako zapas dla strony.
+
 ## Lokalnie
 
 ```bash

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa BTC — Laboratorium strategii</title>
+<meta name="description" content="BTC/USDT na żywo: wyrocznia z podobnych układów, Fibonacci (golden pocket, OTE), FVG, order blocki, CRT, płynność, dywergencje i wolumen w jednym werdykcie.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1f2126">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/poltawski-nowy@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/signika@5.3.1/index.css">
+<link rel="stylesheet" href="mapa.css">
+<script src="vendor/lightweight-charts.standalone.production.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="pasek">
+  <div class="tytul">
+    <a class="powrot" href="../">Laboratorium</a>
+    <h1>Mapa BTC</h1>
+  </div>
+  <div class="cena">
+    <span class="para">BTC/USDT</span>
+    <span id="cena" class="cena-v">—</span>
+    <span id="zmiana" class="zmiana" title="Zmiana w ciągu 24 godzin"></span>
+  </div>
+  <div class="tfy" role="group" aria-label="Interwał świec">
+    <button type="button" data-tf="15m" aria-pressed="false">15m</button>
+    <button type="button" data-tf="1h" aria-pressed="false">1h</button>
+    <button type="button" data-tf="4h" aria-pressed="false">4h</button>
+    <button type="button" data-tf="1d" aria-pressed="false">1D</button>
+  </div>
+  <div class="stan" id="stan" data-s="laczenie" role="status"><span class="kropka" aria-hidden="true"></span><span id="stan-txt">łączenie…</span></div>
+</header>
+<nav class="warstwy" id="warstwy" aria-label="Warstwy na wykresie"></nav>
+<main class="uklad">
+  <section class="wykres-box" aria-label="Wykres BTC/USDT z warstwami analizy">
+    <div id="wykres"></div>
+    <div class="legenda" id="legenda" aria-hidden="true"></div>
+  </section>
+  <aside class="boczny" id="boczny">
+    <section class="blok" id="b-werdykt" aria-labelledby="h-werdykt">
+      <h2 id="h-werdykt">Werdykt</h2>
+      <div id="werdykt"><p class="notka">Liczę…</p></div>
+    </section>
+    <section class="blok" id="b-wyrocznia" aria-labelledby="h-wyrocznia">
+      <h2 id="h-wyrocznia">Wyrocznia</h2>
+      <div id="wyrocznia"><p class="notka">Liczę…</p></div>
+    </section>
+    <section class="blok" id="b-poziomy" aria-labelledby="h-poziomy">
+      <h2 id="h-poziomy">Poziomy przy cenie</h2>
+      <div id="poziomy"><p class="notka">Liczę…</p></div>
+    </section>
+    <section class="blok" id="b-dyw" aria-labelledby="h-dyw">
+      <h2 id="h-dyw">Dywergencje</h2>
+      <div id="dywergencje"><p class="notka">Liczę…</p></div>
+    </section>
+    <footer class="stopka">
+      <p>Dane na żywo: Binance, para BTC/USDT. Statystyki, wyrocznia i werdykt powstały na świecach z lat 2017–2024 i były sprawdzane na latach 2021–2024. Od teraz każda prognoza jest rozliczana na żywo.</p>
+      <p>Wykres: <a href="https://www.tradingview.com/" rel="noopener">TradingView Lightweight Charts™</a>, © TradingView, Inc., licencja Apache 2.0.</p>
+    </footer>
+  </aside>
+</main>
+</body>
+</html>
