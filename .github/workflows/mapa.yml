@@ -1,0 +1,40 @@
+name: Mapa BTC
+
+on:
+  workflow_dispatch:
+    inputs:
+      zadanie:
+        description: "historia | statystyki"
+        default: historia
+
+permissions:
+  contents: write
+
+jobs:
+  historia:
+    if: github.event.inputs.zadanie == 'historia'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Historia BTCUSDT 2017–2024 z archiwum Binance
+        run: python mapa/historia.py historia
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Czy API Binance odpowiada z GitHuba
+        run: |
+          for u in "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=2" \
+                   "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=2" \
+                   "https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=2"; do
+            echo "$(curl -s -o /tmp/o.json -w '%{http_code}' "$u") $u $(head -c 120 /tmp/o.json)"
+          done
+      - name: Wydanie „mapa”
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view mapa >/dev/null 2>&1 || gh release create mapa --title "Mapa BTC: historia" --notes "Świece BTCUSDT 15m/1h/4h/1d 2017–2024 z wolumenem kupujących (do statystyk mapy)."
+          gh release upload mapa historia/* --clobber
