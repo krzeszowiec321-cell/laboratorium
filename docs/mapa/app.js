@@ -1,11 +1,13 @@
 // Mapa BTC: wykres na żywo (Lightweight Charts) + analiza z silnik.js + rysunki z rysunki.js.
 // Dane: Binance (REST na start, WebSocket na żywo), w razie blokady plik zapasowy z ../data/mapa/.
 import * as S from './silnik.js';
-import { Warstwa, rgba } from './rysunki.js';
+import { Warstwa, PanelDelty, rgba } from './rysunki.js';
+import { Przeplyw, RYNKI, KOLEJNOSC } from './przeplyw.js';
 
 const DANE = '../data/mapa/';
 const REST = ['https://api.binance.com', 'https://data-api.binance.vision'];
 const WS = ['wss://stream.binance.com:9443/ws/', 'wss://data-stream.binance.vision/ws/'];
+const FAPI = 'https://fapi.binance.com';                  // świece kontraktów wieczystych Binance (z wolumenem kupujących)
 const MAX_SWIEC = 1500, DZIEN = 86400000, TZ = 'Europe/Warsaw';
 const FONT = "'Signika Variable', Signika, 'Segoe UI', Roboto, sans-serif";
 const K = {
@@ -14,6 +16,8 @@ const K = {
   gp: '#facc15', ote: '#a78bfa', fvgB: '#2dd4bf', fvgN: '#f472b6', obB: '#60a5fa', obN: '#fb923c',
   pd: '#22d3ee', pw: '#818cf8', eq: '#fbbf24', crt: '#4ade80', poc: '#a5b4fc', rsi: '#a78bfa', cvd: '#22d3ee',
   dywB: '#4ade80', dywN: '#f87171',
+  ell: '#a3e635', abc: '#fb7185', cvdS: '#22d3ee', cvdP: '#f472b6', likL: '#f472b6', likS: '#22d3ee',
+  dSpotP: '#38bdf8', dSpotM: '#f472b6', dPerpP: '#818cf8', dPerpM: '#fb7185', kupno: '#2dd4bf', sprzedaz: '#f472b6',
 };
 const WARSTWY = [
   { id: 'wyr', nazwa: 'Wyrocznia', kolor: '#93c5fd' },
@@ -24,6 +28,8 @@ const WARSTWY = [
   { id: 'plyn', nazwa: 'Płynność', kolor: K.pd },
   { id: 'profil', nazwa: 'Profil wolumenu', kolor: K.poc },
   { id: 'dyw', nazwa: 'Dywergencje', kolor: K.fvgN },
+  { id: 'ell', nazwa: 'Fale Elliotta', kolor: K.ell },
+  { id: 'flow', nazwa: 'Przepływ zleceń', kolor: K.dSpotP },
 ];
 const HORYZONT = { '15m': '4 godzin', '1h': '16 godzin', '4h': 'ok. 2,7 dnia', '1d': '16 dni' };
 
@@ -32,22 +38,30 @@ const pamiec = {
   set(k, v) { try { localStorage.setItem('mapa.' + k, JSON.stringify(v)); } catch { /* tryb prywatny */ } },
 };
 const TFY = ['15m', '1h', '4h', '1d'];
+const ZNANE_WARSTWY = pamiec.get('znaneWarstwy', pamiec.get('warstwy', null) ? ['wyr', 'fibo', 'fvg', 'ob', 'crt', 'plyn', 'profil', 'dyw'] : null);
 const st = {
   tf: TFY.includes(pamiec.get('tf')) ? pamiec.get('tf') : '1h',
   warstwy: new Set(Array.isArray(pamiec.get('warstwy')) ? pamiec.get('warstwy') : WARSTWY.map(w => w.id)),
   wiersze: [], biezaca: null, zrodlo: null, aktualizacjaZapasu: null,
   a: null, lib: {}, stat: null, model: null, rozl: null,
   ws: null, wsHost: 0, wsProby: 0, wsTimer: 0, ostatniKomunikat: 0, ostatniZapas: 0, epoka: 0, najechany: false,
+  perp: [], perpBiez: null, perpOk: false, przeplyw: null,
+  tasma: pamiec.get('tasma', innerWidth >= 1280), minTasma: pamiec.get('minTasma', 5000), prog: 100000,
 };
+
+if (Array.isArray(ZNANE_WARSTWY)) for (const w of WARSTWY) if (!ZNANE_WARSTWY.includes(w.id)) st.warstwy.add(w.id);
+pamiec.set('znaneWarstwy', WARSTWY.map(w => w.id));
 
 // ---------- formatowanie ----------
 const nf2 = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf0 = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
 const nfWol = new Intl.NumberFormat('pl-PL', { notation: 'compact', maximumFractionDigits: 1 });
+const nf1 = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const fData = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric' });
 const fDzienGodz = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const fPelna = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const fGodz = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+const fGodzSek = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const fDzien = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, day: 'numeric', month: 'short' });
 const fMies = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, month: 'short' });
 const fRok = new Intl.DateTimeFormat('pl-PL', { timeZone: TZ, year: 'numeric' });
@@ -56,6 +70,14 @@ const cena0 = p => nf0.format(p);
 const pct = (x, d = 0) => (x * 100).toFixed(d).replace('.', ',') + '%';
 const zmianaPct = (x, d = 2) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(d).replace('.', ',') + '%';
 const liczba = (x, d = 3) => String(+x.toFixed(d)).replace('.', ',');
+function kwota(v, znak = false) {                     // 260,8 tys. $ / 1,4 mln $
+  const a = Math.abs(v), z = znak ? (v >= 0 ? '+' : '−') : (v < 0 ? '−' : '');
+  const f = (x, d) => String(+x.toFixed(d)).replace('.', ',');
+  if (a >= 1e9) return `${z}${f(a / 1e9, 2)} mld $`;
+  if (a >= 1e6) return `${z}${f(a / 1e6, a >= 1e7 ? 1 : 2)} mln $`;
+  if (a >= 1e3) return `${z}${f(a / 1e3, a >= 1e5 ? 0 : 1)} tys. $`;
+  return `${z}${a.toFixed(0)} $`;
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function swiecOdmiana(n) {
@@ -75,6 +97,7 @@ function znacznikCzasu(t, typ) {
 
 // ---------- wykres ----------
 let chart, duchy, swiece, wol, sciezka, rsiS, cvdS, warstwa, warstwaRsi, warstwaCvd, znaczniki = null;
+let cvdP, deltaHost, panelDelty, likS, likL, warstwaLik;
 function utworzWykres() {
   const LC = window.LightweightCharts;
   chart = LC.createChart($('#wykres'), {
@@ -119,8 +142,22 @@ function utworzWykres() {
     color: K.cvd, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerRadius: 3,
     priceFormat: { type: 'custom', formatter: v => nfWol.format(v), minMove: 0.01 },
   }, 2);
-  const panes = chart.panes();
-  if (panes.length >= 3) { panes[0].setStretchFactor(0.7); panes[1].setStretchFactor(0.15); panes[2].setStretchFactor(0.15); }
+  // przepływ zleceń: CVD kontraktów (osobna skala), delta na świecę (pary słupków) i likwidacje na żywo
+  cvdP = chart.addSeries(LC.LineSeries, {
+    color: K.cvdP, lineWidth: 1, priceScaleId: 'cvdP', priceLineVisible: false, lastValueVisible: false, crosshairMarkerRadius: 3,
+    priceFormat: { type: 'custom', formatter: v => nfWol.format(v), minMove: 0.01 },
+  }, 2);
+  cvdP.priceScale().applyOptions({ scaleMargins: { top: 0.14, bottom: 0.08 } });
+  deltaHost = chart.addSeries(LC.LineSeries, {
+    lineVisible: false, color: 'rgba(0, 0, 0, 0)', priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
+    autoscaleInfoProvider: () => ({ priceRange: { minValue: -1, maxValue: 1 } }), priceFormat: { type: 'custom', formatter: () => '', minMove: 1 },
+  }, 3);
+  panelDelty = new PanelDelty({ spotPlus: rgba(K.dSpotP, 0.85), spotMinus: rgba(K.dSpotM, 0.85), perpPlus: rgba(K.dPerpP, 0.85), perpMinus: rgba(K.dPerpM, 0.85) });
+  deltaHost.attachPrimitive(panelDelty);
+  const formatKwoty = { type: 'custom', formatter: v => kwota(v), minMove: 1 };
+  likS = chart.addSeries(LC.HistogramSeries, { color: rgba(K.likS, 0.8), priceLineVisible: false, lastValueVisible: false, priceFormat: formatKwoty }, 4);
+  likL = chart.addSeries(LC.HistogramSeries, { color: rgba(K.likL, 0.8), priceLineVisible: false, lastValueVisible: false, priceFormat: formatKwoty }, 4);
+  warstwaLik = new Warstwa({ tytul: 'Likwidacje' }); likS.attachPrimitive(warstwaLik);
   warstwa = new Warstwa(); swiece.attachPrimitive(warstwa);
   warstwaRsi = new Warstwa({ tytul: 'RSI 14' }); rsiS.attachPrimitive(warstwaRsi);
   warstwaCvd = new Warstwa({ tytul: 'CVD: kupujący − sprzedający' }); cvdS.attachPrimitive(warstwaCvd);
@@ -174,6 +211,157 @@ function biblioteka(tf) {
   return st.lib[tf];
 }
 
+// ---------- przepływ zleceń: kontrakty, CVD, delta, likwidacje, taśma ----------
+async function pobierzKontrakty(tf) {
+  try {
+    const rows = await pobierz(`${FAPI}/fapi/v1/klines?symbol=BTCUSDT&interval=${S.TF[tf].binance}&limit=1000`, 7000);
+    if (!Array.isArray(rows) || rows.length < 20) throw new Error('za mało świec kontraktów');
+    const teraz = Date.now(), zam = [];
+    let biez = null;
+    for (const r of rows) { if (r[6] >= teraz) biez = zKlines(r); else zam.push(zKlines(r)); }
+    return { zamkniete: zam, biezaca: biez };
+  } catch { return null; }
+}
+const deltaW = w => (Number.isFinite(w[6]) ? 2 * w[6] - w[5] : 0);   // kupno agresywne − sprzedaż agresywna (BTC)
+function naKlineKontraktu(k) {
+  if (!k || k.i !== S.TF[st.tf].binance) return;
+  const w = [k.t, +k.o, +k.h, +k.l, +k.c, +k.v, +k.V];
+  const ost = st.perp.length ? st.perp[st.perp.length - 1][0] : -Infinity;
+  if (w[0] <= ost) return;
+  if (st.perpBiez && w[0] > st.perpBiez[0]) { st.perp.push(st.perpBiez); st.perpBiez = null; }
+  if (k.x) {
+    st.perp.push(w); st.perpBiez = null;
+    if (st.perp.length > MAX_SWIEC) st.perp.splice(0, st.perp.length - MAX_SWIEC);
+  } else st.perpBiez = w;
+  planujPrzeplyw();
+}
+let przeplywRaf = 0, przeplywOst = 0;
+function planujPrzeplyw() {                             // najwyżej ok. 4 razy na sekundę
+  if (przeplywRaf) return;
+  const czekaj = Math.max(0, 250 - (performance.now() - przeplywOst));
+  przeplywRaf = setTimeout(() => requestAnimationFrame(() => { przeplywRaf = 0; przeplywOst = performance.now(); ustawPrzeplywWykres(); }), czekaj);
+}
+function ustawPrzeplywWykres() {
+  if (!chart || !st.wiersze.length) return;
+  const spot = st.biezaca ? [...st.wiersze, st.biezaca] : st.wiersze;
+  const perp = st.perpBiez ? [...st.perp, st.perpBiez] : st.perp;
+  // CVD spotu w świecy w trakcie: ostatnia wartość z analizy + delta bieżącej świecy
+  const V = st.a ? st.a.ctx.V : null, Bt = st.a ? st.a.ctx.B.t : null;
+  if (V && V.length && st.biezaca && Bt[Bt.length - 1] < st.biezaca[0]) {
+    try { cvdS.update({ time: st.biezaca[0] / 1000, value: V[V.length - 1] + deltaW(st.biezaca) }); } catch { /* starsza świeca */ }
+  }
+  const flow = st.warstwy.has('flow');
+  if (!flow) return;
+  const cv = [];
+  let suma = 0;
+  for (const w of perp) { suma += deltaW(w); cv.push({ time: w[0] / 1000, value: suma }); }
+  cvdP.setData(cv);
+  const mapaP = new Map(perp.map(w => [w[0], w]));
+  const punkty = spot.map(w => { const q = mapaP.get(w[0]); return { t: w[0], spot: deltaW(w) * w[4], perp: q ? deltaW(q) * q[4] : null }; });
+  const ost = punkty[punkty.length - 1];
+  const tytul = [{ tekst: 'Delta świecy  ' }, { tekst: 'DS', kolor: K.dSpotP }, { tekst: ` ${ost ? kwota(ost.spot, true) : '—'}   ` },
+    { tekst: 'DP', kolor: K.dPerpP }, { tekst: ` ${ost && ost.perp != null ? kwota(ost.perp, true) : (st.perp.length ? '—' : 'brak danych z kontraktów')}` }];
+  if (deltaHost._n !== spot.length || deltaHost._t0 !== spot[0][0]) {
+    deltaHost.setData(spot.map(w => ({ time: w[0] / 1000, value: 0 })));
+    deltaHost._n = spot.length; deltaHost._t0 = spot[0][0];
+  }
+  panelDelty.ustaw({ punkty, tytul });
+}
+function ustawLikwidacje() {
+  const P = st.przeplyw;
+  if (!P || !chart || !st.warstwy.has('flow')) return;
+  const tfms = S.TF[st.tf].ms, t0 = st.wiersze.length ? st.wiersze[0][0] : 0;
+  const m = P.likwidacjeNaSwiece(tfms), dS = [], dL = [];
+  for (const [t, b] of [...m.entries()].sort((x, y) => x[0] - y[0])) {
+    if (t < t0) continue;
+    if (b.shorty > 0) dS.push({ time: t / 1000, value: b.shorty });
+    if (b.longi > 0) dL.push({ time: t / 1000, value: -b.longi });
+  }
+  likS.setData(dS); likL.setData(dL);
+  const min = Math.max(1, Math.round((Date.now() - P.start) / 60000));
+  const waski = $('#wykres').clientWidth < 640;
+  warstwaLik.ustaw({ tytul: [{ tekst: waski ? `Likwidacje (${min} min)  ` : `Likwidacje od otwarcia strony (${min} min)  ` }, { tekst: `longi ${kwota(P.sumaLikw.longi)}`, kolor: K.likL }, { tekst: '  ' }, { tekst: `shorty ${kwota(P.sumaLikw.shorty)}`, kolor: K.likS }] });
+}
+function ustawKola() {                                  // duże transakcje jako kółka na cenie
+  const P = st.przeplyw;
+  if (!P || !warstwa) return;
+  if (!st.warstwy.has('flow')) { warstwa.ustaw({ kola: [] }); return; }
+  const tfms = S.TF[st.tf].ms, t0 = st.wiersze.length ? st.wiersze[0][0] : 0, kola = [];
+  const prog = { '15m': 1e5, '1h': 2.5e5, '4h': 5e5, '1d': 1e6 }[st.tf] || 1e5;
+  for (const d of P.duze.slice(-250)) {
+    const t = Math.floor(d.t / tfms) * tfms;
+    if (t < t0 || d.usd < prog) continue;
+    kola.push({ t, frac: (d.t - t) / tfms, cena: d.p, r: Math.max(3, Math.min(11, 2 + 1.7 * Math.sqrt(d.usd / 1e5))), kolor: d.s > 0 ? K.kupno : K.sprzedaz, alfa: 0.12 });
+  }
+  warstwa.ustaw({ kola });
+}
+const GIELDA_RYNKU = { bn_s: 'binance', bn_p: 'binance_f', cb_s: 'coinbase', by_s: 'bybit_s', by_p: 'bybit_f', ok_s: 'okx', ok_p: 'okx', hl_p: 'hyperliquid', bf_s: 'bitfinex' };
+const STAN_TXT = { ok: 'na żywo', laczenie: 'łączenie', blad: 'brak połączenia', wstrzymane: 'wstrzymane' };
+const pelnyPrzeplyw = () => st.warstwy.has('flow') || st.tasma;   // bez warstwy i taśmy zostają tylko kontrakty Binance (dla werdyktu)
+const bdg = (m, tytul = '') => `<span class="bdg" style="--g:${m.kolor}"${tytul ? ` title="${esc(tytul)}"` : ''}>${m.skrot}${m.rynek === 'perp' ? '<small>P</small>' : ''}</span>`;
+function utworzTasme() {
+  const P = st.przeplyw, sel = $('#t-prog');
+  sel.innerHTML = [1000, 5000, 10000, 50000, 100000].map(v => `<option value="${v}"${v === st.minTasma ? ' selected' : ''}>od ${kwota(v)}</option>`).join('');
+  sel.addEventListener('change', () => { st.minTasma = +sel.value; P.minTasma = st.minTasma; pamiec.set('minTasma', st.minTasma); });
+  $('#b-tasma').addEventListener('click', () => {
+    st.tasma = !st.tasma; pamiec.set('tasma', st.tasma); pokazTasme();
+    P.tryb(pelnyPrzeplyw());
+    if (st.tasma && innerWidth < 900) $('#tasma').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  pokazTasme();
+}
+function pokazTasme() {
+  $('#tasma').hidden = !st.tasma;
+  document.body.classList.toggle('z-tasma', st.tasma);
+  $('#b-tasma').setAttribute('aria-pressed', String(st.tasma));
+}
+function wierszTasmy(g) {
+  const li = document.createElement('li'), m = RYNKI[g.r] || { kolor: '#9095a1', skrot: '?', rynek: 'spot', nazwa: g.r };
+  const duza = !g.lik && g.usd >= st.prog;
+  li.className = 'tr ' + (g.s > 0 ? 'k' : 's') + (duza ? ' duza' : '') + (g.lik ? ' lik' : '');
+  li.style.setProperty('--a', Math.min(0.5, 0.06 + 0.1 * Math.log10(g.usd / Math.max(1000, st.minTasma) + 1)).toFixed(3));
+  li.innerHTML = bdg(m) + `<span class="t-c">${g.lik ? `<b>likw. ${g.s < 0 ? 'long' : 'short'}</b> ` : ''}${nf1.format(g.p)}</span><span class="t-v">${kwota(g.usd)}</span>`;
+  li.title = `${m.nazwa}: ${g.lik ? `likwidacja ${g.s < 0 ? 'longa' : 'shorta'}` : g.s > 0 ? 'kupno' : 'sprzedaż'} ${liczba(g.q, 4)} BTC po ${nf1.format(g.p)} (${fGodzSek.format(new Date(g.t))})`;
+  return li;
+}
+function wpiszDoTasmy() {
+  const P = st.przeplyw;
+  if (!P || !P.doTasmy.length) return;
+  const nowe = P.doTasmy;
+  P.doTasmy = [];
+  if ($('#tasma').hidden) return;
+  const lista = $('#t-lista'), frag = document.createDocumentFragment();
+  for (let i = nowe.length - 1; i >= Math.max(0, nowe.length - 60); i--) frag.appendChild(wierszTasmy(nowe[i]));
+  lista.prepend(frag);
+  while (lista.childElementCount > 80) lista.lastElementChild.remove();
+}
+function stanGield() {
+  const P = st.przeplyw;
+  if (!P) return;
+  $('#t-min').textContent = `${nf0.format(P.transakcjeNaMinute())} transakcji/min`;
+  $('#t-gieldy').innerHTML = P.pol.map(p => { const s = P.stany[p.spec.id] || 'laczenie'; return `<span class="g-st" data-s="${s}" title="${esc(p.spec.nazwa)}: ${STAN_TXT[s]}">${esc(p.spec.skrot)}</span>`; }).join('');
+}
+function panelPrzeplyw() {
+  const el = $('#przeplyw'), P = st.przeplyw;
+  if (!el || !P) return;
+  const rows = KOLEJNOSC.map(id => ({ id, m: RYNKI[id], d: P.rynki[id], s: P.stany[GIELDA_RYNKU[id]] || 'laczenie' }));
+  const max = Math.max(1, ...rows.map(r => Math.abs(r.d.deltaUsd)));
+  const suma = rynek => rows.filter(r => r.m.rynek === rynek).reduce((a, r) => a + r.d.deltaUsd, 0);
+  const min = Math.max(1, Math.round((Date.now() - P.start) / 60000));
+  const pasek = v => { const w = Math.min(50, Math.abs(v) / max * 50); return `<span class="g-bar"><span class="${v >= 0 ? 'plus' : 'minus'}" style="${v >= 0 ? `left:50%` : `left:${(50 - w).toFixed(2)}%`};width:${w.toFixed(2)}%"></span></span>`; };
+  const kl = v => (v >= 0 ? 'plus' : 'minus');
+  const sS = suma('spot'), sP = suma('perp');
+  if (!P.pelny) { el.innerHTML = '<p class="notka">Strumień transakcji jest wstrzymany. Włącz warstwę „Przepływ zleceń” albo taśmę „Transakcje”, żeby liczyć deltę na żywo z 9 rynków.</p>'; return; }
+  let html = '<ul class="gieldy">' + rows.map(r => `<li data-s="${r.s}"><span class="kropka" title="${STAN_TXT[r.s]}" aria-label="${STAN_TXT[r.s]}"></span>${bdg(r.m)}<span class="g-n">${esc(r.m.nazwa)}</span>${pasek(r.d.deltaUsd)}<span class="g-v ${kl(r.d.deltaUsd)}">${r.d.n ? kwota(r.d.deltaUsd, true) : '—'}</span></li>`).join('') + '</ul>';
+  html += `<dl class="wiersze"><dt>Razem spot</dt><dd class="${kl(sS)}">${kwota(sS, true)}</dd><dt>Razem kontrakty</dt><dd class="${kl(sP)}">${kwota(sP, true)}</dd>` +
+    `<dt>Zlikwidowane longi</dt><dd>${kwota(P.sumaLikw.longi)}</dd><dt>Zlikwidowane shorty</dt><dd>${kwota(P.sumaLikw.shorty)}</dd></dl>`;
+  const el1 = element('spot_przewaga'), el2 = element('perp_przewaga');
+  const st1 = [[el1, 'Spot kupuje mocniej'], [el2, 'Kontrakty sprzedają mocniej']].filter(x => x[0]);
+  if (st1.length) html += '<ul class="poziomy">' + st1.map(([e1, n]) => `<li class="poz" style="--k:${K.dSpotP}"><span class="sw" aria-hidden="true"></span><span class="poz-n">${n}</span><span class="poz-c"></span><span class="poz-d"></span><span class="poz-s">${statTekst(e1, 'potem ruch w tę stronę')}</span>${ocenaHtml(e1)}</li>`).join('') + '</ul>';
+  html += `<p class="notka">Delta to kupno agresywne minus sprzedaż agresywna od otwarcia strony (${min} min), liczona na żywo z ${KOLEJNOSC.length} rynków jak w aggr.trade. Werdykt korzysta tylko z historii Binance (spot i kontrakty), bo dla niej da się sprawdzić skuteczność.</p>`;
+  el.innerHTML = html;
+}
+
 // ---------- stan połączenia i nagłówek ----------
 function ustawStan(s) {
   const el = $('#stan'), txt = $('#stan-txt');
@@ -224,6 +412,7 @@ function rysujSwiece(w) {
     const x = doRysowania; doRysowania = null;
     if (!x) return;
     try { swiece.update(doLC(x)); wol.update(wolLC(x)); } catch { /* starsza świeca niż ostatnia na wykresie */ }
+    planujPrzeplyw();
     aktualizujNaglowek();
     if (!st.najechany) legenda(null);
   });
@@ -306,6 +495,10 @@ async function przelicz() {
   const lib = await biblioteka(tf);
   if (epoka !== st.epoka || st.wiersze.length < 80) return;
   const B = S.bary(st.wiersze);
+  st.perpOk = false;
+  if (st.perp.length >= 40 && typeof S.dolaczKontrakty === 'function') {
+    try { S.dolaczKontrakty(B, st.perp); st.perpOk = true; } catch (err) { console.warn('kontrakty', err); }
+  }
   const model = st.model && st.model.tf ? st.model.tf[tf] || null : null;
   const a = S.analiza(B, tf, { lib, model });
   st.a = a;
@@ -316,9 +509,13 @@ async function przelicz() {
     cv.push({ time: t, value: V[i] });
   }
   rsiS.setData(rs); cvdS.setData(cv);
-  rysuj();
-  panel();
-  if (!st.najechany) legenda(null);
+  ustawPrzeplywWykres();
+  // rysunki i panel w osobnych zadaniach, żeby zamknięcie świecy nie blokowało strony na dłużej niż jedną klatkę
+  setTimeout(() => {
+    if (st.a !== a) return;
+    rysuj();
+    setTimeout(() => { if (st.a === a) { panel(); if (!st.najechany) legenda(null); } }, 0);
+  }, 0);
 }
 
 // ---------- warstwy na wykresie ----------
@@ -405,6 +602,28 @@ function rysuj() {
       }
     }
   }
+  const odznaki = [];
+  if (on('ell') && s.elliott) {
+    for (const [str, kolor, nazwaCelu, cel] of [[s.elliott.impuls, K.ell, 'cel fali 5', s.elliott.impuls && s.elliott.impuls.cel5], [s.elliott.korekta, K.abc, 'cel C', s.elliott.korekta && s.elliott.korekta.celC]]) {
+      if (!str || !Array.isArray(str.punkty)) continue;
+      const pk = str.punkty.filter(q => q && Number.isFinite(q.cena) && q.i >= 0 && q.i < B.n);
+      if (pk.length < 2) continue;
+      for (let j = 1; j < pk.length; j++) {
+        const tymcz = wTrakcie(pk[j]);
+        odcinki.push({ t1: B.t[pk[j - 1].i], t2: B.t[pk[j].i], p1: pk[j - 1].cena, p2: pk[j].cena, kolor, alfa: tymcz ? 0.5 : 0.85, szer: 1.5, styl: tymcz ? 2 : 0 });
+      }
+      pk.forEach((q, j) => {
+        if (q.etykieta == null || q.etykieta === '0') return;
+        const sasiad = pk[j - 1] || pk[j + 1];
+        odznaki.push({ t: B.t[q.i], cena: q.cena, tekst: String(q.etykieta), kolor, poz: !sasiad || q.cena >= sasiad.cena ? 'gora' : 'dol', tymczasowa: wTrakcie(q) });
+      });
+      if (cel && Number.isFinite(cel[0]) && Number.isFinite(cel[1])) {
+        const ostP = pk[pk.length - 1];
+        strefy.push({ t1: B.t[ostP.i], t2: null, gora: Math.max(cel[0], cel[1]), dol: Math.min(cel[0], cel[1]), kolor, alfa: 0.07, ramka: 'przerywana' });
+        etykiety.push({ cena: (cel[0] + cel[1]) / 2, tekst: nazwaCelu, kolor, prio: 7 });
+      }
+    }
+  }
   if (on('wyr') && wyr) {
     const tt = k => (tE + k * tfms) / 1000;
     duchy.setData(wyr.duchy.map((d, k) => ({ time: tt(k + 1), open: d.o, high: d.h, low: d.l, close: d.c })));
@@ -413,7 +632,9 @@ function rysuj() {
     stozek = { punkty, t0: tE, t1: tE + S.P.H * tfms, min: Math.min(...punkty.map(p => p.lo80)), max: Math.max(...punkty.map(p => p.hi80)) };
   } else { duchy.setData([]); sciezka.setData([]); }
 
-  warstwa.ustaw({ strefy, odcinki, etykiety, napisy, stozek, profil: prof });
+  warstwa.ustaw({ strefy, odcinki, etykiety, napisy, stozek, profil: prof, odznaki });
+  ukladPaneli();
+  ustawKola();
   warstwaRsi.ustaw({ odcinki: rsiO });
   warstwaCvd.ustaw({ odcinki: cvdO });
   if (znaczniki) {
@@ -423,12 +644,26 @@ function rysuj() {
   }
 }
 
+const wTrakcie = q => !!(q && (q.wTrakcie || q.tymczasowa || q.tymczasowy));
+function ukladPaneli() {
+  const panes = chart ? chart.panes() : [], flow = st.warstwy.has('flow');
+  if (panes.length < 5 || ukladPaneli.flow === flow) return;
+  ukladPaneli.flow = flow;
+  panes[3].setVisible(flow); panes[4].setVisible(flow);
+  cvdP.applyOptions({ visible: flow });
+  const f = flow ? [0.56, 0.1, 0.12, 0.11, 0.11] : [0.7, 0.15, 0.15, 0.1, 0.1];
+  panes.forEach((p, i) => p.setStretchFactor(f[i]));
+  warstwaCvd.ustaw({ tytul: flow ? [{ tekst: 'CVD  ' }, { tekst: 'S', kolor: K.cvdS }, { tekst: ' spot   ' }, { tekst: 'P', kolor: K.cvdP }, { tekst: ' kontrakty' }] : null });
+  if (flow) { ustawPrzeplywWykres(); ustawLikwidacje(); }
+}
+
 // ---------- panel boczny ----------
 const statTf = () => (st.stat && st.stat.tf ? st.stat.tf[st.tf] || null : null);
 function element(klucz) {
   const s = statTf();
   if (!s || !s.elementy) return null;
-  return s.elementy[klucz] || s.elementy['magnes_' + klucz] || null;
+  const el = s.elementy[klucz] || s.elementy['magnes_' + klucz] || null;
+  return el && el.razem && el.razem.n > 0 ? el : null;
 }
 const OCENA = { pomaga: ['pomaga', 'działa'], 'bez przewagi': ['bez', 'bez przewagi'], szkodzi: ['szkodzi', 'szkodzi'] };
 function ocenaHtml(el) {
@@ -436,7 +671,7 @@ function ocenaHtml(el) {
   const [kl, txt] = OCENA[el.ocena] || OCENA['bez przewagi'];
   return `<span class="ocena ${kl}" title="Ocena na latach 2017–2024">${txt}</span>`;
 }
-function statTekst(el) {
+function statTekst(el, czasownik = 'odbicie') {
   if (!el || !el.razem) return '';
   const r = el.razem;
   if (el.typ === 'magnes') return `dotknięty w 16 świecach: ${pct(r.trafnosc)} vs ${pct(r.baza)} oczekiwane, n=${r.n}`;
@@ -444,12 +679,13 @@ function statTekst(el) {
     const R = r.sredniR_mexc != null ? r.sredniR_mexc : r.sredniR;
     return `cel przed stopem ${pct(r.trafnosc)}, średnio ${R >= 0 ? '+' : '−'}${Math.abs(R).toFixed(2).replace('.', ',')} R po kosztach, n=${r.n}`;
   }
-  return `odbicie ${pct(r.trafnosc)} vs ${pct(r.baza)} losowo, n=${r.n}`;
+  return `${czasownik} ${pct(r.trafnosc)} vs ${pct(r.baza)} losowo, n=${r.n}`;
 }
 const NAZWY_CECH = {
   analogi: 'Podobne układy z historii', dyw_rsi: 'Dywergencja RSI', dyw_cvd: 'Dywergencja CVD', fibo_ote: 'Cena w strefie OTE',
   fibo_gp: 'Cena w golden pocket', fvg: 'Cena w FVG', ob: 'Cena w order blocku', crt: 'Aktywny układ CRT', rsi: 'Poziom RSI',
   ped: 'Pęd ostatnich 16 świec', plynnosc: 'Najbliższa płynność', wolumen: 'Wolumen ostatniej świecy',
+  elliott: 'Fale Elliotta', przeplyw_spot: 'Przepływ na spocie', przeplyw_perp: 'Przepływ na kontraktach', spot_vs_perp: 'Spot vs kontrakty',
 };
 function rozlTf() { return st.rozl && st.rozl.tf ? st.rozl.tf[st.tf] || null : null; }
 function panelWerdykt() {
@@ -468,6 +704,7 @@ function panelWerdykt() {
     `<div class="w-skala"><span>spadek</span><span>wzrost</span></div>` +
     (czynniki.length ? `<ul class="czynniki">${czynniki.slice(0, 4).map(c => `<li><span>${esc(NAZWY_CECH[c.n] || c.n)}</span><span class="kier ${c.w > 0 ? 'gora' : 'dol'}">${c.w > 0 ? 'w górę' : 'w dół'}</span></li>`).join('')}</ul>` : '') +
     `<p class="notka">${w ? `Trafność na latach 2021–2024: <b>${pct(w.trafnosc, 1)}</b>, rzut monetą daje 50%.` : ''}${zywo}</p>` +
+    (nazwy.some(n => String(n).startsWith('przeplyw') || n === 'spot_vs_perp') && !st.perpOk ? '<p class="notka">Werdykt bez danych z kontraktów: przeglądarka nie pobrała świec kontraktów z Binance, więc cechy przepływu liczą się jako zero.</p>' : '') +
     (w && w.bezpiecznik ? `<p class="notka">${esc(w.bezpiecznik)}</p>` :
       w && w.auc != null && w.auc < 0.52 ? '<p class="notka">Na tym interwale werdykt prawie się nie zmienia: model nie znalazł w danych nic lepszego niż zwykła częstość wzrostów.</p>' : '');
 }
@@ -539,8 +776,32 @@ function panelDyw() {
   }
   el.innerHTML = wiersze.length ? `<ul class="dyw">${wiersze.join('')}</ul>` : '<p class="notka">Brak dywergencji RSI ani CVD w ostatnich 150 świecach.</p>';
 }
+function panelElliott() {
+  const el = $('#elliott'), a = st.a;
+  if (!el || !a) return;
+  const E = a.st.elliott;
+  if (E === undefined) { el.innerHTML = '<p class="notka">Liczenie fal pojawi się po aktualizacji silnika mapy.</p>'; return; }
+  const c = a.ctx.B.c[a.e], wiersze = [];
+  const cel = (x, nazwa) => (x && Number.isFinite(x[0]) && Number.isFinite(x[1]) ? `<dt>${nazwa}</dt><dd>${cena0(Math.min(x[0], x[1]))}–${cena0(Math.max(x[0], x[1]))} <span class="${(x[0] + x[1]) / 2 >= c ? 'plus' : 'minus'}">${zmianaPct((x[0] + x[1]) / 2 / c - 1, 1)}</span></dd>` : '');
+  const ost = str => (str.punkty || []).filter(q => !wTrakcie(q)).map(q => q.etykieta).filter(x => x != null && x !== '0').pop();
+  if (E && E.impuls) {
+    const im = E.impuls, n = ost(im);
+    const opis = im.pelny ? 'pięć fal zakończonych; według teorii teraz przychodzi korekta ABC' : n ? `fale 1–${n} zakończone, trwa fala ${(+n || 0) + 1}` : 'liczenie w toku';
+    wiersze.push(`<dt style="--k:${K.ell}" class="ell-n">${im.kier === 1 ? 'Impuls wzrostowy' : 'Impuls spadkowy'}</dt><dd>${opis}</dd>` + cel(im.cel5, 'Cel fali 5'));
+  }
+  if (E && E.korekta) {
+    const ko = E.korekta, n = ost(ko);
+    const opis = ko.pelna ? 'fale A, B i C zakończone' : n === 'B' ? 'A i B zakończone, trwa fala C' : n === 'A' ? 'fala A zakończona, trwa B' : 'liczenie w toku';
+    wiersze.push(`<dt style="--k:${K.abc}" class="ell-n">${ko.kier === -1 ? 'Korekta ABC w dół' : 'Korekta ABC w górę'}</dt><dd>${opis}</dd>` + cel(ko.celC, 'Cel fali C'));
+  }
+  let html = wiersze.length ? `<dl class="wiersze ell">${wiersze.join('')}</dl>` : '<p class="notka">Na tym interwale nie ma teraz czytelnego układu fal, który spełnia reguły Elliotta.</p>';
+  const stat = [['elliott_po5', 'Po pięciu falach cena zawraca', 'zawrócenie'], ['elliott_cel5', 'Cena dochodzi do celu fali 5', 'cel'], ['abc_celC', 'Cena dochodzi do celu fali C', 'cel'], ['abc_po_C', 'Po korekcie ABC trend wraca', 'powrót']]
+    .map(([k, n, cz]) => [element(k), n, cz]).filter(x => x[0]);
+  if (stat.length) html += '<ul class="poziomy">' + stat.map(([e1, n, cz]) => `<li class="poz" style="--k:${n.includes('ABC') || n.includes('C') ? K.abc : K.ell}"><span class="sw" aria-hidden="true"></span><span class="poz-n">${n}</span><span class="poz-c"></span><span class="poz-d"></span><span class="poz-s">${statTekst(e1, cz)}</span>${ocenaHtml(e1)}</li>`).join('') + '</ul>';
+  el.innerHTML = html + '<p class="notka">Fale liczy automat z zygzaka (minimalny ruch w ATR) według reguł Elliotta: fala 2 nie schodzi poniżej początku fali 1, fala 3 nie jest najkrótsza, fala 4 nie wchodzi na obszar fali 1.</p>';
+}
 function panel() {
-  try { panelWerdykt(); panelWyrocznia(); panelPoziomy(); panelDyw(); } catch (err) { console.warn('panel', err); }
+  try { panelWerdykt(); panelWyrocznia(); panelElliott(); panelPoziomy(); panelDyw(); } catch (err) { console.warn('panel', err); }
 }
 
 // ---------- interwał i warstwy ----------
@@ -550,9 +811,20 @@ async function zmienTf(tf) {
   const epoka = st.epoka;
   st.a = null;
   ustawStan('laczenie');
+  st.perp = []; st.perpBiez = null; st.perpOk = false;
+  if (st.przeplyw) st.przeplyw.ustawTf(S.TF[tf].binance);
+  const kontrakty = pobierzKontrakty(tf);
   let d;
   try { d = await pobierzSwiece(tf); } catch { if (epoka === st.epoka) ustawStan('blad'); return; }
   if (epoka !== st.epoka) return;
+  const dk = await kontrakty;
+  if (epoka !== st.epoka) return;
+  if (dk) {
+    const ost = st.perp.length ? st.perp[st.perp.length - 1][0] : -Infinity;   // świece z WebSocketu mogły już przyjść
+    st.perp = [...dk.zamkniete.filter(w => w[0] < (st.perp.length ? st.perp[0][0] : Infinity)), ...st.perp].slice(-MAX_SWIEC);
+    if (!st.perpBiez && dk.biezaca && dk.biezaca[0] > ost) st.perpBiez = dk.biezaca;
+  }
+  deltaHost._n = -1;
   st.wiersze = d.zamkniete.slice(-MAX_SWIEC); st.biezaca = d.biezaca; st.zrodlo = d.zrodlo; st.aktualizacjaZapasu = d.aktualizacja || null;
   const wsz = st.biezaca ? [...st.wiersze, st.biezaca] : st.wiersze;
   duchy.setData([]); sciezka.setData([]);
@@ -578,6 +850,7 @@ function chipy() {
     b.setAttribute('aria-pressed', String(st.warstwy.has(id)));
     pamiec.set('warstwy', [...st.warstwy]);
     rysuj();
+    if (id === 'flow') { st.przeplyw.tryb(pelnyPrzeplyw()); ustawLikwidacje(); panelPrzeplyw(); }
   });
 }
 
@@ -586,6 +859,19 @@ async function start() {
   if (!window.LightweightCharts) await new Promise(r => addEventListener('load', r, { once: true }));
   await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
   utworzWykres();
+  ukladPaneli();
+  st.przeplyw = new Przeplyw({ naKline: naKlineKontraktu, prog: st.prog, minTasma: st.minTasma });
+  st.przeplyw.uruchom(S.TF[st.tf].binance, pelnyPrzeplyw());
+  utworzTasme();
+  setInterval(wpiszDoTasmy, 100);
+  let wersja = -1;
+  setInterval(() => {
+    stanGield();
+    const P = st.przeplyw;
+    if (P.wersja === wersja) return;
+    wersja = P.wersja;
+    panelPrzeplyw(); ustawLikwidacje(); ustawKola();
+  }, 500);
   chipy();
   przyciskiTf();
   document.querySelector('.tfy').addEventListener('click', ev => {

@@ -101,6 +101,70 @@ const plaskie = n => Array.from({ length: n }, () => [100, 101, 99, 100]);
   ok(blisko(S.werdykt(new Float64Array(S.CECHY.length), { w0: 0, w: Array(S.CECHY.length).fill(0) }), 0.5) && blisko(S.werdykt(new Float64Array(S.CECHY.length), { w0: 1, w: Array(S.CECHY.length).fill(0) }), 1 / (1 + Math.exp(-1))), 'Werdykt: funkcja logistyczna');
 }
 
+// Zygzak, fale Elliotta i korekta ABC na syntetycznej fali 0-1-2-3-4-5-A-B-C
+{
+  const pkt = [100, 120, 110, 150, 135, 160, 140, 150, 125, 136];
+  const sw = [];
+  for (let i = 0; i < 20; i++) sw.push([100, 100.2, 99.8, 100]);
+  const indeksy = [sw.length - 1];
+  for (let s = 1; s < pkt.length; s++) {
+    const a = pkt[s - 1], b = pkt[s];
+    for (let k = 1; k <= 10; k++) {
+      const o = a + (b - a) * (k - 1) / 10, c = a + (b - a) * k / 10;
+      sw.push([o, Math.max(o, c) + 0.2, Math.min(o, c) - 0.2, c]);
+    }
+    indeksy.push(sw.length - 1);
+  }
+  const B = zrob(sw, GODZ), ctx = S.kontekst(B, '1h'), zz = ctx.zz;
+  const ceny = zz.map(p => Math.round(p.cena)), typy = zz.map(p => p.typ);
+  ok(JSON.stringify(ceny.slice(0, 9)) === JSON.stringify([100, 120, 110, 150, 135, 160, 140, 150, 125]), 'zygzak: punkty fal ' + ceny.join(','));
+  ok(typy.slice(0, 9).every((t, j) => t === (j % 2 ? 1 : -1)), 'zygzak: naprzemienne dołki i szczyty');
+  ok(zz.every(p => p.znany > p.i), 'zygzak: punkt znany dopiero po zwrocie');
+  const eKoniec = B.n - 1, el = S.elliott(ctx, eKoniec);
+  ok(el.impuls && el.impuls.pelny && el.impuls.kier === 1 && el.impuls.punkty.map(p => p.etykieta).join('') === '012345', 'pełny impuls 0-5 w górę');
+  ok(el.korekta && el.korekta.pelna && el.korekta.kier === -1 && el.korekta.punkty.map(p => p.etykieta).join('') === '0ABC', 'pełna korekta ABC w dół');
+  const [pS, pA, pB] = [zz[5].cena, zz[6].cena, zz[7].cena], dA = pS - pA;
+  ok(el.korekta && blisko(el.korekta.celC[0], pB - 1.618 * dA, 1e-9) && blisko(el.korekta.celC[1], pB - dA, 1e-9), 'cel C = B − A·[1; 1,618]');
+  const z4 = zz[4].znany, el4 = S.elliott(ctx, z4 + 1);
+  ok(el4.impuls && !el4.impuls.pelny && el4.impuls.punkty.length === 6 && el4.impuls.punkty[5].wTrakcie, 'fala 5 w trakcie po potwierdzeniu fali 4');
+  const q = zz.slice(0, 5).map(p => p.cena), c5 = [q[4] + (q[1] - q[0]), q[4] + 0.618 * (q[3] - q[0])].sort((a, b) => a - b);
+  ok(el4.impuls && blisko(el4.impuls.cel5[0], c5[0], 1e-9) && blisko(el4.impuls.cel5[1], c5[1], 1e-9), 'cel fali 5 = [p4 + w1, p4 + 0,618·(p3 − p0)]');
+  const zB = zz[7].znany, elB = S.elliott(ctx, zB + 1);
+  ok(elB.korekta && !elB.korekta.pelna && elB.korekta.kier === -1 && elB.korekta.punkty[3].etykieta === 'C', 'fala C w trakcie po potwierdzeniu B');
+  ok(S.elliott(ctx, zz[0].znany).impuls === null, 'brak impulsu przy jednym punkcie');
+  const stK = S.stan(ctx, eKoniec), fK = S.cechy(ctx, eKoniec, stK, null);
+  ok(fK.length === 16 && fK[12] === (stK.elliott.korekta.znany >= eKoniec - S.P.dywSwieze ? 1 : 0), 'cecha elliott po korekcie w dół');
+  const st4 = S.stan(ctx, z4 + 1), f4 = S.cechy(ctx, z4 + 1, st4, null);
+  ok(f4[12] === 1, 'cecha elliott: fala 5 w górę oczekiwana');
+  ok(S.regulyImpulsu([{ cena: 100, typ: -1 }, { cena: 120, typ: 1 }, { cena: 95, typ: -1 }, { cena: 150, typ: 1 }, { cena: 130, typ: -1 }], false) === 0, 'reguła: fala 2 poniżej początku fali 1');
+  ok(S.regulyImpulsu([{ cena: 100, typ: -1 }, { cena: 120, typ: 1 }, { cena: 110, typ: -1 }, { cena: 150, typ: 1 }, { cena: 118, typ: -1 }], false) === 0, 'reguła: fala 4 na terytorium fali 1');
+  ok(S.regulyImpulsu([{ cena: 100, typ: -1 }, { cena: 130, typ: 1 }, { cena: 120, typ: -1 }, { cena: 140, typ: 1 }, { cena: 135, typ: -1 }, { cena: 170, typ: 1 }], true) === 0, 'reguła: fala 3 najkrótsza');
+  ok(S.regulyImpulsu([{ cena: 200, typ: 1 }, { cena: 180, typ: -1 }, { cena: 190, typ: 1 }, { cena: 150, typ: -1 }, { cena: 165, typ: 1 }, { cena: 140, typ: -1 }], true) === -1, 'impuls w dół (lustro)');
+  ok(S.regulyKorekty([{ cena: 160, typ: 1 }, { cena: 140, typ: -1 }, { cena: 159, typ: 1 }], false) === 0, 'korekta: B znosi > 88,6% A');
+}
+
+// Przepływ spot vs kontrakty, dołączanie kontraktów, stary model
+{
+  const n = 40, w = [], wp = [];
+  for (let i = 0; i < n; i++) { w.push([T0 + i * GODZ, 100, 101, 99, 100, 10, 8]); if (i !== 5) wp.push([T0 + i * GODZ, 100, 101, 99, 100, 20, 6]); }
+  const B = S.bary(w);
+  let pr = S.przeplyw(B, n - 1);
+  ok(blisko(pr.spot, 0.6) && pr.perp === null && pr.roznica === null, 'przepływ: spot 0,6, brak kontraktów');
+  S.dolaczKontrakty(B, wp);
+  ok(Number.isNaN(B.pv[5]) && B.pv[6] === 20 && B.ptb[6] === 6, 'dołączanie kontraktów po czasie, brak = NaN');
+  pr = S.przeplyw(B, n - 1);
+  ok(blisko(pr.perp, -0.4) && blisko(pr.roznica, 1.0), 'przepływ: kontrakty −0,4, różnica 1,0');
+  const Vp = S.cvdKontrakty(B);
+  ok(blisko(Vp[n - 1], (n - 1) * (2 * 6 - 20)), 'CVD kontraktów pomija brakujące świece');
+  ok(S.przeplyw(B, 3) .spot === null, 'przepływ: za mało świec = null');
+  const ctx = S.kontekst(B, '1h'), st = S.stan(ctx, n - 1), f = S.cechy(ctx, n - 1, st, null);
+  ok(blisko(f[13], 0.6) && blisko(f[14], -0.4) && blisko(f[15], 1.0), 'cechy przepływu w werdykcie');
+  const p12 = S.werdykt(f, { w0: 0.2, w: Array(12).fill(0) }), p16 = S.werdykt(f, { w0: 0.2, w: [...Array(15).fill(0), 1] });
+  ok(blisko(p12, 1 / (1 + Math.exp(-0.2))) && blisko(p16, 1 / (1 + Math.exp(-1.2))), 'werdykt: stary model z 12 wagami i nowy z 16');
+  const sub = S.wytnij(B, 0, 20);
+  ok(sub.pv && sub.pv.length === 20, 'wytnij przenosi kontrakty');
+}
+
 // Brak podglądania przyszłości: stan i cechy na świecy e są takie same, gdy dane kończą się na e
 {
   let B, tf = '4h';
@@ -109,6 +173,12 @@ const plaskie = n => Array.from({ length: n }, () => [100, 101, 99, 100]);
     B = S.zPlaskich(new Float64Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
     console.log('test przyszłości: dane BTC 4h,', B.n, 'świec');
   } else { B = losowe(3000); console.log('test przyszłości: dane syntetyczne,', B.n, 'świec'); }
+  {                                                   // sztuczne kontrakty, żeby sprawdzić też cechy przepływu
+    let z = 11; const rnd = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
+    const Bp = { n: B.n, t: B.t, v: new Float64Array(B.n), tb: new Float64Array(B.n) };
+    for (let i = 0; i < B.n; i++) { Bp.v[i] = B.v[i] * (1.5 + rnd()); Bp.tb[i] = Bp.v[i] * rnd(); }
+    S.dolaczKontraktyB(B, Bp);
+  }
   const konce = [];
   for (let e = 40; e < Math.min(B.n - 20, 2000); e += 2) konce.push(e);
   const kod = S.kodujBiblioteke(B, konce), lib = S.biblioteka(kod.buf, kod.n);
@@ -122,6 +192,7 @@ const plaskie = n => Array.from({ length: n }, () => [100, 101, 99, 100]);
     const klucz = s => JSON.stringify({
       fibo: s.fibo && [s.fibo.kier, s.fibo.iStart, s.fibo.iKoniec], fvg: s.fvg.map(z => z.i), ob: s.ob.map(z => [z.i, z.bos]),
       crt: s.crt && [s.crt.kier, s.crt.znany], plyn: s.plyn, dr: s.dywRsi && s.dywRsi.znany, dc: s.dywCvd && s.dywCvd.znany,
+      el: s.elliott, pr: s.przeplyw,
     });
     spr++;
     if (klucz(s1) !== klucz(s2) || f1.some((v, i) => !blisko(v, f2[i], 1e-12))) { rozne++; if (rozne <= 3) console.log('różnica na e =', e, Array.from(f1), Array.from(f2)); }

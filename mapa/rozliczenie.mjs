@@ -43,6 +43,27 @@ async function pobierz(tf) {
   return null;
 }
 
+// kontrakty wieczyste Binance (przepływ spot vs kontrakty); z GitHuba fapi bywa zablokowane (HTTP 451) — wtedy werdykt bez przepływu
+async function pobierzKontrakty(tf) {
+  if (LOKALNIE) {
+    const plik = path.join(LOKALNIE, `perp_${tf}.f64`);
+    if (!fs.existsSync(plik)) return null;
+    const buf = fs.readFileSync(plik);
+    const f = new Float64Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)), w = [];
+    for (let i = 0; i < f.length / 7; i++) if (f[i * 7] + S.TF[tf].ms <= TERAZ) w.push(Array.from(f.subarray(i * 7, i * 7 + 7)));
+    return w.slice(-LIMIT);
+  }
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+    const odp = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=${tf}&limit=${LIMIT}`, { signal: ctl.signal });
+    clearTimeout(tm);
+    if (!odp.ok) throw new Error(`HTTP ${odp.status}`);
+    const j = await odp.json();
+    if (!Array.isArray(j) || !j.length) throw new Error('pusta odpowiedź');
+    return j.filter(k => k[6] < TERAZ).map(k => [k[0], +k[1], +k[2], +k[3], +k[4], +k[5], +k[9]]);
+  } catch (e) { console.log(`${tf}: kontrakty niedostępne (${e.message}) — werdykt bez przepływu`); return null; }
+}
+
 function wczytajModel() {
   try {
     const st = JSON.parse(fs.readFileSync(path.join(DANE_REPO, 'statystyki.json'), 'utf8'));
@@ -63,7 +84,7 @@ function wczytajPrognozy() {
 
 async function main() {
   const { st, model } = wczytajModel();
-  const dane = await Promise.all(TFS.map(pobierz));
+  const [dane, kontr] = await Promise.all([Promise.all(TFS.map(pobierz)), Promise.all(TFS.map(pobierzKontrakty))]);
   if (!dane.some(d => d && d.swiece.length)) { console.log('Brak świeżych danych — nic nie zapisuję.'); return; }
   fs.mkdirSync(DANE, { recursive: true });
   fs.mkdirSync(path.dirname(PROG), { recursive: true });
@@ -75,13 +96,15 @@ async function main() {
     if (!d || d.swiece.length < 300) { console.log(`${tf}: za mało świec, pomijam`); continue; }
     fs.writeFileSync(path.join(DANE, `swiece_${tf}.json`), JSON.stringify({ tf, zrodlo: d.zrodlo, aktualizacja: teraz, swiece: d.swiece }));
     const B = S.bary(d.swiece), e = B.n - 1, tfms = S.TF[tf].ms;
+    if (kontr[k]) S.dolaczKontrakty(B, kontr[k]);
     ostatnieT[tf] = { t: B.t[e], zamkniecia: new Map(d.swiece.map(w => [w[0], w[4]])), od: B.t[0] };
     const lib = st ? wczytajBiblioteke(st, tf) : null;
     const an = S.analiza(B, tf, { lib, model: model && model.tf ? model.tf[tf] : null });
     if (an.wyr && !zapisane.has(`${tf}|${B.t[e]}`)) {
       const s = an.wyr.stozek[H];
       prognozy.push({ tf, t: B.t[e], c0: B.c[e], sd: r(an.wyr.sd, 6), p: an.p == null ? null : r(an.p, 4), kier_wyr: Math.sign(an.wyr.sciezka[H] - an.wyr.c0),
-        cel_wyr: r(an.wyr.sciezka[H]), lo80: r(s.lo80), hi80: r(s.hi80), lo50: r(s.lo50), hi50: r(s.hi50), zrodlo: d.zrodlo, zapisano: teraz });
+        cel_wyr: r(an.wyr.sciezka[H]), lo80: r(s.lo80), hi80: r(s.hi80), lo50: r(s.lo50), hi50: r(s.hi50), zrodlo: d.zrodlo,
+        przeplyw: !!(kontr[k] && an.st.przeplyw && an.st.przeplyw.perp != null), zapisano: teraz });
       console.log(`${tf}: prognoza na ${new Date(B.t[e] + (H + 1) * tfms).toISOString()} zapisana (p = ${an.p == null ? '—' : an.p.toFixed(3)})`);
     }
   }

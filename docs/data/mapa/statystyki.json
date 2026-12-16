@@ -1,5 +1,5 @@
 {
- "wygenerowano": "2026-12-16T10:36:15.206Z",
+ "wygenerowano": "2026-12-16T12:34:45.419Z",
  "okres": {
   "train": "2017-08-17 – 2020-12-31",
   "valid": "2021-01-01 – 2024-12-31"
@@ -26,6 +26,8 @@
   "magnes": "co 16. świeca (okna 16 świec się nie nakładają); baza = dokładne P(dotknięcia) dla tej samej odległości w ATR z wszystkich świec okresu",
   "odbicie": "bariera ±1 ATR od zamknięcia świecy zdarzenia, do 48 świec; baza = to samo na wszystkich świecach okresu",
   "rozgrzewka": 200,
+  "elliott": "zygzak 2·ATR; zdarzenia w chwili potwierdzenia punktu zygzaka (fale 1–4 → cel fali 5, A i B → cel C, pełny impuls / pełna korekta → odbicie); cele fal mają drugą bazę: zasięg ruchu tuż po każdym zwrocie zygzaka (baza_po_zwrocie), „pomaga” tylko przy przewadze wobec obu",
+  "przeplyw": "nierównowaga zleceń rynkowych z 16 świec, spot vs kontrakty wieczyste Binance (archiwum od 2020-01); wcześniej cechy kontraktów = 0, progi z roku 2020",
   "koszt_crt": "MEXC 0,04% + 0,005% poślizgu na stronę"
  },
  "tf": {
@@ -39,6 +41,18 @@
     "bajty": 2167200,
     "od": "2017-08-17T12:00Z",
     "do": "2024-12-31T18:00Z"
+   },
+   "kontrakty": {
+    "swiec": 175240,
+    "od": "2020-01-01T00:00Z",
+    "do": "2024-12-31T23:45Z"
+   },
+   "progi": {
+    "spot_vs_perp": {
+     "q90": 0.0665,
+     "q10": -0.1159,
+     "n_train": 35031
+    }
    },
    "bariera_baza": {
     "train": 0.5162,
@@ -62,79 +76,83 @@
     "wzrosty_valid": 0.5111,
     "lambda": 1000,
     "trafnosc": 0.5151,
-    "trafnosc_niezal": 0.5115,
+    "trafnosc_niezal": 0.5112,
     "trafnosc_niezal_ci": 0.0105,
     "n_niezal": 8761,
-    "auc": 0.5348,
+    "auc": 0.534,
     "brier": 0.2494,
     "brier_bazowy": 0.25,
     "kalibracja": [
      [
-      0.4918,
-      0.4852,
+      0.4915,
+      0.4846,
       1752
      ],
      [
-      0.5035,
-      0.4532,
+      0.5032,
+      0.4566,
       1752
      ],
      [
-      0.5099,
-      0.4606,
+      0.5096,
+      0.464,
       1752
      ],
      [
-      0.5148,
-      0.4989,
+      0.5147,
+      0.4903,
       1752
      ],
      [
-      0.519,
-      0.5211,
+      0.5191,
+      0.524,
       1752
      ],
      [
-      0.523,
-      0.5268,
+      0.5232,
+      0.5285,
       1752
      ],
      [
-      0.5271,
-      0.5154,
+      0.5274,
+      0.52,
       1752
      ],
      [
-      0.5318,
-      0.5417,
+      0.5323,
+      0.5428,
       1752
      ],
      [
-      0.538,
-      0.5736,
+      0.5386,
+      0.5599,
       1752
      ],
      [
-      0.5496,
-      0.5345,
+      0.5502,
+      0.5402,
       1753
      ]
     ],
     "wagi_train": {
      "analogi": 0.0144,
-     "dyw_rsi": 0.0198,
-     "dyw_cvd": 0.0616,
-     "fibo_ote": 0.0364,
-     "fibo_gp": 0.0024,
-     "fvg": 0.0339,
-     "ob": 0.0234,
-     "crt": 0.0168,
-     "rsi": -0.0809,
-     "ped": -0.0891,
-     "plynnosc": -0.0159,
-     "wolumen": -0.0312
+     "dyw_rsi": 0.0186,
+     "dyw_cvd": 0.0611,
+     "fibo_ote": 0.0362,
+     "fibo_gp": 0.0023,
+     "fvg": 0.0343,
+     "ob": 0.0241,
+     "crt": 0.0164,
+     "rsi": -0.0806,
+     "ped": -0.088,
+     "plynnosc": -0.0158,
+     "wolumen": -0.0315,
+     "elliott": 0.018,
+     "przeplyw_spot": -0.0222,
+     "przeplyw_perp": -0.0042,
+     "spot_vs_perp": -0.0073
     },
-    "w0_train": 0.0899
+    "w0_train": 0.0898
    },
    "elementy": {
     "gp": {
@@ -597,6 +615,170 @@
       "z": 0.691
      },
      "ocena": "bez przewagi"
+    },
+    "elliott_po5": {
+     "nazwa": "Po pełnym impulsie 1–5: ruch w drugą stronę",
+     "typ": "odbicie",
+     "train": {
+      "n": 406,
+      "trafnosc": 0.4778,
+      "baza": 0.4991
+     },
+     "valid": {
+      "n": 485,
+      "trafnosc": 0.4701,
+      "baza": 0.4998
+     },
+     "razem": {
+      "n": 891,
+      "trafnosc": 0.4736,
+      "baza": 0.4995,
+      "z": -1.5446
+     },
+     "ocena": "bez przewagi"
+    },
+    "elliott_cel5": {
+     "nazwa": "Cel fali 5 (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 508,
+      "trafnosc": 0.5925,
+      "baza": 0.5854
+     },
+     "valid": {
+      "n": 592,
+      "trafnosc": 0.6132,
+      "baza": 0.576
+     },
+     "razem": {
+      "n": 1100,
+      "trafnosc": 0.6036,
+      "baza": 0.5803,
+      "z": 1.7514
+     },
+     "ocena": "bez przewagi",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 508,
+       "trafnosc": 0.5925,
+       "baza": 0.5811
+      },
+      "valid": {
+       "n": 592,
+       "trafnosc": 0.6132,
+       "baza": 0.5876
+      },
+      "razem": {
+       "n": 1100,
+       "trafnosc": 0.6036,
+       "baza": 0.5846,
+       "z": 1.4228
+      },
+      "ocena": "bez przewagi"
+     }
+    },
+    "abc_celC": {
+     "nazwa": "Cel fali C (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 3046,
+      "trafnosc": 0.4862,
+      "baza": 0.4422
+     },
+     "valid": {
+      "n": 3535,
+      "trafnosc": 0.5211,
+      "baza": 0.4732
+     },
+     "razem": {
+      "n": 6581,
+      "trafnosc": 0.5049,
+      "baza": 0.4588,
+      "z": 8.0807
+     },
+     "ocena": "pomaga",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 3046,
+       "trafnosc": 0.4862,
+       "baza": 0.442
+      },
+      "valid": {
+       "n": 3535,
+       "trafnosc": 0.5211,
+       "baza": 0.4886
+      },
+      "razem": {
+       "n": 6581,
+       "trafnosc": 0.5049,
+       "baza": 0.467,
+       "z": 6.6035
+      },
+      "ocena": "pomaga"
+     }
+    },
+    "abc_po_C": {
+     "nazwa": "Po korekcie ABC: powrót trendu",
+     "typ": "odbicie",
+     "train": {
+      "n": 3132,
+      "trafnosc": 0.4955,
+      "baza": 0.4998
+     },
+     "valid": {
+      "n": 3776,
+      "trafnosc": 0.5119,
+      "baza": 0.5
+     },
+     "razem": {
+      "n": 6908,
+      "trafnosc": 0.5045,
+      "baza": 0.4999,
+      "z": 0.7648
+     },
+     "ocena": "bez przewagi"
+    },
+    "spot_przewaga": {
+     "nazwa": "Spot kupuje mocniej niż kontrakty",
+     "typ": "odbicie",
+     "train": {
+      "n": 601,
+      "trafnosc": 0.5524,
+      "baza": 0.5162
+     },
+     "valid": {
+      "n": 1489,
+      "trafnosc": 0.4936,
+      "baza": 0.5018
+     },
+     "razem": {
+      "n": 2090,
+      "trafnosc": 0.5105,
+      "baza": 0.506,
+      "z": 0.4175
+     },
+     "ocena": "bez przewagi"
+    },
+    "perp_przewaga": {
+     "nazwa": "Kontrakty kupują mocniej niż spot",
+     "typ": "odbicie",
+     "train": {
+      "n": 510,
+      "trafnosc": 0.4706,
+      "baza": 0.4838
+     },
+     "valid": {
+      "n": 861,
+      "trafnosc": 0.4727,
+      "baza": 0.4982
+     },
+     "razem": {
+      "n": 1371,
+      "trafnosc": 0.4719,
+      "baza": 0.4928,
+      "z": -1.5489
+     },
+     "ocena": "bez przewagi"
     }
    }
   },
@@ -610,6 +792,18 @@
     "bajty": 1805412,
     "od": "2017-08-18T12:00Z",
     "do": "2024-12-31T07:00Z"
+   },
+   "kontrakty": {
+    "swiec": 43817,
+    "od": "2020-01-01T00:00Z",
+    "do": "2024-12-31T23:00Z"
+   },
+   "progi": {
+    "spot_vs_perp": {
+     "q90": 0.04,
+     "q10": -0.0856,
+     "n_train": 8744
+    }
    },
    "bariera_baza": {
     "train": 0.5238,
@@ -636,58 +830,58 @@
     "trafnosc_niezal": 0.5151,
     "trafnosc_niezal_ci": 0.0209,
     "n_niezal": 2190,
-    "auc": 0.5027,
+    "auc": 0.5032,
     "brier": 0.2502,
     "brier_bazowy": 0.2502,
     "kalibracja": [
      [
-      0.5251,
-      0.4917,
+      0.525,
+      0.494,
       1751
      ],
      [
       0.5254,
-      0.5137,
+      0.516,
       1752
      ],
      [
       0.5255,
-      0.5086,
+      0.4977,
       1752
      ],
      [
       0.5256,
-      0.5214,
+      0.5191,
       1751
      ],
      [
       0.5257,
-      0.5154,
+      0.5217,
       1752
      ],
      [
       0.5259,
-      0.5051,
+      0.5091,
       1752
      ],
      [
       0.526,
-      0.5009,
+      0.4934,
       1751
      ],
      [
       0.5261,
-      0.5211,
+      0.5205,
       1752
      ],
      [
-      0.5262,
-      0.5086,
+      0.5263,
+      0.5337,
       1752
      ],
      [
       0.5265,
-      0.5086,
+      0.4897,
       1752
      ]
     ],
@@ -703,7 +897,11 @@
      "rsi": -0.0001,
      "ped": 0.0002,
      "plynnosc": -0.0014,
-     "wolumen": 0.0004
+     "wolumen": 0.0004,
+     "elliott": 0.0005,
+     "przeplyw_spot": 0,
+     "przeplyw_perp": 0,
+     "spot_vs_perp": -0.0001
     },
     "w0_train": 0.1035
    },
@@ -1168,6 +1366,170 @@
       "z": 0.1132
      },
      "ocena": "bez przewagi"
+    },
+    "elliott_po5": {
+     "nazwa": "Po pełnym impulsie 1–5: ruch w drugą stronę",
+     "typ": "odbicie",
+     "train": {
+      "n": 133,
+      "trafnosc": 0.3835,
+      "baza": 0.4941
+     },
+     "valid": {
+      "n": 159,
+      "trafnosc": 0.5597,
+      "baza": 0.4997
+     },
+     "razem": {
+      "n": 292,
+      "trafnosc": 0.4795,
+      "baza": 0.4971,
+      "z": -0.6045
+     },
+     "ocena": "bez przewagi"
+    },
+    "elliott_cel5": {
+     "nazwa": "Cel fali 5 (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 146,
+      "trafnosc": 0.5685,
+      "baza": 0.5635
+     },
+     "valid": {
+      "n": 151,
+      "trafnosc": 0.5894,
+      "baza": 0.5719
+     },
+     "razem": {
+      "n": 297,
+      "trafnosc": 0.5791,
+      "baza": 0.5677,
+      "z": 0.4409
+     },
+     "ocena": "bez przewagi",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 146,
+       "trafnosc": 0.5685,
+       "baza": 0.5464
+      },
+      "valid": {
+       "n": 151,
+       "trafnosc": 0.5894,
+       "baza": 0.5695
+      },
+      "razem": {
+       "n": 297,
+       "trafnosc": 0.5791,
+       "baza": 0.5581,
+       "z": 0.8066
+      },
+      "ocena": "bez przewagi"
+     }
+    },
+    "abc_celC": {
+     "nazwa": "Cel fali C (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 663,
+      "trafnosc": 0.4932,
+      "baza": 0.4491
+     },
+     "valid": {
+      "n": 829,
+      "trafnosc": 0.5054,
+      "baza": 0.4897
+     },
+     "razem": {
+      "n": 1492,
+      "trafnosc": 0.5,
+      "baza": 0.4716,
+      "z": 2.3592
+     },
+     "ocena": "pomaga",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 663,
+       "trafnosc": 0.4932,
+       "baza": 0.4377
+      },
+      "valid": {
+       "n": 829,
+       "trafnosc": 0.5054,
+       "baza": 0.4919
+      },
+      "razem": {
+       "n": 1492,
+       "trafnosc": 0.5,
+       "baza": 0.4678,
+       "z": 2.6661
+      },
+      "ocena": "pomaga"
+     }
+    },
+    "abc_po_C": {
+     "nazwa": "Po korekcie ABC: powrót trendu",
+     "typ": "odbicie",
+     "train": {
+      "n": 721,
+      "trafnosc": 0.4743,
+      "baza": 0.5008
+     },
+     "valid": {
+      "n": 914,
+      "trafnosc": 0.4945,
+      "baza": 0.5
+     },
+     "razem": {
+      "n": 1635,
+      "trafnosc": 0.4856,
+      "baza": 0.5004,
+      "z": -1.1916
+     },
+     "ocena": "bez przewagi"
+    },
+    "spot_przewaga": {
+     "nazwa": "Spot kupuje mocniej niż kontrakty",
+     "typ": "odbicie",
+     "train": {
+      "n": 145,
+      "trafnosc": 0.5172,
+      "baza": 0.5238
+     },
+     "valid": {
+      "n": 310,
+      "trafnosc": 0.5355,
+      "baza": 0.5075
+     },
+     "razem": {
+      "n": 455,
+      "trafnosc": 0.5297,
+      "baza": 0.5127,
+      "z": 0.7249
+     },
+     "ocena": "bez przewagi"
+    },
+    "perp_przewaga": {
+     "nazwa": "Kontrakty kupują mocniej niż spot",
+     "typ": "odbicie",
+     "train": {
+      "n": 122,
+      "trafnosc": 0.418,
+      "baza": 0.4762
+     },
+     "valid": {
+      "n": 121,
+      "trafnosc": 0.4545,
+      "baza": 0.4925
+     },
+     "razem": {
+      "n": 243,
+      "trafnosc": 0.4362,
+      "baza": 0.4843,
+      "z": -1.5007
+     },
+     "ocena": "bez przewagi"
     }
    }
   },
@@ -1181,6 +1543,18 @@
     "bajty": 1352232,
     "od": "2017-08-22T12:00Z",
     "do": "2024-12-29T04:00Z"
+   },
+   "kontrakty": {
+    "swiec": 10961,
+    "od": "2020-01-01T00:00Z",
+    "do": "2024-12-31T20:00Z"
+   },
+   "progi": {
+    "spot_vs_perp": {
+     "q90": 0.0239,
+     "q10": -0.0739,
+     "n_train": 2172
+    }
    },
    "bariera_baza": {
     "train": 0.5371,
@@ -1207,58 +1581,58 @@
     "trafnosc_niezal": 0.5265,
     "trafnosc_niezal_ci": 0.0418,
     "n_niezal": 547,
-    "auc": 0.4934,
+    "auc": 0.494,
     "brier": 0.2502,
     "brier_bazowy": 0.2502,
     "kalibracja": [
      [
       0.5409,
-      0.5394,
+      0.5417,
       875
      ],
      [
       0.541,
-      0.5497,
+      0.5474,
       875
      ],
      [
       0.5411,
-      0.52,
+      0.512,
       875
      ],
      [
       0.5411,
-      0.496,
-      875
-     ],
-     [
-      0.5412,
-      0.5177,
-      875
-     ],
-     [
-      0.5412,
-      0.5051,
-      875
-     ],
-     [
-      0.5412,
       0.4937,
       875
      ],
      [
-      0.5413,
-      0.5086,
+      0.5412,
+      0.5383,
+      875
+     ],
+     [
+      0.5412,
+      0.4869,
+      875
+     ],
+     [
+      0.5412,
+      0.496,
       875
      ],
      [
       0.5413,
-      0.5131,
+      0.5154,
+      875
+     ],
+     [
+      0.5413,
+      0.5154,
       875
      ],
      [
       0.5414,
-      0.5383,
+      0.5349,
       875
      ]
     ],
@@ -1274,7 +1648,11 @@
      "rsi": 0.0003,
      "ped": 0.0006,
      "plynnosc": -0.0004,
-     "wolumen": 0.0004
+     "wolumen": 0.0004,
+     "elliott": 0.0001,
+     "przeplyw_spot": 0,
+     "przeplyw_perp": 0,
+     "spot_vs_perp": -0.0001
     },
     "w0_train": 0.165
    },
@@ -1739,6 +2117,170 @@
       "z": 1.0482
      },
      "ocena": "bez przewagi"
+    },
+    "elliott_po5": {
+     "nazwa": "Po pełnym impulsie 1–5: ruch w drugą stronę",
+     "typ": "odbicie",
+     "train": {
+      "n": 35,
+      "trafnosc": 0.3714,
+      "baza": 0.4947
+     },
+     "valid": {
+      "n": 31,
+      "trafnosc": 0.3871,
+      "baza": 0.4979
+     },
+     "razem": {
+      "n": 66,
+      "trafnosc": 0.3788,
+      "baza": 0.4962,
+      "z": -1.9108
+     },
+     "ocena": "bez przewagi"
+    },
+    "elliott_cel5": {
+     "nazwa": "Cel fali 5 (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 35,
+      "trafnosc": 0.7143,
+      "baza": 0.6259
+     },
+     "valid": {
+      "n": 37,
+      "trafnosc": 0.5405,
+      "baza": 0.62
+     },
+     "razem": {
+      "n": 72,
+      "trafnosc": 0.625,
+      "baza": 0.6229,
+      "z": 0.0413
+     },
+     "ocena": "bez przewagi",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 35,
+       "trafnosc": 0.7143,
+       "baza": 0.6123
+      },
+      "valid": {
+       "n": 37,
+       "trafnosc": 0.5405,
+       "baza": 0.6236
+      },
+      "razem": {
+       "n": 72,
+       "trafnosc": 0.625,
+       "baza": 0.6181,
+       "z": 0.1324
+      },
+      "ocena": "bez przewagi"
+     }
+    },
+    "abc_celC": {
+     "nazwa": "Cel fali C (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 136,
+      "trafnosc": 0.5147,
+      "baza": 0.4679
+     },
+     "valid": {
+      "n": 194,
+      "trafnosc": 0.4897,
+      "baza": 0.4552
+     },
+     "razem": {
+      "n": 330,
+      "trafnosc": 0.5,
+      "baza": 0.4604,
+      "z": 1.5378
+     },
+     "ocena": "bez przewagi",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 136,
+       "trafnosc": 0.5147,
+       "baza": 0.4521
+      },
+      "valid": {
+       "n": 194,
+       "trafnosc": 0.4897,
+       "baza": 0.4611
+      },
+      "razem": {
+       "n": 330,
+       "trafnosc": 0.5,
+       "baza": 0.4574,
+       "z": 1.6557
+      },
+      "ocena": "bez przewagi"
+     }
+    },
+    "abc_po_C": {
+     "nazwa": "Po korekcie ABC: powrót trendu",
+     "typ": "odbicie",
+     "train": {
+      "n": 168,
+      "trafnosc": 0.5238,
+      "baza": 0.4965
+     },
+     "valid": {
+      "n": 213,
+      "trafnosc": 0.5211,
+      "baza": 0.4997
+     },
+     "razem": {
+      "n": 381,
+      "trafnosc": 0.5223,
+      "baza": 0.4983,
+      "z": 0.9395
+     },
+     "ocena": "bez przewagi"
+    },
+    "spot_przewaga": {
+     "nazwa": "Spot kupuje mocniej niż kontrakty",
+     "typ": "odbicie",
+     "train": {
+      "n": 32,
+      "trafnosc": 0.625,
+      "baza": 0.5371
+     },
+     "valid": {
+      "n": 91,
+      "trafnosc": 0.5495,
+      "baza": 0.505
+     },
+     "razem": {
+      "n": 123,
+      "trafnosc": 0.5691,
+      "baza": 0.5133,
+      "z": 1.2382
+     },
+     "ocena": "bez przewagi"
+    },
+    "perp_przewaga": {
+     "nazwa": "Kontrakty kupują mocniej niż spot",
+     "typ": "odbicie",
+     "train": {
+      "n": 27,
+      "trafnosc": 0.3333,
+      "baza": 0.4629
+     },
+     "valid": {
+      "n": 9,
+      "trafnosc": 0.6667,
+      "baza": 0.495
+     },
+     "razem": {
+      "n": 36,
+      "trafnosc": 0.4167,
+      "baza": 0.471,
+      "z": -0.6528
+     },
+     "ocena": "bez przewagi"
     }
    }
   },
@@ -1752,6 +2294,18 @@
     "bajty": 222264,
     "od": "2017-09-18T00:00Z",
     "do": "2024-12-15T00:00Z"
+   },
+   "kontrakty": {
+    "swiec": 1827,
+    "od": "2020-01-01T00:00Z",
+    "do": "2024-12-31T00:00Z"
+   },
+   "progi": {
+    "spot_vs_perp": {
+     "q90": 0.0146,
+     "q10": -0.0614,
+     "n_train": 343
+    }
    },
    "bariera_baza": {
     "train": 0.5569,
@@ -1773,81 +2327,85 @@
     "n_valid": 1445,
     "wzrosty_train": 0.5693,
     "wzrosty_valid": 0.528,
-    "lambda": 10,
-    "trafnosc": 0.5003,
-    "trafnosc_niezal": 0.5556,
-    "trafnosc_niezal_ci": 0.1027,
+    "lambda": 100,
+    "trafnosc": 0.537,
+    "trafnosc_niezal": 0.5222,
+    "trafnosc_niezal_ci": 0.1032,
     "n_niezal": 90,
-    "auc": 0.4993,
-    "brier": 0.2619,
+    "auc": 0.4978,
+    "brier": 0.2518,
     "brier_bazowy": 0.2509,
     "kalibracja": [
      [
-      0.3184,
-      0.4306,
+      0.4836,
+      0.4583,
       144
      ],
      [
-      0.45,
-      0.6759,
+      0.5241,
+      0.6552,
       145
      ],
      [
-      0.4951,
-      0.5556,
+      0.5395,
+      0.5903,
       144
      ],
      [
-      0.5197,
-      0.5172,
+      0.5492,
+      0.4414,
       145
      ],
      [
-      0.5469,
-      0.5208,
+      0.5597,
+      0.4653,
       144
      ],
      [
-      0.5726,
-      0.4138,
+      0.5709,
+      0.531,
       145
      ],
      [
-      0.5979,
-      0.5139,
+      0.5809,
+      0.5069,
       144
      ],
      [
-      0.6238,
-      0.5724,
+      0.5912,
+      0.5931,
       145
      ],
      [
-      0.6576,
-      0.6181,
+      0.6031,
+      0.5486,
       144
      ],
      [
-      0.7582,
-      0.4621,
+      0.6367,
+      0.4897,
       145
      ]
     ],
     "wagi_train": {
-     "analogi": -0.2824,
-     "dyw_rsi": 0.0236,
-     "dyw_cvd": 0.151,
-     "fibo_ote": -1.0478,
-     "fibo_gp": -0.2674,
-     "fvg": -0.811,
-     "ob": 0.4717,
-     "crt": 0.2212,
-     "rsi": 0.2619,
-     "ped": 0.4368,
-     "plynnosc": -0.0418,
-     "wolumen": -0.0731
+     "analogi": -0.0118,
+     "dyw_rsi": 0.006,
+     "dyw_cvd": 0.0334,
+     "fibo_ote": -0.267,
+     "fibo_gp": -0.0558,
+     "fvg": -0.2826,
+     "ob": 0.1453,
+     "crt": 0.104,
+     "rsi": 0.105,
+     "ped": 0.1441,
+     "plynnosc": 0.007,
+     "wolumen": -0.0167,
+     "elliott": -0.0659,
+     "przeplyw_spot": -0.0046,
+     "przeplyw_perp": 0.0097,
+     "spot_vs_perp": -0.0174
     },
-    "w0_train": 0.3028,
+    "w0_train": 0.2597,
     "bezpiecznik": "Na 2021–2024 model był gorszy od stałej, więc strona pokazuje tylko częstość wzrostów."
    },
    "elementy": {
@@ -2309,6 +2867,170 @@
       "trafnosc": 0.5,
       "baza": 0.4242,
       "z": 0.3342
+     },
+     "ocena": "bez przewagi"
+    },
+    "elliott_po5": {
+     "nazwa": "Po pełnym impulsie 1–5: ruch w drugą stronę",
+     "typ": "odbicie",
+     "train": {
+      "n": 10,
+      "trafnosc": 0.6,
+      "baza": 0.5
+     },
+     "valid": {
+      "n": 7,
+      "trafnosc": 0.5714,
+      "baza": 0.4545
+     },
+     "razem": {
+      "n": 17,
+      "trafnosc": 0.5882,
+      "baza": 0.4813,
+      "z": 0.8884
+     },
+     "ocena": "bez przewagi"
+    },
+    "elliott_cel5": {
+     "nazwa": "Cel fali 5 (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 9,
+      "trafnosc": 0.6667,
+      "baza": 0.6314
+     },
+     "valid": {
+      "n": 6,
+      "trafnosc": 0.6667,
+      "baza": 0.69
+     },
+     "razem": {
+      "n": 15,
+      "trafnosc": 0.6667,
+      "baza": 0.6548,
+      "z": 0.1086
+     },
+     "ocena": "bez przewagi",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 9,
+       "trafnosc": 0.6667,
+       "baza": 0.6133
+      },
+      "valid": {
+       "n": 6,
+       "trafnosc": 0.6667,
+       "baza": 0.7072
+      },
+      "razem": {
+       "n": 15,
+       "trafnosc": 0.6667,
+       "baza": 0.6509,
+       "z": 0.1431
+      },
+      "ocena": "bez przewagi"
+     }
+    },
+    "abc_celC": {
+     "nazwa": "Cel fali C (przyciąganie w 16 świec)",
+     "typ": "magnes",
+     "train": {
+      "n": 23,
+      "trafnosc": 0.5652,
+      "baza": 0.4327
+     },
+     "valid": {
+      "n": 26,
+      "trafnosc": 0.4231,
+      "baza": 0.4912
+     },
+     "razem": {
+      "n": 49,
+      "trafnosc": 0.4898,
+      "baza": 0.4637,
+      "z": 0.3841
+     },
+     "ocena": "bez przewagi",
+     "baza_po_zwrocie": {
+      "train": {
+       "n": 23,
+       "trafnosc": 0.5652,
+       "baza": 0.427
+      },
+      "valid": {
+       "n": 26,
+       "trafnosc": 0.4231,
+       "baza": 0.5094
+      },
+      "razem": {
+       "n": 49,
+       "trafnosc": 0.4898,
+       "baza": 0.4707,
+       "z": 0.2809
+      },
+      "ocena": "bez przewagi"
+     }
+    },
+    "abc_po_C": {
+     "nazwa": "Po korekcie ABC: powrót trendu",
+     "typ": "odbicie",
+     "train": {
+      "n": 22,
+      "trafnosc": 0.4545,
+      "baza": 0.4897
+     },
+     "valid": {
+      "n": 32,
+      "trafnosc": 0.5313,
+      "baza": 0.492
+     },
+     "razem": {
+      "n": 54,
+      "trafnosc": 0.5,
+      "baza": 0.4911,
+      "z": 0.1322
+     },
+     "ocena": "bez przewagi"
+    },
+    "spot_przewaga": {
+     "nazwa": "Spot kupuje mocniej niż kontrakty",
+     "typ": "odbicie",
+     "train": {
+      "n": 9,
+      "trafnosc": 0.6667,
+      "baza": 0.5569
+     },
+     "valid": {
+      "n": 12,
+      "trafnosc": 0.75,
+      "baza": 0.5637
+     },
+     "razem": {
+      "n": 21,
+      "trafnosc": 0.7143,
+      "baza": 0.5607,
+      "z": 1.4178
+     },
+     "ocena": "bez przewagi"
+    },
+    "perp_przewaga": {
+     "nazwa": "Kontrakty kupują mocniej niż spot",
+     "typ": "odbicie",
+     "train": {
+      "n": 4,
+      "trafnosc": 0,
+      "baza": 0.4431
+     },
+     "valid": {
+      "n": 0,
+      "trafnosc": null,
+      "baza": null
+     },
+     "razem": {
+      "n": 4,
+      "trafnosc": 0,
+      "baza": 0.4431,
+      "z": -1.7842
      },
      "ocena": "bez przewagi"
     }

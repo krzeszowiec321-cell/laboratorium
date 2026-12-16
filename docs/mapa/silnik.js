@@ -18,10 +18,12 @@ export const P = {
   profilOkno: 200, profilKosze: 40,
   L: 32, H: 16, K: 50,
   crtLimitHtf: 3, crtMinRyzyko: 0.2,
+  zzProg: 2, przeplywOkno: 16,
 };
 export const FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.65, 0.705, 0.786, 1];
 export const STREFY_FIB = { gp: [0.618, 0.65], ote: [0.62, 0.79], slodki: 0.705 };
-export const CECHY = ['analogi', 'dyw_rsi', 'dyw_cvd', 'fibo_ote', 'fibo_gp', 'fvg', 'ob', 'crt', 'rsi', 'ped', 'plynnosc', 'wolumen'];
+export const CECHY = ['analogi', 'dyw_rsi', 'dyw_cvd', 'fibo_ote', 'fibo_gp', 'fvg', 'ob', 'crt', 'rsi', 'ped', 'plynnosc', 'wolumen',
+  'elliott', 'przeplyw_spot', 'przeplyw_perp', 'spot_vs_perp'];
 export const Z80 = 1.2815516, Z50 = 0.6744898;
 const DZIEN = 86400000, HTF_MS = { '1h': 3600000, '4h': 14400000, '1d': 86400000 };
 const KOL = ['t', 'o', 'h', 'l', 'c', 'v', 'tb'];
@@ -45,7 +47,42 @@ export function zPlaskich(f64, kol = 7) {           // wiersze [t,o,h,l,c,v,tb] 
 export function wytnij(B, od, doo) {                 // [od, doo) — widoki bez kopiowania
   const R = { n: doo - od };
   for (const k of KOL) R[k] = B[k].subarray(od, doo);
+  for (const k of ['pv', 'ptb']) if (B[k]) R[k] = B[k].subarray(od, doo);
   return R;
+}
+
+// ---------- kontrakty wieczyste (przepływ spot vs kontrakty) ----------
+export function dolaczKontraktyB(B, Bp) {            // Bp: świece kontraktów w formacie B (np. z zPlaskich)
+  const idx = new Map();
+  for (let j = 0; j < Bp.n; j++) idx.set(Bp.t[j], j);
+  B.pv = new Float64Array(B.n).fill(NaN); B.ptb = new Float64Array(B.n).fill(NaN);
+  for (let i = 0; i < B.n; i++) {
+    const j = idx.get(B.t[i]);
+    if (j !== undefined) { B.pv[i] = Bp.v[j]; B.ptb[i] = Bp.tb[j]; }
+  }
+  return B;
+}
+export function dolaczKontrakty(B, wierszePerp) { return dolaczKontraktyB(B, bary(wierszePerp || [])); }
+export function cvdKontrakty(B) {                    // skumulowana delta kontraktów; zera, gdy brak danych
+  const out = new Float64Array(B.n);
+  if (!B.pv) return out;
+  let s = 0;
+  for (let i = 0; i < B.n; i++) { const v = B.pv[i], tb = B.ptb[i]; if (Number.isFinite(v) && Number.isFinite(tb)) s += 2 * tb - v; out[i] = s; }
+  return out;
+}
+export function przeplyw(B, e, okno = P.przeplywOkno) {
+  // nierównowaga zleceń rynkowych: Σ(kupujący − sprzedający) / Σ wolumen z ostatnich okno świec, w [−1, 1]
+  const nier = (vA, tbA) => {
+    if (!vA || !tbA || e < okno - 1) return null;
+    let s = 0, sv = 0, ok = 0;
+    for (let j = e - okno + 1; j <= e; j++) {
+      const v = vA[j], tb = tbA[j];
+      if (Number.isFinite(v) && Number.isFinite(tb)) { s += 2 * tb - v; sv += v; ok++; }
+    }
+    return ok >= okno / 2 && sv > 0 ? Math.max(-1, Math.min(1, s / sv)) : null;
+  };
+  const spot = nier(B.v, B.tb), perp = nier(B.pv, B.ptb);
+  return { spot, perp, roznica: spot != null && perp != null ? spot - perp : null };
 }
 
 // ---------- wskaźniki ----------
@@ -409,6 +446,116 @@ export function wyrocznia(B, e, lib, opts = {}) {
   };
 }
 
+// ---------- zygzak, fale Elliotta i korekta ABC ----------
+// Zygzak: zwrot potwierdzony, gdy cena odejdzie od ekstremum o ≥ prog·ATR (szczyty z h, dołki z l).
+// Na świecy, która ustanawia nowe ekstremum, zwrotu nie sprawdzamy (kolejność w środku świecy nieznana).
+// Do tablicy dołączone są provI/provTyp: śledzone (niepotwierdzone) ekstremum na stan każdej świecy.
+export function zigzag(B, A, prog = P.zzProg) {
+  const { h, l, n } = B, out = [];
+  const provI = new Int32Array(n).fill(-1), provTyp = new Int8Array(n);
+  out.provI = provI; out.provTyp = provTyp;
+  let i0 = 0;
+  while (i0 < n && !(A[i0] > 0)) i0++;
+  if (i0 >= n) return out;
+  const argmaxH = (a, b) => { let m = a; for (let j = a + 1; j <= b; j++) if (h[j] > h[m]) m = j; return m; };
+  const argminL = (a, b) => { let m = a; for (let j = a + 1; j <= b; j++) if (l[j] < l[m]) m = j; return m; };
+  let dir = 0, iMax = i0, iMin = i0;
+  for (let i = i0; i < n; i++) {
+    const a = A[i];
+    if (dir === 0) {
+      if (h[i] > h[iMax]) iMax = i;
+      if (l[i] < l[iMin]) iMin = i;
+      const wzrost = i > iMin && h[i] - l[iMin] >= prog * a;   // od dołka w górę → dołek potwierdzony
+      const spadek = i > iMax && h[iMax] - l[i] >= prog * a;   // od szczytu w dół → szczyt potwierdzony
+      if (wzrost || spadek) {
+        const dolek = wzrost && spadek ? iMin < iMax : wzrost;
+        if (dolek) { out.push({ i: iMin, cena: l[iMin], typ: -1, znany: i }); dir = 1; iMax = argmaxH(iMin + 1, i); }
+        else { out.push({ i: iMax, cena: h[iMax], typ: 1, znany: i }); dir = -1; iMin = argminL(iMax + 1, i); }
+      }
+    } else if (dir === 1) {
+      if (h[i] > h[iMax]) iMax = i;
+      else if (h[iMax] - l[i] >= prog * a) { out.push({ i: iMax, cena: h[iMax], typ: 1, znany: i }); dir = -1; iMin = argminL(iMax + 1, i); }
+    } else {
+      if (l[i] < l[iMin]) iMin = i;
+      else if (h[i] - l[iMin] >= prog * a) { out.push({ i: iMin, cena: l[iMin], typ: -1, znany: i }); dir = 1; iMax = argmaxH(iMin + 1, i); }
+    }
+    provI[i] = dir === 1 ? iMax : dir === -1 ? iMin : -1;
+    provTyp[i] = dir;
+  }
+  return out;
+}
+// Reguły impulsu (q: 6 punktów zygzaka = pełny, 5 = fale 1–4). Zwraca kierunek (1/−1) albo 0.
+// Lustro: dla spadków liczymy na −cena, więc reguły są te same.
+// Pełny: fala 2 nie poniżej początku 1, fala 3 za końcem 1, fala 4 nie na terytorium 1, fala 5 za końcem 3,
+// fala 3 nie najkrótsza z 1/3/5. Fale 1–4: te same reguły bez fali 5.
+export function regulyImpulsu(q, pelny) {
+  if (q.length < (pelny ? 6 : 5)) return 0;
+  const kier = q[0].typ === -1 ? 1 : -1, v = q.map(p => kier * p.cena);
+  const w1 = v[1] - v[0], w3 = v[3] - v[2];
+  if (!(w1 > 0) || !(v[2] > v[0]) || !(v[3] > v[1]) || !(v[4] > v[1])) return 0;
+  if (pelny) {
+    const w5 = v[5] - v[4];
+    if (!(v[5] > v[3]) || (w3 < w1 && w3 < w5)) return 0;
+  }
+  return kier;
+}
+// Cel fali 5 (fale 1–4 potwierdzone): [p4 + w1, p4 + 0,618·(p3 − p0)]; gdy fala 3 krótsza od 1, fala 5 musi być
+// krótsza od 3, więc cel = [p4 + 0,618·w3, p4 + w3].
+export function celPiatej(q) {
+  const kier = q[0].typ === -1 ? 1 : -1, v = q.map(p => kier * p.cena);
+  const w1 = v[1] - v[0], w3 = v[3] - v[2];
+  const [a, b] = w3 < w1 ? [v[4] + 0.618 * w3, v[4] + w3] : [v[4] + w1, v[4] + 0.618 * (v[3] - v[0])];
+  const x = kier * a, y = kier * b;
+  return [Math.min(x, y), Math.max(x, y)];
+}
+// Korekta zygzak ABC (q: 4 punkty = pełna, 3 = A i B potwierdzone). Zwraca kierunek ruchu korekty (−1 = w dół) albo 0.
+// B znosi 38,2–88,6% fali A; (pełna) C wychodzi poza koniec A.
+export function regulyKorekty(q, pelna) {
+  if (q.length < (pelna ? 4 : 3)) return 0;
+  const d = q[0].typ === 1 ? -1 : 1;
+  const A = d * (q[1].cena - q[0].cena);
+  if (!(A > 0)) return 0;
+  const ret = -d * (q[2].cena - q[1].cena) / A;
+  if (!(ret >= 0.382 && ret <= 0.886)) return 0;
+  if (pelna && !(d * (q[3].cena - q[1].cena) > 0)) return 0;
+  return d;
+}
+export function celC(q) {                            // C = A albo 1,618·A od końca B
+  const d = q[0].typ === 1 ? -1 : 1, A = Math.abs(q[1].cena - q[0].cena);
+  const x = q[2].cena + d * A, y = q[2].cena + d * 1.618 * A;
+  return [Math.min(x, y), Math.max(x, y)];
+}
+// Stan fal na świecy e (tylko punkty zygzaka znane do e + śledzone ekstremum „w trakcie”).
+// Pierwszeństwo: struktura w trakcie (fala 5 / fala C trwa), potem pełna z najświeższym końcem.
+export function elliott(ctx, e) {
+  const zz = ctx.zz, B = ctx.B;
+  const k = przedOrRowneZnany(zz, e);
+  if (k < 0) return { impuls: null, korekta: null };
+  const pi = zz.provI[e];
+  const X = pi > zz[k].i ? { i: pi, cena: zz.provTyp[e] === 1 ? B.h[pi] : B.l[pi], typ: zz.provTyp[e], wTrakcie: true } : null;
+  const pkt = (p, et) => ({ i: p.i, cena: p.cena, etykieta: et });
+  let impuls = null, korekta = null;
+  if (X && k >= 4) {
+    const q = zz.slice(k - 4, k + 1), kier = regulyImpulsu(q, false);
+    if (kier) impuls = { kier, punkty: [...q.map((p, j) => pkt(p, String(j))), { i: X.i, cena: X.cena, etykieta: '5', wTrakcie: true }],
+      pelny: false, cel5: celPiatej(q), znany: q[4].znany };
+  }
+  for (let m = k; !impuls && m >= Math.max(5, k - 4); m--) {     // pełny impuls widoczny także w trakcie korekty ABC po nim
+    const q = zz.slice(m - 5, m + 1), kier = regulyImpulsu(q, true);
+    if (kier) impuls = { kier, punkty: q.map((p, j) => pkt(p, String(j))), pelny: true, cel5: null, znany: q[5].znany };
+  }
+  if (X && k >= 2) {
+    const q = zz.slice(k - 2, k + 1), kier = regulyKorekty(q, false);
+    if (kier) korekta = { kier, punkty: [pkt(q[0], '0'), pkt(q[1], 'A'), pkt(q[2], 'B'), { i: X.i, cena: X.cena, etykieta: 'C', wTrakcie: true }],
+      pelna: false, celC: celC(q), znany: q[2].znany };
+  }
+  for (let m = k; !korekta && m >= Math.max(3, k - 2); m--) {
+    const q = zz.slice(m - 3, m + 1), kier = regulyKorekty(q, true);
+    if (kier) korekta = { kier, punkty: [pkt(q[0], '0'), pkt(q[1], 'A'), pkt(q[2], 'B'), pkt(q[3], 'C')], pelna: true, celC: celC(q), znany: q[3].znany };
+  }
+  return { impuls, korekta };
+}
+
 // ---------- kontekst i stan na świecy e ----------
 export function kontekst(B, tf) {
   const tfms = TF[tf].ms, A = atr(B), R = rsi(B.c), V = cvd(B), piv = pivoty(B);
@@ -417,6 +564,7 @@ export function kontekst(B, tf) {
     fvg: fvgi(B, A), ob: obs(B, piv), crt: crty(B, tfms, TF[tf].htf, A),
     dywRsi: dywergencje(B, piv, R), dywCvd: dywergencje(B, piv, V),
     agr: agregaty(B), maxH: tablica(B.h, Math.max), minL: tablica(B.l, Math.min),
+    zz: zigzag(B, A), Vp: cvdKontrakty(B),
   };
 }
 function aktywne(lista, e, okno) {                   // elementy znane do e, jeszcze nie zakończone, nie starsze niż okno
@@ -445,6 +593,7 @@ export function stan(ctx, e) {
   return {
     e, fibo: fibo(B, e, A), fvg, ob, crt: crtA[0] || null, crtOstatni: crtOst,
     plyn: plynnosc(ctx, e), dywRsi: swiezaDyw(ctx.dywRsi, e), dywCvd: swiezaDyw(ctx.dywCvd, e),
+    elliott: elliott(ctx, e), przeplyw: przeplyw(B, e),
   };
 }
 export function cechy(ctx, e, st, wyr) {
@@ -478,12 +627,22 @@ export function cechy(ctx, e, st, wyr) {
     const s = Math.sqrt(Math.max(q / 20 - m * m, 0));
     f[11] = s > 0 ? cl((B.v[e] - m) / s, 3) / 3 * Math.sign(c - B.o[e]) : 0;
   }
+  const el = st.elliott;
+  if (el) {
+    let ev = 0;
+    if (el.korekta && el.korekta.pelna && el.korekta.znany >= e - P.dywSwieze) ev -= el.korekta.kier;  // korekta w dół za nami → +1
+    if (el.impuls && !el.impuls.pelny) ev += el.impuls.kier;                                          // fale 1–4 w górę → fala 5 w górę
+    f[12] = Math.sign(ev);
+  }
+  const pr = st.przeplyw;
+  if (pr) { f[13] = pr.spot ?? 0; f[14] = pr.perp ?? 0; f[15] = pr.roznica ?? 0; }
   return f;
 }
 export function werdykt(f, model) {
   if (!model) return null;
   let z = model.w0;
-  for (let i = 0; i < CECHY.length; i++) z += model.w[i] * f[i];
+  const n = Math.min(model.w.length, f.length);       // stary model (12 wag): brakujące wagi = 0
+  for (let i = 0; i < n; i++) z += model.w[i] * f[i];
   return 1 / (1 + Math.exp(-z));
 }
 

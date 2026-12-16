@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa BTC — Laboratorium strategii</title>
-<meta name="description" content="BTC/USDT na żywo: wyrocznia z podobnych układów, Fibonacci (golden pocket, OTE), FVG, order blocki, CRT, płynność, dywergencje i wolumen w jednym werdykcie.">
+<meta name="description" content="BTC/USDT na żywo: wyrocznia z podobnych układów, Fibonacci (golden pocket, OTE), fale Elliotta z korektą ABC, FVG, order blocki, CRT, płynność, dywergencje, przepływ zleceń z wielu giełd i wolumen w jednym werdykcie.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1f2126">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -32,10 +32,20 @@
     <button type="button" data-tf="4h" aria-pressed="false">4h</button>
     <button type="button" data-tf="1d" aria-pressed="false">1D</button>
   </div>
+  <button type="button" class="przycisk" id="b-tasma" aria-pressed="false" aria-controls="tasma">Transakcje</button>
   <div class="stan" id="stan" data-s="laczenie" role="status"><span class="kropka" aria-hidden="true"></span><span id="stan-txt">łączenie…</span></div>
 </header>
 <nav class="warstwy" id="warstwy" aria-label="Warstwy na wykresie"></nav>
 <main class="uklad">
+  <aside class="tasma" id="tasma" aria-label="Transakcje na żywo z wielu giełd" hidden>
+    <div class="t-nag">
+      <h2>Transakcje</h2>
+      <span class="t-min" id="t-min">łączenie…</span>
+    </div>
+    <div class="t-gieldy" id="t-gieldy" aria-label="Stan połączeń z giełdami"></div>
+    <label class="t-prog">Pokazuj <select id="t-prog" aria-label="Najmniejsza transakcja na taśmie"></select></label>
+    <ol class="t-lista" id="t-lista" aria-live="off"></ol>
+  </aside>
   <section class="wykres-box" aria-label="Wykres BTC/USDT z warstwami analizy">
     <div id="wykres"></div>
     <div class="legenda" id="legenda" aria-hidden="true"></div>
@@ -49,6 +59,14 @@
       <h2 id="h-wyrocznia">Wyrocznia</h2>
       <div id="wyrocznia"><p class="notka">Liczę…</p></div>
     </section>
+    <section class="blok" id="b-przeplyw" aria-labelledby="h-przeplyw">
+      <h2 id="h-przeplyw">Przepływ na giełdach</h2>
+      <div id="przeplyw"><p class="notka">Łączę z giełdami…</p></div>
+    </section>
+    <section class="blok" id="b-elliott" aria-labelledby="h-elliott">
+      <h2 id="h-elliott">Fale Elliotta</h2>
+      <div id="elliott"><p class="notka">Liczę…</p></div>
+    </section>
     <section class="blok" id="b-poziomy" aria-labelledby="h-poziomy">
       <h2 id="h-poziomy">Poziomy przy cenie</h2>
       <div id="poziomy"><p class="notka">Liczę…</p></div>
@@ -58,6 +76,7 @@
       <div id="dywergencje"><p class="notka">Liczę…</p></div>
     </section>
     <footer class="stopka">
+      <p>Przepływ zleceń: transakcje i likwidacje na żywo z Binance, Coinbase, Bybit, OKX, Bitfinex i Hyperliquid (jak w aggr.trade), liczone od otwarcia strony.</p>
       <p>Dane na żywo: Binance, para BTC/USDT. Statystyki, wyrocznia i werdykt powstały na świecach z lat 2017–2024 i były sprawdzane na latach 2021–2024. Od teraz każda prognoza jest rozliczana na żywo.</p>
       <p>Wykres: <a href="https://www.tradingview.com/" rel="noopener">TradingView Lightweight Charts™</a>, © TradingView, Inc., licencja Apache 2.0.</p>
     </footer>

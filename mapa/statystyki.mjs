@@ -1,5 +1,5 @@
 // Statystyki Mapy BTC (lata 2017–2024): skuteczność elementów, trafność wyroczni, model werdyktu, biblioteka wzorców dla strony.
-// Użycie: node mapa/statystyki.mjs <katalog z 15m.f64, 1h.f64, 4h.f64, 1d.f64>
+// Użycie: node mapa/statystyki.mjs <katalog z 15m.f64, 1h.f64, 4h.f64, 1d.f64 (+ opcjonalnie perp_<tf>.f64: kontrakty wieczyste Binance)>
 // Wszystko liczy wspólny silnik docs/mapa/silnik.js — ten sam, którego używa strona. Danych od 2025 nie używamy.
 import fs from 'fs';
 import path from 'path';
@@ -27,12 +27,23 @@ const iso = t => new Date(t).toISOString().slice(0, 16) + 'Z';
 const czas0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - czas0) / 1000).toFixed(0)} s]`, ...a);
 
+function czytajF64(plik) {
+  const buf = fs.readFileSync(plik);
+  return S.zPlaskich(new Float64Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
+}
 function wczytaj(tf) {
-  const buf = fs.readFileSync(path.join(KAT, `${tf}.f64`));
-  const f = new Float64Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-  let B = S.zPlaskich(f), n = B.n;
+  let B = czytajF64(path.join(KAT, `${tf}.f64`)), n = B.n;
   while (n > 0 && B.t[n - 1] >= T_KONIEC) n--;
-  return n < B.n ? S.wytnij(B, 0, n) : B;
+  if (n < B.n) B = S.wytnij(B, 0, n);
+  const plikP = path.join(KAT, `perp_${tf}.f64`);
+  B.kontrakty = null;
+  if (fs.existsSync(plikP)) {                                    // kontrakty wieczyste Binance (od 2019-09), wyrównane po czasie
+    S.dolaczKontraktyB(B, czytajF64(plikP));
+    let ile = 0, od = null, doo = null;
+    for (let i = 0; i < B.n; i++) if (Number.isFinite(B.pv[i])) { ile++; if (od == null) od = B.t[i]; doo = B.t[i]; }
+    B.kontrakty = ile ? { swiec: ile, od: iso(od), do: iso(doo) } : null;
+  }
+  return B;
 }
 function pierwszyOd(B, t) { let i = 0; while (i < B.n && B.t[i] < t) i++; return i; }
 
@@ -178,6 +189,71 @@ function elementy(B, ctx, bar, baza) {
     zdarz('pdl', pl.pdl, false); zdarz('pwl', pl.pwl, false); for (const q of pl.eql) zdarz('eql', q.cena, false);
   }
   for (const [k, nazwa] of Object.entries(MAG)) wynik[k] = podsumuj(`${nazwa} (przyciąganie w ${H} świec)`, 'magnes', licM[k]);
+
+  // fale Elliotta i korekta ABC (zdarzenia w chwili potwierdzenia punktu zygzaka — tak jak widzi je strona)
+  const zz = ctx.zz, licPo5 = licznik(), licPoC = licznik(), licC5 = licznik(), licCC = licznik(), licC5z = licznik(), licCCz = licznik();
+  // druga, surowsza baza dla celów fal: zasięg ruchu tuż po KAŻDYM potwierdzonym zwrocie zygzaka w tym samym kierunku
+  // (odsiewa zwykłą kontynuację ruchu po zwrocie, która nie ma nic wspólnego z falami)
+  const zasZw = { up: { train: [], valid: [] }, dn: { train: [], valid: [] } };
+  for (const p of zz) {
+    const e = p.znany;
+    if (e < ROZGRZEWKA || e + H >= B.n || !(A[e] > 0)) continue;
+    const per = okres(B.t[e]);
+    if (p.typ === -1) zasZw.up[per].push((ctx.maxH(e + 1, e + H) - B.c[e]) / A[e]);
+    else zasZw.dn[per].push((B.c[e] - ctx.minL(e + 1, e + H)) / A[e]);
+  }
+  for (const k of ['up', 'dn']) for (const per of ['train', 'valid']) zasZw[k][per] = Float64Array.from(zasZw[k][per]).sort();
+  const magnesCel = (lic, licZ, e, zakres, kier) => {     // czy cena dojdzie do bliższej krawędzi celu w H świec
+    if (e < ROZGRZEWKA || e + H >= B.n) return;
+    const a = A[e];
+    if (!(a > 0)) return;
+    const c = B.c[e], kraw = kier === 1 ? zakres[0] : zakres[1];
+    const d = kier === 1 ? (kraw - c) / a : (c - kraw) / a;
+    if (!(d > 0 && d <= 3)) return;
+    const p = okres(B.t[e]), k = kier === 1 ? 'up' : 'dn';
+    const dotk = kier === 1 ? ctx.maxH(e + 1, e + H) >= kraw : ctx.minL(e + 1, e + H) <= kraw;
+    dodaj(lic, p, dotk ? 1 : 0, przezyje(zasieg[k][p], d));
+    if (zasZw[k][p].length) dodaj(licZ, p, dotk ? 1 : 0, przezyje(zasZw[k][p], d));
+  };
+  const zObiema = (nazwa, lic, licZ) => {                 // „pomaga” tylko, gdy przewaga jest wobec obu baz
+    const w = podsumuj(nazwa, 'magnes', lic), wz = podsumuj(nazwa, 'magnes', licZ);
+    w.baza_po_zwrocie = { train: wz.train, valid: wz.valid, razem: wz.razem, ocena: wz.ocena };
+    if (w.ocena === 'pomaga' && wz.ocena !== 'pomaga') w.ocena = 'bez przewagi';
+    return w;
+  };
+  for (let m = 2; m < zz.length; m++) {
+    const e = zz[m].znany;
+    if (m >= 5) { const q = zz.slice(m - 5, m + 1), k = S.regulyImpulsu(q, true); if (k) odbicie(licPo5, e, -k); }
+    if (m >= 3) { const q = zz.slice(m - 3, m + 1), d = S.regulyKorekty(q, true); if (d) odbicie(licPoC, e, -d); }
+    if (m >= 4) { const q = zz.slice(m - 4, m + 1), k = S.regulyImpulsu(q, false); if (k) magnesCel(licC5, licC5z, e, S.celPiatej(q), k); }
+    { const q = zz.slice(m - 2, m + 1), d = S.regulyKorekty(q, false); if (d) magnesCel(licCC, licCCz, e, S.celC(q), d); }
+  }
+  wynik.elliott_po5 = podsumuj('Po pełnym impulsie 1–5: ruch w drugą stronę', 'odbicie', licPo5);
+  wynik.elliott_cel5 = zObiema(`Cel fali 5 (przyciąganie w ${H} świec)`, licC5, licC5z);
+  wynik.abc_celC = zObiema(`Cel fali C (przyciąganie w ${H} świec)`, licCC, licCCz);
+  wynik.abc_po_C = podsumuj('Po korekcie ABC: powrót trendu', 'odbicie', licPoC);
+
+  // przepływ: spot kupuje mocniej niż kontrakty (i odwrotnie); progi 90./10. percentyl z TRAIN, zdarzenie = wejście w skrajną strefę
+  const roz = new Float64Array(B.n).fill(NaN);
+  for (let e = ROZGRZEWKA; e < B.n; e++) { const r = S.przeplyw(B, e).roznica; if (r != null) roz[e] = r; }
+  const tren = Array.from(roz).filter((r, e) => Number.isFinite(r) && B.t[e] < T_VALID && B.t[e + H] < T_VALID).sort((a, b) => a - b);
+  const licSp = licznik(), licPp = licznik();
+  let progi = null;
+  if (tren.length >= 200) {                              // kontrakty od 2020-01, więc TRAIN to tylko rok 2020 (na 1D ok. 350 świec)
+    const kw = q => tren[Math.min(tren.length - 1, Math.floor(q * tren.length))];
+    progi = { spot_vs_perp: { q90: r4(kw(0.9)), q10: r4(kw(0.1)), n_train: tren.length } };
+    const g = kw(0.9), d = kw(0.1);
+    for (let e = ROZGRZEWKA + 1; e < B.n; e++) {
+      const r = roz[e], r0 = roz[e - 1];
+      if (!Number.isFinite(r)) continue;
+      if (r >= g && !(r0 >= g)) odbicie(licSp, e, 1);
+      if (r <= d && !(r0 <= d)) odbicie(licPp, e, -1);
+    }
+  }
+  wynik.spot_przewaga = podsumuj('Spot kupuje mocniej niż kontrakty', 'odbicie', licSp);
+  wynik.perp_przewaga = podsumuj('Kontrakty kupują mocniej niż spot', 'odbicie', licPp);
+  if (!progi) { wynik.spot_przewaga.uwaga = wynik.perp_przewaga.uwaga = 'Brak historii kontraktów w danych.'; }
+  wynik._progi = progi;
   return wynik;
 }
 
@@ -337,6 +413,8 @@ function main() {
       magnes: `co ${KROK_MAG}. świeca (okna ${H} świec się nie nakładają); baza = dokładne P(dotknięcia) dla tej samej odległości w ATR z wszystkich świec okresu`,
       odbicie: `bariera ±1 ATR od zamknięcia świecy zdarzenia, do ${BARIERA_MAX} świec; baza = to samo na wszystkich świecach okresu`,
       rozgrzewka: ROZGRZEWKA,
+      elliott: `zygzak ${S.P.zzProg}·ATR; zdarzenia w chwili potwierdzenia punktu zygzaka (fale 1–4 → cel fali 5, A i B → cel C, pełny impuls / pełna korekta → odbicie); cele fal mają drugą bazę: zasięg ruchu tuż po każdym zwrocie zygzaka (baza_po_zwrocie), „pomaga” tylko przy przewadze wobec obu`,
+      przeplyw: `nierównowaga zleceń rynkowych z ${S.P.przeplywOkno} świec, spot vs kontrakty wieczyste Binance (archiwum od 2020-01); wcześniej cechy kontraktów = 0, progi z roku 2020`,
       koszt_crt: 'MEXC 0,04% + 0,005% poślizgu na stronę',
     },
     tf: {},
@@ -368,11 +446,12 @@ function main() {
     // elementy
     const bar = bariery(B, ctx.A), baza = bazaBariery(B, bar);
     const el = elementy(B, ctx, bar, baza);
-    log(tf, 'elementy gotowe');
+    const progi = el._progi; delete el._progi;
+    log(tf, 'elementy gotowe', JSON.stringify(Object.fromEntries(['elliott_po5', 'elliott_cel5', 'abc_celC', 'abc_po_C', 'spot_przewaga', 'perp_przewaga'].map(k => [k, [el[k].razem.n, el[k].razem.trafnosc, el[k].razem.baza, el[k].razem.z, el[k].ocena]]))));
     // werdykt
     const wd = ocenWerdykt(B, ctx, tf, tr.lib, exp.lib);
     log(tf, 'werdykt', JSON.stringify({ lambda: wd.wynik.lambda, trafnosc: wd.wynik.trafnosc, niezal: wd.wynik.trafnosc_niezal, auc: wd.wynik.auc, brier: wd.wynik.brier, brier0: wd.wynik.brier_bazowy }));
-    st.tf[tf] = { biblioteka: bib, bariera_baza: { train: r4(baza.train['1']), valid: r4(baza.valid['1']) }, wyrocznia: wyr, werdykt: wd.wynik, elementy: el };
+    st.tf[tf] = { biblioteka: bib, kontrakty: B.kontrakty, progi, bariera_baza: { train: r4(baza.train['1']), valid: r4(baza.valid['1']) }, wyrocznia: wyr, werdykt: wd.wynik, elementy: el };
     model.tf[tf] = { w0: r4(wd.model.w0), w: wd.model.w.map(r4), n: wd.model.n, lambda: wd.model.lambda };
     if (plikW) fs.writeFileSync(plikW, JSON.stringify({ stat: st.tf[tf], model: model.tf[tf] }));
   }

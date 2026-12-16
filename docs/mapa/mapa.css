@@ -134,6 +134,77 @@ button { font: inherit; }
 .stopka { padding: 14px 0 0; font-size: 12.5px; color: var(--tekst-3); }
 .stopka p { margin: 0 0 7px; }
 
+/* przycisk taśmy w pasku */
+.przycisk {
+  appearance: none; border: 1px solid var(--linia); background: transparent; color: var(--tekst-3); cursor: pointer;
+  font-size: 13.5px; padding: 4px 12px; border-radius: 7px;
+}
+.przycisk:hover { color: var(--tekst-2); }
+.przycisk[aria-pressed="true"] { color: var(--tekst); background: var(--studnia); border-color: #4a4f5b; }
+
+/* taśma transakcji (jak lewa kolumna aggr.trade) */
+body.z-tasma .uklad { grid-template-columns: 236px minmax(0, 1fr) 356px; }
+.tasma { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--linia-2); background: #1c1e22; }
+.tasma[hidden] { display: none; }
+.t-nag { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 12px 4px; }
+.t-nag h2 { font-family: var(--serif); font-weight: 600; font-size: 16px; margin: 0; }
+.t-min { font-size: 12px; color: var(--tekst-3); font-variant-numeric: tabular-nums; }
+.t-gieldy { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 12px 6px; }
+.g-st { font-size: 10.5px; line-height: 1; padding: 3px 5px 3px 13px; border-radius: 4px; color: var(--tekst-3); background: var(--studnia); position: relative; }
+.g-st::before { content: ''; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #fbbf24; }
+.g-st[data-s="ok"]::before { background: #4ade80; }
+.g-st[data-s="blad"]::before { background: var(--spadek); }
+.g-st[data-s="wstrzymane"]::before { background: var(--olowek); }
+.t-prog { display: flex; align-items: center; gap: 6px; padding: 0 12px 8px; font-size: 12px; color: var(--tekst-3); }
+.t-prog select { font: inherit; font-size: 12px; color: var(--tekst-2); background: var(--studnia); border: 1px solid var(--linia); border-radius: 5px; padding: 2px 4px; }
+.t-lista {
+  list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: hidden;
+  font-size: 12px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--linia-2);
+}
+.tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; column-gap: 7px; padding: 2px 10px 2px 8px; height: 21px; }
+.tr.k { background: rgba(45, 212, 191, var(--a)); }
+.tr.s { background: rgba(244, 114, 182, var(--a)); }
+.tr .t-c { color: var(--tekst-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tr .t-v { color: var(--tekst); text-align: right; }
+.tr.k .t-v { color: #99f6e4; }
+.tr.s .t-v { color: #fbcfe8; }
+.tr.duza { height: 25px; font-weight: 500; font-size: 12.5px; box-shadow: inset 3px 0 0 currentColor; }
+.tr.duza.k { color: #2dd4bf; background: rgba(45, 212, 191, 0.42); }
+.tr.duza.s { color: #f472b6; background: rgba(244, 114, 182, 0.42); }
+.tr.duza .t-c, .tr.duza .t-v { color: var(--tekst); }
+.tr.lik { background: repeating-linear-gradient(135deg, rgba(251, 191, 36, 0.16) 0 6px, rgba(251, 191, 36, 0.07) 6px 12px); box-shadow: inset 3px 0 0 #fbbf24; }
+.tr.lik .t-c b { font-weight: 500; color: #fde68a; }
+.bdg {
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; font-size: 10.5px; font-weight: 600; line-height: 1;
+  padding: 3px 3px; border-radius: 4px; color: var(--g); background: color-mix(in srgb, var(--g) 16%, transparent); letter-spacing: 0.02em;
+}
+.bdg small { font-size: 8.5px; font-weight: 600; opacity: 0.85; }
+
+/* przepływ na giełdach (boczny panel) */
+.gieldy { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.gieldy li { display: grid; grid-template-columns: 8px 34px minmax(0, 1fr) 72px 82px; align-items: center; column-gap: 7px; }
+.gieldy .kropka { width: 6px; height: 6px; }
+.gieldy li[data-s="ok"] .kropka { background: #4ade80; }
+.gieldy li[data-s="laczenie"] .kropka { background: #fbbf24; }
+.gieldy li[data-s="blad"] .kropka { background: var(--spadek); }
+.g-n { color: var(--tekst-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.g-bar { position: relative; height: 8px; background: linear-gradient(90deg, transparent calc(50% - 0.5px), var(--linia) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.g-bar span { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
+.g-bar .plus { background: rgba(45, 212, 191, 0.8); }
+.g-bar .minus { background: rgba(244, 114, 182, 0.8); }
+.g-v { text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.g-v.plus { color: #99f6e4; }
+.g-v.minus { color: #fbcfe8; }
+.wiersze dd.plus { color: var(--wzrost); }
+.wiersze dd.minus { color: #f472b6; }
+.ell-n { color: var(--tekst) !important; position: relative; padding-left: 14px; }
+.ell-n::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--k); }
+.wiersze.ell { grid-template-columns: auto 1fr; }
+.wiersze.ell dd { text-align: right; color: var(--tekst-2); }
+
+@media (max-width: 1280px) {
+  body.z-tasma .uklad { grid-template-columns: 216px minmax(0, 1fr) 300px; }
+}
 /* telefon i wąskie okna: panel pod wykresem */
 @media (max-width: 900px) {
   body { display: block; height: auto; }
@@ -143,8 +214,11 @@ button { font: inherit; }
   .tfy { margin-left: 0; }
   .stan { min-width: 0; margin-left: auto; }
   .warstwy { padding: 7px 14px; }
-  .uklad { display: block; }
-  .wykres-box { height: 62vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--linia-2); }
+  .uklad, body.z-tasma .uklad { display: flex; flex-direction: column; }
+  .wykres-box { order: 1; height: 62vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--linia-2); }
+  .tasma { order: 2; max-height: 340px; border-right: 0; border-bottom: 1px solid var(--linia-2); }
+  .boczny { order: 3; }
+  .przycisk { padding: 3px 10px; }
   .boczny { overflow: visible; padding: 0 16px 22px; }
 }
 @media (max-width: 420px) {

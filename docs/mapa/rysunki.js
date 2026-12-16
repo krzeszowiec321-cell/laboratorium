@@ -30,6 +30,20 @@ function rozsun(lista, odstep, gora, dol) {          // etykiety jedna pod drug�
   return lista;
 }
 
+// tytuł panelu: zwykły tekst albo lista kawałków [{tekst, kolor}]
+function rysujTytul(ctx, tytul) {
+  const czesci = Array.isArray(tytul) ? tytul : [{ tekst: tytul }];
+  ctx.font = `400 11px ${FONT}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  let w = 0;
+  for (const c of czesci) w += ctx.measureText(c.tekst).width;
+  ctx.fillStyle = 'rgba(31, 33, 38, 0.84)';
+  ctx.fillRect(4, 3, w + 9, 16);
+  let x = 8;
+  for (const c of czesci) { ctx.fillStyle = c.kolor || '#9095a1'; ctx.fillText(c.tekst, x, 11); x += ctx.measureText(c.tekst).width; }
+}
+
 class Widok {
   constructor(w, z, rodzaj) { this.w = w; this.z = z; this.r = new Renderer(w, rodzaj); }
   zOrder() { return this.z; }
@@ -75,6 +89,12 @@ class Renderer {
         } else if (z.ramka === 'lewa') {
           ctx.fillStyle = rgba(z.kolor, 0.85);
           ctx.fillRect(x1, y1, Math.max(2, Math.round(2 * hr)), y2 - y1);
+        } else if (z.ramka === 'przerywana') {
+          ctx.strokeStyle = rgba(z.kolor, 0.85);
+          ctx.lineWidth = Math.max(1, Math.round(vr));
+          kreska(ctx, 2, hr);
+          ctx.strokeRect(x1 + 0.5, y1 + 0.5, x2 - x1 - 1, y2 - y1 - 1);
+          ctx.setLineDash([]);
         }
       }
       // stożek wyroczni: 80% i 50%
@@ -123,6 +143,16 @@ class Renderer {
         ctx.stroke();
       }
       ctx.setLineDash([]);
+      for (const k of g.kola) {
+        const r = k.r * hr;
+        ctx.beginPath();
+        ctx.arc(k.x * hr, k.y * vr, r, 0, 2 * Math.PI);
+        ctx.fillStyle = rgba(k.kolor, k.alfa != null ? k.alfa : 0.28);
+        ctx.fill();
+        ctx.lineWidth = Math.max(1, Math.round(hr));
+        ctx.strokeStyle = rgba(k.kolor, 0.9);
+        ctx.stroke();
+      }
     });
   }
 
@@ -130,15 +160,7 @@ class Renderer {
     target.useMediaCoordinateSpace(({ context: ctx, mediaSize }) => {
       const W = mediaSize.width, H = mediaSize.height;
       ctx.textBaseline = 'middle';
-      if (g.tytul) {
-        ctx.font = `400 11px ${FONT}`;
-        const tw = ctx.measureText(g.tytul).width;
-        ctx.fillStyle = 'rgba(31, 33, 38, 0.82)';
-        ctx.fillRect(4, 3, tw + 9, 16);
-        ctx.fillStyle = '#9095a1';
-        ctx.textAlign = 'left';
-        ctx.fillText(g.tytul, 8, 11);
-      }
+      if (g.tytul) rysujTytul(ctx, g.tytul);
       // napisy przy poziomach (np. współczynniki Fibonacciego), rozsunięte w pionie
       if (g.napisy.length) {
         ctx.font = `400 10.5px ${FONT}`;
@@ -155,6 +177,26 @@ class Renderer {
             ctx.fillStyle = n.kolor;
             ctx.fillText(n.tekst, n.x + (n.wyrown === 'prawo' ? -4 : 4), n.yy - 6);
           }
+        }
+      }
+      // odznaki fal Elliotta: cyfra albo litera w kółku nad szczytem / pod dołkiem
+      if (g.odznaki.length) {
+        ctx.font = `600 11px ${FONT}`;
+        ctx.textAlign = 'center';
+        for (const o of g.odznaki) {
+          const r = 8.5, yy = o.y + (o.poz === 'gora' ? -14 : 14);
+          if (o.x < -r || o.x > W + r || yy < -r || yy > H + r) continue;
+          ctx.beginPath();
+          ctx.arc(o.x, yy, r, 0, 2 * Math.PI);
+          ctx.fillStyle = 'rgba(31, 33, 38, 0.94)';
+          ctx.fill();
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = rgba(o.kolor, o.tymczasowa ? 0.55 : 0.95);
+          if (o.tymczasowa) ctx.setLineDash([2.5, 2]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = o.kolor;
+          ctx.fillText(o.tekst, o.x, yy + 0.5);
         }
       }
       // etykiety przy prawej krawędzi (płynność, golden pocket, CRT…)
@@ -186,7 +228,7 @@ class Renderer {
 export class Warstwa {
   constructor(opcje = {}) {
     this.opcje = opcje;
-    this.dane = { strefy: [], odcinki: [], etykiety: [], napisy: [], stozek: null, profil: null };
+    this.dane = { strefy: [], odcinki: [], etykiety: [], napisy: [], stozek: null, profil: null, kola: [], odznaki: [], tytul: null };
     this._chart = null; this._series = null; this._req = null; this._geo = null;
     this._widoki = [new Widok(this, 'bottom', 'tlo'), new Widok(this, 'normal', 'linie'), new Widok(this, 'top', 'etykiety')];
   }
@@ -218,7 +260,16 @@ export class Warstwa {
   _licz() {
     const s = this._series, d = this.dane;
     const y = p => (p == null ? null : s.priceToCoordinate(p));
-    const g = { strefy: [], odcinki: [], etykiety: [], napisy: [], stozek: null, profil: null, tytul: this.opcje.tytul || null };
+    const g = { strefy: [], odcinki: [], etykiety: [], napisy: [], stozek: null, profil: null, kola: [], odznaki: [], tytul: d.tytul || this.opcje.tytul || null };
+    if (d.kola.length) {
+      const bs = this._chart.timeScale().options().barSpacing || 6;
+      for (const k of d.kola) {
+        const x = this._x(k.t), yy = y(k.cena);
+        if (x == null || yy == null) continue;
+        g.kola.push({ ...k, x: x + ((k.frac == null ? 0.5 : k.frac) - 0.5) * bs, y: yy });
+      }
+    }
+    for (const o of d.odznaki) { const x = this._x(o.t), yy = y(o.cena); if (x != null && yy != null) g.odznaki.push({ ...o, x, y: yy }); }
     for (const z of d.strefy) {
       const x1 = z.t1 == null ? 0 : this._x(z.t1), x2 = z.t2 == null ? null : this._x(z.t2);
       const y1 = y(z.gora), y2 = y(z.dol);
@@ -257,5 +308,51 @@ export class Warstwa {
       g.profil = { kosze };
     }
     return g;
+  }
+}
+
+// Delta na świecę: para słupków (lewy: spot, prawy: kontrakty), każda seria w swojej skali.
+// Prymityw wisi na niewidocznej serii pomocniczej w osobnym panelu.
+class RendererDelty {
+  constructor(p) { this.p = p; }
+  draw(target) {
+    const g = this.p._geo;
+    if (!g) return;
+    target.useBitmapCoordinateSpace(({ context: ctx, horizontalPixelRatio: hr, verticalPixelRatio: vr, bitmapSize }) => {
+      const H = bitmapSize.height, srodek = Math.round(H / 2), wys = H / 2 - Math.round(20 * vr) / 2 - 3 * vr;
+      ctx.fillStyle = 'rgba(144, 149, 161, 0.28)';
+      ctx.fillRect(0, srodek, bitmapSize.width, Math.max(1, Math.round(vr)));
+      const bw = Math.max(1, Math.round(g.bs * 0.36 * hr));
+      for (const q of g.punkty) {
+        const x = Math.round(q.x * hr);
+        for (const [v, max, dx, plus, minus] of [[q.spot, g.maxS, -bw - 1, g.k.spotPlus, g.k.spotMinus], [q.perp, g.maxP, 1, g.k.perpPlus, g.k.perpMinus]]) {
+          if (v == null || !(max > 0)) continue;
+          const h = Math.max(1, Math.round(Math.abs(v) / max * wys));
+          ctx.fillStyle = v >= 0 ? plus : minus;
+          if (v >= 0) ctx.fillRect(x + dx, srodek - h, bw, h); else ctx.fillRect(x + dx, srodek + 1, bw, h);
+        }
+      }
+    });
+    target.useMediaCoordinateSpace(({ context: ctx }) => { if (g.tytul) rysujTytul(ctx, g.tytul); });
+  }
+}
+export class PanelDelty {
+  constructor(kolory) { this.k = kolory; this.dane = { punkty: [], tytul: null }; this._chart = null; this._req = null; this._geo = null; this._w = [{ zOrder: () => 'normal', renderer: () => this._r }]; this._r = new RendererDelty(this); }
+  attached({ chart, requestUpdate }) { this._chart = chart; this._req = requestUpdate; }
+  detached() { this._chart = null; this._req = null; }
+  ustaw(dane) { Object.assign(this.dane, dane); if (this._req) this._req(); }
+  paneViews() { return this._w; }
+  updateAllViews() {
+    if (!this._chart) { this._geo = null; return; }
+    const ts = this._chart.timeScale(), W = ts.width(), bs = ts.options().barSpacing || 6, punkty = [];
+    let maxS = 0, maxP = 0;
+    for (const q of this.dane.punkty) {
+      const x = ts.timeToCoordinate(q.t / 1000);
+      if (x == null || x < -bs || x > W + bs) continue;
+      punkty.push({ x, spot: q.spot, perp: q.perp });
+      if (q.spot != null) maxS = Math.max(maxS, Math.abs(q.spot));
+      if (q.perp != null) maxP = Math.max(maxP, Math.abs(q.perp));
+    }
+    this._geo = { punkty, maxS, maxP, bs, k: this.k, tytul: this.dane.tytul };
   }
 }
