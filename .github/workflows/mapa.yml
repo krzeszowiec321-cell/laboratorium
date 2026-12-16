@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       zadanie:
-        description: "historia | statystyki"
+        description: "historia | statystyki | dxy"
         default: historia
       kontrakty:
         description: "historia: tak = kontrakty wieczyste Binance (od 2019-09)"
@@ -48,6 +48,26 @@ jobs:
         run: |
           gh release view mapa >/dev/null 2>&1 || gh release create mapa --title "Mapa BTC: historia" --notes "Świece BTCUSDT 15m/1h/4h/1d 2017–2024 z wolumenem kupujących (do statystyk mapy)."
           gh release upload mapa historia/* --clobber
+
+  dxy:
+    if: github.event.inputs.zadanie == 'dxy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Indeks dolara 2017–2024 z HistData
+        run: python mapa/dxy.py historia
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Wydanie „mapa”
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload mapa historia/dxy_* --clobber
 
   statystyki:
     if: github.event.inputs.zadanie == 'statystyki'
