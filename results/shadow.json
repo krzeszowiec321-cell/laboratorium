@@ -13,7 +13,7 @@
   "expected_Rtr": 0.263692,
   "trades": [],
   "open": null,
-  "updated": "2026-12-17T02:06:39Z"
+  "updated": "2026-12-17T08:23:15Z"
  },
  {
   "strategy_hash": "4ca2802612d9",
@@ -29,7 +29,7 @@
   "expected_Rtr": 0.224579,
   "trades": [],
   "open": null,
-  "updated": "2026-12-17T02:06:39Z"
+  "updated": "2026-12-17T08:23:15Z"
  },
  {
   "strategy_hash": "821aa95d6f42",
@@ -45,6 +45,6 @@
   "expected_Rtr": 0.225208,
   "trades": [],
   "open": null,
-  "updated": "2026-12-17T02:06:39Z"
+  "updated": "2026-12-17T08:23:16Z"
  }
 ]
