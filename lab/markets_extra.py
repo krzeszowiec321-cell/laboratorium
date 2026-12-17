@@ -19,4 +19,13 @@ EXTRA = {
                    group="energy", day="fx", controls=[], source="dukascopy", histdata="wtiusd", duka="lightcmdusd"),
     "EURGBP": dict(start="2010-01-04", spread=("bp", 1.5), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00005, fin_s=0.00005,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="eurgbp", duka="eurgbp"),
+    # 2026-12-17 rano. Pary krypto-krypto: wynik zależy od tego, która moneta wygrywa, a nie od kierunku całego rynku.
+    # Kurs z Binance spot. W praktyce to dwie pozycje na kontraktach USDT (long jednej, short drugiej), dlatego prowizja jest
+    # podwójna (2 x 0,02%), także przy TP, i podwójny poślizg. Finansowanie obu nóg częściowo się znosi: 0,01% na dobę.
+    # Uwaga c10: silnik podstawia koszt MEXC dla jednej nogi, więc przy parze o kosztach rozstrzyga surowsze c5 (koszty x2).
+    # group="fx", bo to kurs wymiany: przy "crypto" config.py ustawiłby jako kontrolę monety do USDT, czyli inny rodzaj rynku.
+    "ETHBTC": dict(start="2017-09-01", spread=None, comm=0.0004, comm_tp=0.0004, slip=0.0001, fin_l=0.0001, fin_s=0.0001,
+                   group="fx", day="utc", controls=["BNBBTC"], source="binance"),
+    "BNBBTC": dict(start="2017-12-01", spread=None, comm=0.0004, comm_tp=0.0004, slip=0.0002, fin_l=0.0001, fin_s=0.0001,
+                   group="fx", day="utc", controls=["ETHBTC"], source="binance"),
 }

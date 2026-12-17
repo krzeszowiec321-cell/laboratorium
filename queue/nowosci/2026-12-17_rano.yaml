@@ -1,0 +1,74 @@
+# Dział nowości, 17 grudnia 2026 (rano). ETHBTC i BNBBTC czekają na pierwsze pobranie danych (workflow „Dane”).
+# Bez hipotez na CFD i FX: godziny w danych HistData nadal czekają na naprawę (digest 2026-12-16).
+- id: n20261217r_para_przeplyw
+  title: ETH/BTC i BNB/BTC — kapitał przechodzi między monetami przez tygodnie (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog, Nowe kierunki nr 6 (ETH/BTC); CME, https://www.cmegroup.com/articles/2025/relative-value-and-momentum-in-ether-bitcoin-pair.html (opis rynku, bez testu reguł)"
+  priority: 2
+  markets: [ETHBTC, BNBBTC]
+  tfs: [D, 240]
+  side: both
+  entry: {block: donchian_breakout, params: {n: [20, 55, 100]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [3, 5], hold: [0]}
+  notes: >-
+    Mechanizm: inwestorzy przenoszą kapitał między monetami stopniowo, bo fundusze i posiadacze zmieniają skład portfela
+    tygodniami. Tracą ci, którzy od razu grają na powrót starej relacji. Nie jest to kopia: reguła wybicia jest znana
+    z trendu na krypto, ale tu zarabia różnica między monetami. Gdy wszystko rośnie albo spada razem, kurs pary stoi.
+    Ryzyka: ETH/BTC długo stało w miejscu (2021-2022), a po porażce di_cross każde podążanie za ruchem traktujemy ostrożnie.
+
+- id: n20261217r_para_powrot
+  title: ETH/BTC i BNB/BTC — powrót po skrajnym odchyleniu, tylko bez silnego trendu (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog, Nowe kierunki nr 6; tło: https://arxiv.org/pdf/2608.21888 (powrót w krypto do 1 h, na 4 h zanika, przewaga brutto ok. 1,3 bp)"
+  priority: 3
+  markets: [ETHBTC, BNBBTC]
+  tfs: [D, 240]
+  side: both
+  entry: {block: zscore_revert, params: {n: [20, 50], z: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: adx_range, params: {th: [20, 25]}}
+  exit: {sl_atr: [2.5, 4.0], tp_r: [0], trail_atr: [0], hold: [10, 20], signal: {block: channel_mid_exit, params: {n: [20]}}}
+  notes: >-
+    Mechanizm: duże zlecenie w jednej monecie wypycha ją wobec drugiej, choć wspólne czynniki się nie zmieniły. Traci ten,
+    kto musi handlować od razu. Siatka identyczna jak na EUR/GBP, bez dopasowania. Nie jest to kopia: nowy rynek, gra
+    przeciw ruchowi i niezależnie od kierunku krypto. To też para przeciwna do n20261217r_para_przeplyw: obie naraz nie
+    powinny działać. Ryzyka: publikacja mówi, że krótki powrót w krypto jest mniejszy od kosztów i znika na 4 h (dlatego
+    nie gramy 1h), a ten sam pomysł na EUR/GBP odpadł.
+
+- id: n20261217r_para_squeeze_htf
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — przeniesienie bez zmian na ETH/BTC i BNB/BTC 1h
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261216r_wti_squeeze_htf (WTI, obiecująca), a20261215_squeeze_trend_htf (US100) i a20261216_squeeze_htf_us500_ger40 (GER40)
+  priority: 3
+  markets: [ETHBTC, BNBBTC]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Mechanizm: w ciszy zbierają się zlecenia obronne po obu stronach, a po wybiciu tracą ci, którzy muszą zamykać pozycje
+    przeciw ruchowi. Siatka identyczna jak na indeksach i ropie. Mechanizm nie jest nowy, nowy jest rynek: to sprawdzian,
+    czy najlepszy wynik spoza krypto działa na kursie, którego nie ciągnie w górę żadna hossa, a którego dane mają dobre
+    godziny i nie mają luk. Ryzyko: podwójna prowizja przy wąskim stopie na 1h.
+
+- id: n20261217r_alt_dogania_btc
+  title: ETH, XRP, ADA i LINK — moneta, która nie nadążyła za gwałtownym ruchem BTC (1h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Cross-cryptocurrency return predictability (JEDC 2024), https://ideas.repec.org/a/eee/dyncon/v163y2024ics0165188924000551.html"
+  priority: 2
+  markets: [ETHUSDT, XRPUSDT, ADAUSDT, LINKUSDT]
+  tfs: [60]
+  side: both
+  custom: {module: opoznienie_btc, params: {k: [1.5, 2.0, 3.0], q: [0.3, 0.6], hold: [2, 6, 12], sl_atr: [1.5, 3.0]}}
+  notes: >-
+    Mechanizm: nowa informacja trafia najpierw do BTC, a w mniejszych monetach jest wbudowywana z opóźnieniem. Tracą ci,
+    którzy zostawili w nich stare zlecenia. Nie jest to kopia: a20261217_impuls_kontynuacja gra po dużej świecy samej monety,
+    a rel_strength_btc wybiera monety silniejsze od BTC. Tu jest odwrotnie: moneta musi zostać w tyle, a pozycja trwa najwyżej
+    12 godzin. Ryzyka: arbitraż zamyka opóźnienie zwykle w minuty, więc na 1h może nic nie zostać, a moneta bywa w tyle
+    z własnego powodu. Wejście i rynki wybrane bez oglądania wyników.

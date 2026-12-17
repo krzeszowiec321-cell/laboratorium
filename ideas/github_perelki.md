@@ -27,3 +27,5 @@ Status: **do zrobienia** · **wzięty → id hipotezy** · **odrzucony (powód)*
 - **Uczenie ze wzmocnieniem na złocie** ([zero-was-here/tradingbot](https://github.com/zero-was-here/tradingbot), 243★): autor sam pisze o braku wykazanej przewagi (najlepszy DSR w ocenie kroczącej 0,05).
 - **Strategie dzienne na BTC po opłatach** ([btc-strategy-lab](https://github.com/Chshjohnnyhappy119/btc-strategy-lab)): zyskowna 1 z 22.
 - **Cechy z modeli akcji przeniesione na BTC** ([solarkyle/trading-lab](https://github.com/solarkyle/trading-lab)): Sharpe −0,19.
+- **[mr-scrooge-v6](https://github.com/BrockStar3540/mr-scrooge-v6)** (forex, 22★), przejrzany 2026-12-17, **odrzucony**: prawdziwe konto autora straciło ok. 66% od 29.07.2026 mimo 78% zyskownych transakcji (1214). Do tego dokłada do stratnych pozycji, a 1,7 tys. ustawień wybiera po wynikach.
+- **[trade-foundry](https://github.com/rp7o/trade-foundry)** (10★), przejrzany 2026-12-17, **odrzucony (brak reguł)**: to narzędzie do szukania strategii na akcjach z Australii, autor nie publikuje żadnej strategii.
