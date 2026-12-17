@@ -1,0 +1,63 @@
+# Hipotezy agenta porannego, 17 grudnia 2026. Bez rynków CFD/FX: historia HistData czeka na naprawę godzin (digest 2026-12-16).
+- id: a20261217_impuls_kontynuacja
+  title: Krypto — gra z ruchem po gwałtownej świecy z dużym wolumenem (1h)
+  author: agent-analityk
+  source: n20261216w_krypto_kaskada (odrzucona na BTC i ETH); nowy klocek impulse_go
+  priority: 2
+  markets: [XRPUSDT, LINKUSDT, ADAUSDT]
+  tfs: [60]
+  side: both
+  entry: {block: impulse_go, params: {k: [1.5, 2.0, 3.0], v: [2.0, 4.0]}}
+  exit: {sl_atr: [1.5, 3.0], tp_r: [0], trail_atr: [0], hold: [4, 12, 24]}
+  notes: >-
+    Wczorajsza gra przeciw takiej świecy traciła na BTC i ETH w obu okresach (od −0,09 do −0,18 R). Mechanizm odwrotny:
+    duży obrót przy dużym ruchu oznacza napływ informacji i kaskadę zleceń, która trwa jeszcze kilka godzin. Pomysł
+    powstał po obejrzeniu wyników BTC i ETH, dlatego testujemy go na trzech innych monetach, z tym samym
+    czasem trzymania i stopem. Strata odwrotności nie gwarantuje zysku, bo część tej straty to koszty. Wynik poniżej
+    0,05 R oznacza, że gwałtowna świeca nie mówi nic użytecznego w żadną stronę.
+
+- id: a20261217_obv_staly_cel
+  title: Przecięcie OBV na XRP, ADA i BTC 4h — ze stałym celem 3R lub 5R zamiast trailingu
+  author: agent-analityk
+  source: m20261216152743_obv_cross_XRPUSDT_4h i t20261217023031_obv_cross_ADAUSDT_4h (kandydaci)
+  priority: 2
+  markets: [XRPUSDT, ADAUSDT, BTCUSDT]
+  tfs: [240]
+  side: both
+  entry: {block: obv_cross, params: {n: [20, 50]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [3, 5], trail_atr: [0], hold: [0]}
+  notes: >-
+    Próba obalenia. Agent wieczorny pokazał, że wynik na XRP pochodzi głównie z jednej transakcji (+68 R).
+    Stały cel ogranicza zysk z pojedynczej transakcji do 3–5 R, więc jeden rajd nie może już zrobić wyniku.
+    Jeśli sygnał ma powtarzalną przewagę, powinna zostać dodatnia. Jeśli znika, kandydaci OBV to zakład na rzadkie rajdy.
+
+- id: a20261217_obv_kontrola_cena
+  title: Kontrola dla OBV — ta sama średnia liczona z ceny, bez wolumenu, XRP, ADA i BTC 4h
+  author: agent-analityk
+  source: m20261216152743_obv_cross_XRPUSDT_4h i t20261217023031_obv_cross_ADAUSDT_4h (kandydaci)
+  priority: 2
+  markets: [XRPUSDT, ADAUSDT, BTCUSDT]
+  tfs: [240]
+  side: both
+  entry: {block: ma_cross, params: {fast: [1], slow: [20, 50]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3, 5], hold: [0]}
+  notes: >-
+    Grupa kontrolna. EMA(1) to sama cena, więc sygnał to przecięcie ceny z EMA 20 lub 50, przy tej samej siatce wyjść
+    co u kandydatów OBV. Jeśli wynik jest podobny, wolumen nic nie wnosi, a OBV to po prostu kolejny trend na krypto
+    (zob. LEKCJE.md, di_cross). Jeśli kontrola wypada wyraźnie gorzej, wolumen niesie własną informację.
+
+- id: a20261217_keltner_bnb_short
+  title: Wybicie kanału Keltnera na BNB 1h — tylko spadki (short)
+  author: agent-analityk
+  source: m20261217012351_keltner_breakout_BNBUSDT_1h (kandydat, tylko long)
+  priority: 3
+  markets: [BNBUSDT]
+  tfs: [60]
+  side: short
+  entry: {block: keltner_breakout, params: {n: [20, 50], mult: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: ema_stack, params: {f: [20], m: [50], s: [200]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3, 5], hold: [0]}
+  notes: >-
+    Próba obalenia. Nocny kandydat gra tylko na wzrosty, a BNB w latach 2017–2024 mocno urósł. Ta sama siatka i filtr, ale
+    na spadki. Jeśli short traci, wynik longa to w dużej części wzrost monety, a nie przewaga samego wybicia.
