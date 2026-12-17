@@ -6,7 +6,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 1. [wzięty 2026-12-15 → a20261215_ema_pullback_funding] **Filtr fundingu dla trendu BTC.** Wstrzymuje nowe longi, gdy średni funding z ostatnich 3–9 rozliczeń jest wysoki (przegrzanie lewarem). Raport 26.11, plan nr 4 (BIS 2023). Klocek `funding_filter`; potrzebne dane funding (pobiera je workflow „Dane”).
 2. [wzięty 2026-12-15 → a20261215_nr_zloto_sesja] **NR7 na złocie z filtrem sesji.** Wybicia uruchamiane w godzinach Azji i Londynu, bez sesji COMEX. Raport 26.11, plan nr 9. Klocek `session_hours` na 1h.
 3. **Rotacja złoto/BTC z momentum absolutnym, co tydzień.** Raport 26.11 (Quantpedia). Wymaga strategii na dwóch rynkach (`lab/custom`), bo silnik ma jeden rynek na hipotezę. Do zrobienia jako porównanie sygnałów.
-4. **Momentum ostatniego pół godziny na US500/US100.** Tylko przy dużej zmienności. Raport 26.11, plan nr 7. Wymaga interwału 30m albo wejścia o stałej godzinie NY.
+4. [wzięty 2026-12-17 → a20261217p_ostatnie_pol_godziny, a20261217p_polgodziny_kontrola_pory] **Momentum ostatniego pół godziny na US500/US100.** Tylko przy dużej zmienności. Raport 26.11, plan nr 7. Wymaga interwału 30m albo wejścia o stałej godzinie NY.
 5. **Strefa szumu (noise area) na US500/US100, wersja niskoobrotowa.** Raport 26.11, plan nr 10. Wymaga 30m.
 6. **Dryf przed posiedzeniem FOMC.** Raport 26.11, plan nr 11. Wymaga kalendarza FOMC jako danych.
 7. [wzięty 2026-12-15 → a20261215_squeeze_trend_htf] **Wybicie z kompresji zmienności (squeeze) z filtrem trendu wyższego interwału**, na złocie i indeksach 1h/4h.
@@ -14,7 +14,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 
 ## Do zbudowania (agent południowy, od góry)
 1. [zbudowane 2026-12-16 → rel_strength_btc] **Filtr siły względnej wobec BTC.** Long na altcoinie tylko wtedy, gdy jego zwrot z n barów jest większy niż zwrot BTC (short odwrotnie). Klocek ma dostęp do BTC wyrównany po czasie.
-2. **Momentum ostatniego pół godziny na US500 i US100 (30m).** Zwrot od otwarcia sesji do 15:30 NY wyznacza kierunek pozycji na ostatnie 30 minut. Tylko przy dużej zmienności. Raport 26.11, nr 7.
+2. [zbudowane 2026-12-17 → ostatnie_pol_godziny, na razie tylko czas zimowy; cały rok po naprawie godzin] **Momentum ostatniego pół godziny na US500 i US100 (30m).** Zwrot od otwarcia sesji do 15:30 NY wyznacza kierunek pozycji na ostatnie 30 minut. Tylko przy dużej zmienności. Raport 26.11, nr 7.
 3. **Strefa szumu (noise area) na US500 i US100 (30m).** Wejście, gdy cena wyjdzie poza średni zakres ruchu z ostatnich 14 dni o tej samej porze. Wersja niskoobrotowa. Raport 26.11, nr 10.
 4. **Wyjście czasowe do 2,5 h dla wstęg HTS na GER40.** Tak trzymają pozycje uczniowie kanału. GER40 wraca po uzupełnieniu danych.
 5. **Dryf przed posiedzeniem FOMC.** Daty posiedzeń jako plik `lab/custom/fomc_dates.py` (publiczne daty od 2013). Raport 26.11, nr 11.

@@ -1,0 +1,31 @@
+# Hipotezy agenta południowego, 17 grudnia 2026. Indeksy, ale tylko czas zimowy w USA, bo latem godziny w historii HistData
+# są przesunięte (digest 2026-12-16). Zimą są poprawne, więc naprawa danych nie zmieni tych wyników.
+- id: a20261217p_ostatnie_pol_godziny
+  title: US500 i US100 — ostatnie pół godziny giełdy w stronę ruchu dnia (30 min, tylko czas zimowy)
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 2; raport 26.11, nr 7; Gao i in., Market Intraday Momentum (JFE 2018); Baltussen i in., Hedging demand and market intraday momentum (JFE 2021)"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [30]
+  side: both
+  custom: {module: ostatnie_pol_godziny, params: {start: [0, 1], zm: [0, 1.0, 1.5], k: [0, 1.0, 2.0], sl_atr: [1.5, 3.0]}}
+  notes: >-
+    Mechanizm: sprzedawcy opcji i fundusze lewarowane muszą przed zamknięciem dokupić po wzrostach i dosprzedać po
+    spadkach, bez względu na cenę. Efekt powinien być silniejszy w dni o dużej zmienności (zm). Gra w obie strony,
+    więc sama hossa nie powinna zrobić wyniku. Ryzyka: pozycja trwa tylko 30 minut, więc spread waży dużo, a efekt jest
+    znany od 2018 roku. Tylko czas zimowy z powodu błędu godzin w danych, a nie z powodu wyników. Przesunięcie siatki
+    barów w testach pogłębionych da zero transakcji, bo sygnał wymaga baru kończącego się o 15:30.
+
+- id: a20261217p_polgodziny_kontrola_pory
+  title: Kontrola — ta sama gra w stronę ruchu dnia, ale w południe (12:30 i 13:30 NY), US500 i US100
+  author: agent-inzynier
+  source: a20261217p_ostatnie_pol_godziny (test kontrolny)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [30]
+  side: both
+  custom: {module: ostatnie_pol_godziny, params: {koniec: [750, 810], start: [0], zm: [0, 1.0, 1.5], k: [1.0], sl_atr: [3.0]}}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. W południe nikt nie musi dostosowywać pozycji do zamknięcia, więc przewagi być nie
+    powinno. Jeśli kontrola wypadnie podobnie do wersji z 15:30, to mechanizm zamknięcia nie działa, a wynik jest
+    zwykłym trendem śróddziennym. Godziny i siatka ustalone przed obejrzeniem jakichkolwiek wyników.
