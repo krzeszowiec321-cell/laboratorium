@@ -1,0 +1,69 @@
+# Dział nowości, 17 grudnia 2026 (wieczór). Bez nowych rynków: dzienny limit (2) wykorzystany rano.
+- id: n20261217w_para_weekend
+  title: ETH/BTC i BNB/BTC — powrót po dużym ruchu z weekendu (4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog, Nowe kierunki nr 6 (weekend na altach); tło: Trading volume and liquidity provision in cryptocurrency markets, https://www.riksbank.se/globalassets/media/rapporter/working-papers/2022/no.-413-trading-volume-and-liquidity-provision-in-cryptocurreny-markets.pdf"
+  priority: 2
+  markets: [ETHBTC, BNBBTC]
+  tfs: [240]
+  side: both
+  custom: {module: para_weekend, params: {k: [0.25, 0.5, 0.75], cisza: [0, 1], godz: [24, 48, 96], sl_atr: [2.0, 4.0], dzien: [0]}}
+  notes: >-
+    Mechanizm: w weekend handluje mniej dużych graczy, więc zwykłe zlecenie mocniej przesuwa jedną monetę wobec drugiej.
+    Traci ten, kto musi handlować w cichym rynku, a zarabia ten, kto czeka na powrót płynności w poniedziałek. Nie jest to
+    kopia: n20261217r_para_powrot gra na skrajne odchylenie o dowolnej porze, tu liczy się tylko moment powrotu płynności.
+    Nie jest to też dzień tygodnia na BTC ani luka CME, bo kierunek BTC w dużej mierze się znosi. Ryzyka: ta sama para
+    zarabia na podążaniu za ruchem (n20261217r_para_przeplyw), więc gra przeciw może tracić; mało transakcji
+    (progi k dobrane po ich liczbie, bez wyników R). Godziny UTC z Binance są poprawne. Reguły ustalone bez oglądania wyników.
+
+- id: n20261217w_para_weekend_kontrola
+  title: ETH/BTC i BNB/BTC — ta sama gra w środku tygodnia (próba kontrolna, 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261217w_para_weekend
+  priority: 3
+  markets: [ETHBTC, BNBBTC]
+  tfs: [240]
+  side: both
+  custom: {module: para_weekend, params: {k: [0.25, 0.5, 0.75], cisza: [0, 1], godz: [24, 48, 96], sl_atr: [2.0, 4.0], dzien: [3]}}
+  notes: >-
+    Mechanizm: żaden, to próba obalenia. Okno to wtorek i środa, wejście w czwartek o północy UTC, reszta bez zmian. Jeśli
+    wypadnie podobnie jak wersja weekendowa, wyjaśnienie cichym weekendem jest błędne. Nie zgłaszać jako finalisty, nawet
+    gdy wyjdzie dobrze. Nie jest kopią, bo gra o innej porze.
+
+- id: n20261217w_para_po_panice
+  title: ETH/BTC i BNB/BTC — odbicie względem BTC po panice na całym rynku (1h i 4h, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "pomysł własny; tło jak w n20261217w_para_weekend (nagroda za dostarczanie płynności)"
+  priority: 2
+  markets: [ETHBTC, BNBBTC]
+  tfs: [60, 240]
+  side: long
+  custom: {module: para_po_panice, params: {kb: [1.0, 1.5], kp: [0.5, 1.0, 1.5], godz: [24, 72, 120], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: przy spadku całego rynku giełdy przymusowo zamykają pozycje z dźwignią, a w ETH i BNB płynność jest mniejsza
+    niż w BTC, więc spadają za mocno. Traci ten, komu zamknięto pozycję. Nie jest to kopia: n20261216w_krypto_kaskada
+    kupowała samą monetę i zależała od odbicia całego rynku, tu zarabia tylko powrót względem BTC. To sytuacja odwrotna do
+    n20261217r_alt_dogania_btc, gdzie moneta reaguje za słabo. Ryzyka: gra przeciw gwałtownej świecy już u nas traciła, a po
+    panice kapitał potrafi tygodniami uciekać do BTC (2018, 2022). Reguły ustalone bez oglądania wyników.
+
+- id: n20261217w_indeks_maruder
+  title: US100 i US500 — kupno indeksu, który został w tyle za drugim (1D, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "ideas/github_perelki.md nr 3, https://github.com/paappraiser/Quantloopp-Top-stratagies"
+  priority: 3
+  markets: [US100, US500]
+  tfs: [D]
+  side: long
+  custom: {module: indeks_maruder, params: {n: [40, 60, 120], z0: [0.75, 1.0, 1.5], hold: [20, 40], sl_atr: [3.0, 5.0]}}
+  notes: >-
+    Mechanizm: moda na technologię albo ucieczka od niej wypycha jeden indeks wobec drugiego, a potem fundusze przywracają
+    stałe proporcje. Tracą ci, którzy gonili modę. Autor repozytorium podaje Sharpe 1,18 (najlepszy z ponad 550 prób, część
+    wyników unieważnił błąd w kodzie). Nie jest to kopia: dip-buying patrzy na spadek samego indeksu, tu liczy się tylko
+    stosunek dwóch. Uproszczenie: silnik gra jedną nogą, więc wynik zawiera wzrost giełdy, dlatego rozstrzyga porównanie
+    z losowymi wejściami (c9). Letnie przesunięcie godzin dotyczy obu indeksów jednakowo, a pozycja trwa tygodnie.
+    Ryzyko: mało transakcji, dlatego okna są
+    krótsze niż 252 dni autora (wybrane po liczbie transakcji, bez wyników R).

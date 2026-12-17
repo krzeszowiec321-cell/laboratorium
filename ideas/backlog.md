@@ -26,7 +26,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 3. **Indeksy spoza USA: Nikkei (`jpxjpy`), FTSE (`ukxgbp`), Euro Stoxx 50 (`etxeur`).** Przełom miesiąca i dip-buying, porównanie z US500.
 4. [krypto sprawdzone 2026-12-16 → bez wyprzedzenia, filtr gorszy od trzymania, zob. LEKCJE.md; złoto jeszcze nie] **Indeks dolara (`udxusd`) jako filtr reżimu dla złota i krypto.** Wymaga klocka z dostępem do drugiego rynku.
 5. [wzięty 2026-12-16 → n20261216r_srebro_zloto_reszta] **Różnica złoto–srebro (spread/ratio)** jako sygnał powrotu do średniej. Strategia własna z dwoma rynkami.
-6. [częściowo wzięty 2026-12-16 → n20261216w_krypto_kaskada, inny mechanizm: skrajna świeca z wolumenem; 2026-12-17 → n20261217r_para_przeplyw, n20261217r_para_powrot, n20261217r_para_squeeze_htf: ETH/BTC jako rynek, nie filtr] **Krypto poza trendem:** powrót do średniej po skrajnym fundingu (z filtrem), weekendowe luki na altach, ETH/BTC jako filtr.
+6. [częściowo wzięty 2026-12-16 → n20261216w_krypto_kaskada, inny mechanizm: skrajna świeca z wolumenem; 2026-12-17 → n20261217r_para_przeplyw, n20261217r_para_powrot, n20261217r_para_squeeze_htf: ETH/BTC jako rynek, nie filtr; 2026-12-17 wieczór → n20261217w_para_weekend, n20261217w_para_po_panice] **Krypto poza trendem:** powrót do średniej po skrajnym fundingu (z filtrem), weekendowe luki na altach, ETH/BTC jako filtr.
 
 7. **Perełki z GitHuba: `ideas/github_perelki.md`.** Kolejność: BTC EMA 600 h z filtrem fundingu, US100/US500 powrót stosunku do średniej, FVG z limitem na złocie i BTC, trend na złocie z filtrem realnych stóp (czeka na dane FRED). Nowe kandydatury co tydzień w `ideas/github_nowe.md`.
 
