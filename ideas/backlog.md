@@ -22,7 +22,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 
 ## Nowe kierunki (dział nowości, agent-odkrywca)
 1. [częściowo wzięty 2026-12-16 → n20261216r_wti_raport_eia, n20261216r_wti_squeeze_htf; Brent czeka] **Ropa WTI i Brent** (HistData `wtiusd`, `bcousd`). Trend i sezonowość zapasów: środowy raport EIA, okresy wysokiej zmienności.
-2. [częściowo wzięty 2026-12-16 → n20261216r_eurgbp_powrot, inna para: EUR/GBP] **USD/JPY i EUR/USD na 1h i 4h.** Powrót do średniej w sesji azjatyckiej, wybicia w sesji londyńskiej.
+2. [częściowo wzięty 2026-12-16 → n20261216r_eurgbp_powrot, inna para: EUR/GBP; 2026-12-18 → oba rynki dodane, n20261218r_usdjpy_gotobi, n20261218r_usdjpy_po_fixingu, n20261218r_koniec_miesiaca_fx; sesja londyńska czeka] **USD/JPY i EUR/USD na 1h i 4h.** Powrót do średniej w sesji azjatyckiej, wybicia w sesji londyńskiej.
 3. **Indeksy spoza USA: Nikkei (`jpxjpy`), FTSE (`ukxgbp`), Euro Stoxx 50 (`etxeur`).** Przełom miesiąca i dip-buying, porównanie z US500.
 4. [krypto sprawdzone 2026-12-16 → bez wyprzedzenia, filtr gorszy od trzymania, zob. LEKCJE.md; złoto jeszcze nie] **Indeks dolara (`udxusd`) jako filtr reżimu dla złota i krypto.** Wymaga klocka z dostępem do drugiego rynku.
 5. [wzięty 2026-12-16 → n20261216r_srebro_zloto_reszta] **Różnica złoto–srebro (spread/ratio)** jako sygnał powrotu do średniej. Strategia własna z dwoma rynkami.
