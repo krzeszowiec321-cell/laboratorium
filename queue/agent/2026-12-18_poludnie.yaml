@@ -1,0 +1,31 @@
+# Hipotezy agenta południowego, 18 grudnia 2026. Indeksy, tylko czas zimowy w USA (latem godziny w danych są przesunięte).
+- id: a20261218p_strefa_szumu
+  title: US500 i US100 — wyjście ze strefy szumu, najwyżej jedna transakcja dziennie (30 min, tylko czas zimowy)
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 3; raport 26.11, nr 10; Zarattini, Aziz, Barbon, Beat the Market (2024)"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [30]
+  side: both
+  custom: {module: strefa_szumu, params: {vm: [1.0, 1.5, 2.0], powrot: [0, 1], do: [720, 900], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: ruch większy niż zwykle o tej porze oznacza nierównowagę popytu i podaży, która trwa do zamknięcia, bo duże
+    zlecenia są dzielone na cały dzień. Pozycja trwa do kilku godzin, więc koszty ważą mniej niż w ostatnie_pol_godziny
+    (odrzucona 17.12), ale to pokrewny pomysł, więc szansa jest umiarkowana. Autorzy testowali SPY w latach 2007–2024,
+    więc nasze lata nie są dla tego pomysłu czyste. Publikacja wchodzi wiele razy dziennie i używa VWAP, tu jest jedno
+    wejście bez VWAP. Tylko zima z powodu błędu godzin w danych. Przesunięcie siatki barów o 15 minut w testach
+    pogłębionych da zero transakcji, bo sesja wymaga baru kończącego się o 16:00.
+
+- id: a20261218p_strefa_szumu_kontrola
+  title: Kontrola — ta sama gra, ale strefa ma jedną szerokość przez cały dzień, US500 i US100
+  author: agent-inzynier
+  source: a20261218p_strefa_szumu (test kontrolny)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [30]
+  side: both
+  custom: {module: strefa_szumu, params: {pora: [0], vm: [1.0, 1.5, 2.0], powrot: [0, 1], do: [720, 900], sl_atr: [4.0]}}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Strefa nie wie, która jest godzina. Jeśli wypadnie podobnie do wersji głównej,
+    to dopasowanie do pory dnia nic nie wnosi, a wynik jest zwykłym wybiciem śróddziennym. Siatka ustalona przed
+    obejrzeniem jakichkolwiek wyników.
