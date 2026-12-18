@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-17T23:50:29Z",
- "next_cycle": "2026-12-18T00:17:00Z",
+ "updated": "2026-12-18T01:23:36Z",
+ "next_cycle": "2026-12-18T02:17:00Z",
  "last_cycle": {
-  "finished": "2026-12-17T23:50:29Z",
+  "finished": "2026-12-18T01:23:36Z",
   "hypotheses": 12,
   "budget_min": 10.0
  },
  "counters": {
-  "hypotheses": 736,
-  "runs": 810,
-  "configs": 55747,
+  "hypotheses": 748,
+  "runs": 822,
+  "configs": 56691,
   "queue": 0,
   "candidates": 54,
   "strong": 4,
-  "promising": 220,
+  "promising": 222,
   "verdicts": {
-   "odrzucona": 318,
-   "obiecująca": 220,
-   "słaba": 216,
+   "odrzucona": 324,
+   "obiecująca": 222,
+   "słaba": 220,
    "mocny kandydat": 4,
    "kandydat": 50,
    "błąd": 2
