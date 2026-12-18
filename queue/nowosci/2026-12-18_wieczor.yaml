@@ -1,0 +1,83 @@
+# Dział nowości, 18 grudnia 2026 (wieczór). Bez nowych rynków: dzienny limit (2) wykorzystany rano.
+# Reguły i godziny wzięte z publikacji, ustalone bez oglądania wyników.
+- id: n20261218w_eurusd_dzien_europy
+  title: EUR/USD — euro słabnie w godzinach pracy Europy (30 min, tylko short, czas zimowy)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Breedon, Ranaldo, Intraday patterns in FX returns and order flow, https://www.snb.ch/en/publications/research/working-papers/2011/working_paper_2011_04"
+  priority: 2
+  markets: [EURUSD]
+  tfs: [30]
+  side: short
+  custom: {module: godziny_lokalne, params: {faza: [0], start: [420, 480, 540], koniec: [720, 780], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: europejskie instytucje w godzinach swojej pracy kupują netto waluty obce, czyli sprzedają euro. Płacą za to,
+    że handlują wtedy, gdy im wygodnie. Wstępna wersja pracy podaje dla shorta 7:00-13:00 GMT Sharpe 1,3 po spreadzie
+    (1997-2007). Nie jest to kopia: gotobi gra dni rozliczeń w Japonii, fixing EUR/GBP gra powrót po 16:00, tu kierunek
+    wynika ze stałej pory i nie zależy od ceny ani trendu. Ryzyka: spread u autorów był hurtowy, a ruch to kilka punktów
+    bazowych; dane autorów kończą się przed naszymi, więc efekt mógł zaniknąć. Tylko zima z powodu przesuniętych godzin.
+    Test przesunięcia barów może pokazać zero transakcji.
+
+- id: n20261218w_eurusd_dzien_usa
+  title: EUR/USD — euro rośnie w godzinach pracy Stanów (30 min, tylko long, czas zimowy)
+  author: agent-odkrywca
+  track: nowosci
+  source: "druga część pracy Breedon, Ranaldo (SNB WP 2011-04)"
+  priority: 2
+  markets: [EURUSD]
+  tfs: [30]
+  side: long
+  custom: {module: godziny_lokalne, params: {faza: [1], start: [780, 840, 900], koniec: [1200, 1260], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: po południu handlują głównie Stany, a amerykańskie instytucje kupują waluty obce i sprzedają dolara.
+    Wstępna wersja pracy podaje dla longa 13:00-21:00 GMT Sharpe 0,9 po spreadzie. Nie jest to kopia, bo to przeciwna
+    strona i inna pora niż n20261218w_eurusd_dzien_europy; oba wyniki razem mówią więcej niż jeden. Ryzyka: koszty jak
+    wyżej, a od lutego do lipca 2023 brakuje w danych wielu świec od 11:00 UTC, więc ten rok będzie niepełny.
+
+- id: n20261218w_eurgbp_dzien_kontrola
+  title: EUR/GBP — ta sama gra, gdy obie waluty są u siebie (próba kontrolna, 30 min, tylko short)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261218w_eurusd_dzien_europy
+  priority: 3
+  markets: [EURGBP]
+  tfs: [30]
+  side: short
+  custom: {module: godziny_lokalne, params: {faza: [0], start: [420, 480, 540], koniec: [720, 780], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: żaden, to próba obalenia. Londyn i strefa euro pracują w tych samych godzinach, więc presje powinny się
+    znosić. Jeśli wypadnie podobnie jak EUR/USD, wyjaśnienie godzinami pracy jest błędne. Nie zgłaszać jako finalisty,
+    nawet gdy wyjdzie dobrze. Nie jest kopią fixingu EUR/GBP: inna pora, a kierunek stały.
+
+- id: n20261218w_indeks_rebalans
+  title: US500 i US100 — koniec miesiąca przeciw ruchowi miesiąca (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Harvey, Mazzoleni, Melone, The Unintended Consequences of Rebalancing, https://www.nber.org/papers/w33554"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [D]
+  side: both
+  custom: {module: rebalans_indeks, params: {w: [3, 4, 5], k: [0.0, 0.5, 1.0], sl_atr: [1.5, 3.0], przes: [0]}}
+  notes: >-
+    Mechanizm: po miesiącu wzrostów fundusze ze stałymi proporcjami mają za dużo akcji i pod koniec miesiąca muszą je
+    sprzedać, po spadkach dokupić. Autorzy szacują ten koszt na ok. 16 mld USD rocznie, a efekt na ok. 17 punktów bazowych
+    następnego dnia (1997-2023). Nie jest to kopia: przełom miesiąca gra tylko wzrosty i wchodzi w nowy miesiąc, a tu
+    częściej jest short i wychodzimy przed końcem miesiąca. Wersja walutowa (n20261218r_koniec_miesiaca_fx) odpadła, co
+    obniża szanse. Uproszczenie: brak obligacji, więc patrzymy tylko na akcje. Ryzyka: najwyżej 12 transakcji rocznie,
+    przewaga mniejsza niż typowy dzienny ruch, a okres autorów pokrywa się z naszym.
+
+- id: n20261218w_indeks_srodek_miesiaca_kontrola
+  title: US500 i US100 — ta sama gra w środku miesiąca (próba kontrolna, 1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261218w_indeks_rebalans
+  priority: 3
+  markets: [US500, US100]
+  tfs: [D]
+  side: both
+  custom: {module: rebalans_indeks, params: {w: [3, 4, 5], k: [0.0, 0.5, 1.0], sl_atr: [1.5, 3.0], przes: [10]}}
+  notes: >-
+    Mechanizm: żaden, to próba obalenia. Okno jest o 10 dni roboczych wcześniej, gdy fundusze nie muszą nic sprzedawać.
+    Jeśli wypadnie podobnie, zarabia zwykły powrót indeksu po ruchu, a nie koniec miesiąca. Nie zgłaszać jako finalisty,
+    nawet gdy wyjdzie dobrze. Nie jest kopią, bo gra w innym terminie.

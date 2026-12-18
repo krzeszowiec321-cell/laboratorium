@@ -32,5 +32,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 
 8. **Czeka na naprawę godzin w danych HistData (digest 2026-12-16, wieczór).** Do tego czasu nie dodawać na CFD i FX hipotez zależnych od godziny w czasie letnim USA. Po naprawie: raport EIA na WTI jeszcze raz (nowe id), fixing EUR/GBP na cały rok, fixing złota o 15:00 w Londynie, powrót po luce otwarcia na US500 i US100.
 
+9. [wzięty 2026-12-18 wieczór → n20261218w_eurusd_dzien_europy, n20261218w_eurusd_dzien_usa, n20261218w_indeks_rebalans] **Przepływy instytucji o znanej porze:** waluta słabnie w godzinach pracy własnego kraju (Breedon, Ranaldo) oraz przywracanie proporcji akcji i obligacji na koniec miesiąca (NBER 33554). Cały rok na EUR/USD dopiero po naprawie godzin.
+
 ## Nie testujemy (dowody zerowe lub ujemne, z naszych badań i raportu 26.11)
 Ehlers i egzotyczne wskaźniki, Heikin-Ashi/Renko, ICT/SMC/FVG, Elliott, Fibonacci jako sygnał, Wyckoff, skrypty ML z TradingView, dzień tygodnia i miesiąca na BTC, halving, okrągłe liczby, kontrariański funding 1h–1D, luki CME, nocny dryf indeksów, sezonowość złota, realne stopy dla złota. Także rodziny już odrzucone wcześniej: STRB (wybicie zakresu sesji), TP1 50% + BE na BTC 5m, Auto Trend Lines / Chart Pattern Blueprint na sztywnym SL/TP, RSIM, WaveTrend, MCE, DTR, VWAP, MMZX.
