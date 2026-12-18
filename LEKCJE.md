@@ -30,3 +30,10 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
 - 2021–2024 (ok. 410–430 transakcji): wyniki wokół zera, od −0,11 do +0,16 R, żaden z t > 1,3.
 - 120 wariantów (świeca 5/10/15, poziom knot/korpus, tylko 2. świeca albo do 10:00, SL za 1. świecą albo za świecą sygnału, 5 wyjść): dodatni w obu okresach tylko 1, istotnie dodatni w obu — 0. Koszt to ok. 0,08 R na transakcję przy 5m (mediana ryzyka 25 pkt), a przed kosztami wynik jest blisko zera.
 - Wniosek: w tej formie brak przewagi. Zgodne z ORB na złocie z GitHuba i z ujemnym CRT. Ewentualne filtry (luka na otwarciu, reżim zmienności, dzień tygodnia) tylko przez pełny protokół, bo łatwo o dopasowanie do historii.
+
+## 2026-12-19 — ropa WTI: wybicie pierwszej świecy (pomysł użytkownika, ta sama reguła co DAX)
+- Wariant 1: pierwsza świeca o 17:00 czasu polskiego, wyjście najpóźniej o 20:00. Wariant 2: otwarcie NYMEX o 9:00 w Nowym Jorku (15:00 u nas), wyjście najpóźniej o 14:30 NY. Koszt: spread 0,04 USD i poślizg; w jednej świecy 5m najpierw liczony stop. Dane: 2011–2023 (2024 jeszcze niepobrany).
+- 17:00–20:00: wszystkie 120 wariantów ujemne w obu okresach. Dosłowna reguła 5m: od −0,17 do −0,23 R na transakcję w 2011–2020 (t do −7,6) i ok. −0,2 R w 2021–2023. Na 10m i 15m od −0,07 do −0,15 R.
+- Otwarcie NYMEX: jeszcze gorzej, od −0,11 do −0,34 R, wszystkie 120 wariantów ujemne.
+- Koszt (spread) to 0,20–0,25 R na transakcję przy świecach 5m, bo zakres pierwszej świecy jest mały. Przed kosztami wynik jest bliski zera.
+- Wniosek: brak przewagi. Wybicie pierwszej świecy nie działa ani na DAX, ani na ropie.
