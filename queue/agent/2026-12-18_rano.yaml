@@ -1,0 +1,71 @@
+# Hipotezy agenta porannego, 18 grudnia 2026. Cztery próby obalenia najciekawszych wyników spoza trendu na pojedynczych monetach.
+# Indeksy: bez warunku godziny, bo historia HistData czeka na naprawę godzin (digest 2026-12-16). Granice świec 4h są latem
+# przesunięte o godzinę, więc po naprawie danych te dwa testy trzeba powtórzyć.
+- id: a20261218_objecie_us500
+  title: Świeca objęcia po spadku w spokojnym rynku — przeniesienie bez zmian z US100 na US500 (4h, tylko wzrosty)
+  author: agent-analityk
+  source: m20261218032902_engulfing_US100_4h (obiecująca, odpadła na rynku kontrolnym i c11)
+  priority: 2
+  markets: [US500]
+  tfs: [240]
+  side: long
+  entry: {block: engulfing, params: {r: [1.0, 1.5, 2.0]}}
+  filters:
+    - {block: adx_range, params: {th: [15, 20, 25]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [5, 10, 20]}
+  notes: >-
+    Na US100 ta reguła daje w VALID +0,45 R (t = 3,8), ale na GER40 traci 0,07 R. Mechanizm: w spokojnym rynku kupujący
+    przejmują całą podaż z poprzedniej świecy, a spóźnieni sprzedający muszą odkupić. Jeśli to prawda, musi działać też na
+    US500, bo to w dużej części te same spółki i ci sami gracze. Siatka identyczna, bez dopasowania. Wynik poniżej 0,05 R
+    oznacza, że US100 to raczej szczęśliwy wybór spośród ok. 30 wariantów objęcia. Indeksy są mocno powiązane, więc dobry
+    wynik to tylko słabe potwierdzenie. Wejście longiem zawiera wzrost giełdy, dlatego ważne jest c9.
+
+- id: a20261218_objecie_short
+  title: Świeca objęcia w spokojnym rynku — lustrzana wersja na spadki, US100 i US500 (4h)
+  author: agent-analityk
+  source: m20261218032902_engulfing_US100_4h (obiecująca, tylko long)
+  priority: 2
+  markets: [US100, US500]
+  tfs: [240]
+  side: short
+  entry: {block: engulfing, params: {r: [1.0, 1.5, 2.0]}}
+  filters:
+    - {block: adx_range, params: {th: [15, 20, 25]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [5, 10, 20]}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Losowe wejścia long na US100 z tym samym czasem trzymania dają ok. +0,12 R, więc
+    część wyniku to sama hossa. Short ma hossę przeciw sobie. Jeśli traci mniej niż losowe shorty, świeca niesie informację.
+    Jeśli wypada tak jak losowe, long zawdzięcza wynik głównie wzrostowi indeksu. Nie oceniać po samym znaku wyniku.
+
+- id: a20261218_para_przeplyw_short
+  title: ETH/BTC i BNB/BTC — wybicie tylko w dół, czyli moneta słabnie wobec BTC (4h)
+  author: agent-analityk
+  source: n20261217r_para_przeplyw (obiecująca na obu parach); wersja tylko long to m20261217221917_donchian_breakout_ETHBTC_4h
+  priority: 2
+  markets: [ETHBTC, BNBBTC]
+  tfs: [240]
+  side: short
+  entry: {block: donchian_breakout, params: {n: [20, 55, 100]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [3, 5], hold: [0]}
+  notes: >-
+    Próba obalenia. Na ETH/BTC 67 z 84 R w VALID pochodzi z 2021 roku, gdy ETH i BNB gwałtownie zyskiwały wobec BTC. Jeśli
+    kapitał naprawdę przechodzi między monetami stopniowo, powinno to działać w obie strony, także gdy wraca do BTC
+    (2022-2024). Jeśli short nie zarabia, wynik pary to zakład na jeden rajd altcoinów, a nie trwały mechanizm.
+    Siatka identyczna jak w oryginale.
+
+- id: a20261218_para_squeeze_4h
+  title: BNB/BTC — wybicie ze ściśnięcia na wolniejszym interwale 4h i z szerszym stopem
+  author: agent-analityk
+  source: n20261217r_para_squeeze_htf (kandydat na BNB/BTC 1h, osłabiony przez koszty dwóch pozycji)
+  priority: 3
+  markets: [BNBBTC]
+  tfs: [240]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [2.5, 4.0], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Wersja o mniejszym obrocie. Na 1h podwójna prowizja zabiera połowę wyniku (VALID z +0,17 do +0,08 R). Na 4h ryzyko na
+    transakcję jest większe, więc te same koszty ważą mniej. Rozstrzyga c5 (koszty x2), bo c10 liczy dla par prowizję jednej
+    pozycji i jest za łagodne. Główne ryzyko: mało transakcji, więc możliwy jest brak rozstrzygnięcia.
