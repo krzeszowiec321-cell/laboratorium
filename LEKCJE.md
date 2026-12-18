@@ -23,3 +23,10 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
 - Wyprzedzenia brak. Zmiana DXY w godzinie t nie mówi nic o BTC w t+1..t+3 (korelacje 0,000 do −0,009). Na danych dziennych na 18 kombinacji (1, 5, 20 dni wstecz i do przodu) tylko jedna miała |t| ≈ 2 w 2017–2020 i nie powtórzyła się w 2021–2024.
 - Filtr „BTC long tylko przy słabym dolarze (DXY < SMA50)” był dużo gorszy od trzymania: 2017–2020 +11% wobec +575%, 2021–2024 −13% wobec +224%. W 2021–2024 BTC rósł nawet szybciej przy mocnym dolarze (t = −1,3, nieistotne).
 - Wniosek: DXY nie służy do wybierania kierunku na BTC. Może być tylko tłem, które pokazuje, że rynek reaguje na dane z USA.
+
+## 2026-12-18 — DAX: wybicie pierwszej świecy po otwarciu o 9:00 (pomysł użytkownika)
+- Reguła: świeca 9:00 (5, 10 lub 15 min). Gdy następna zamknie się powyżej jej szczytu (albo poniżej dołka), wejście long (short) na otwarciu kolejnej świecy. SL na drugim końcu pierwszej świecy, TP 1R / 1,5R / 2R / 3R albo wyjście na koniec sesji (17:30). Koszt: spread 1,5 pkt i poślizg. W jednej świecy 5m najpierw liczony stop.
+- 2013-10–2020 (ok. 700–810 transakcji): wszystkie warianty 5m i 10m ujemne, od −0,07 do −0,14 R na transakcję, część z t ≈ −2 do −2,7. Na 15m od −0,07 do +0,05 R, nieistotnie.
+- 2021–2024 (ok. 410–430 transakcji): wyniki wokół zera, od −0,11 do +0,16 R, żaden z t > 1,3.
+- 120 wariantów (świeca 5/10/15, poziom knot/korpus, tylko 2. świeca albo do 10:00, SL za 1. świecą albo za świecą sygnału, 5 wyjść): dodatni w obu okresach tylko 1, istotnie dodatni w obu — 0. Koszt to ok. 0,08 R na transakcję przy 5m (mediana ryzyka 25 pkt), a przed kosztami wynik jest blisko zera.
+- Wniosek: w tej formie brak przewagi. Zgodne z ORB na złocie z GitHuba i z ujemnym CRT. Ewentualne filtry (luka na otwarciu, reżim zmienności, dzień tygodnia) tylko przez pełny protokół, bo łatwo o dopasowanie do historii.
