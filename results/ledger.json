@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 77395,
- "runs": 1142,
- "hypotheses": 1060,
+ "configs": 78575,
+ "runs": 1154,
+ "hypotheses": 1072,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -9626,6 +9626,114 @@
    "best_verdict": "słaba",
    "title": "Nowość — Wariant: engulfing + trend_sma na US100 1D (wyjście: cel) — strona both",
    "author": "generator"
+  },
+  "t20261219051851_keltner_breakout_XAUUSD_1h": {
+   "at": "2026-12-19T05:18:56Z",
+   "runs": [
+    "t20261219051851_keltner_breakout_XAUUSD_1h|XAUUSD|1h"
+   ],
+   "best_verdict": "słaba",
+   "title": "Transfer: keltner_breakout + range_compression na BNBUSDT 1h (wyjście: trend) → XAUUSD",
+   "author": "generator"
+  },
+  "g20261219051857_impulse_go_XRPUSDT_1D": {
+   "at": "2026-12-19T05:19:00Z",
+   "runs": [
+    "g20261219051857_impulse_go_XRPUSDT_1D|XRPUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "impulse_go + er_trend na XRPUSDT 1D (wyjście: mieszane)",
+   "author": "generator"
+  },
+  "m20261219051900_bb_breakout_LINKUSDT_4h": {
+   "at": "2026-12-19T05:19:09Z",
+   "runs": [
+    "m20261219051900_bb_breakout_LINKUSDT_4h|LINKUSDT|4h"
+   ],
+   "best_verdict": "kandydat",
+   "title": "Wariant: bb_breakout na LINKUSDT 4h (wyjście: cel) — wyjście mieszane",
+   "author": "generator"
+  },
+  "g20261219051909_bb_revert_BNBUSDT_1D": {
+   "at": "2026-12-19T05:19:11Z",
+   "runs": [
+    "g20261219051909_bb_revert_BNBUSDT_1D|BNBUSDT|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "bb_revert + adx_range na BNBUSDT 1D (wyjście: mieszane)",
+   "author": "generator"
+  },
+  "g20261219051911_nr_breakout_ADAUSDT_1D": {
+   "at": "2026-12-19T05:19:12Z",
+   "runs": [
+    "g20261219051911_nr_breakout_ADAUSDT_1D|ADAUSDT|1D"
+   ],
+   "best_verdict": "słaba",
+   "title": "nr_breakout na ADAUSDT 1D (wyjście: trend)",
+   "author": "generator"
+  },
+  "t20261219051913_atr_breakout_LINKUSDT_4h": {
+   "at": "2026-12-19T05:19:14Z",
+   "runs": [
+    "t20261219051913_atr_breakout_LINKUSDT_4h|LINKUSDT|4h"
+   ],
+   "best_verdict": "słaba",
+   "title": "Transfer: atr_breakout na XRPUSDT 4h (wyjście: trend) → LINKUSDT",
+   "author": "generator"
+  },
+  "g20261219051914_kama_cross_XRPUSDT_4h": {
+   "at": "2026-12-19T05:19:16Z",
+   "runs": [
+    "g20261219051914_kama_cross_XRPUSDT_4h|XRPUSDT|4h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "kama_cross + near_high na XRPUSDT 4h (wyjście: trend)",
+   "author": "generator"
+  },
+  "g20261219051916_rsi_revert_ETHUSDT_1h": {
+   "at": "2026-12-19T05:19:19Z",
+   "runs": [
+    "g20261219051916_rsi_revert_ETHUSDT_1h|ETHUSDT|1h"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "rsi_revert na ETHUSDT 1h (wyjście: mieszane)",
+   "author": "generator"
+  },
+  "m20261219051919_squeeze_release_BNBBTC_1h": {
+   "at": "2026-12-19T05:19:22Z",
+   "runs": [
+    "m20261219051919_squeeze_release_BNBBTC_1h|BNBBTC|1h"
+   ],
+   "best_verdict": "kandydat",
+   "title": "Nowość — Wariant: Wybicie ze ściśnięcia zgodnie z trendem 4h — strona long",
+   "author": "generator"
+  },
+  "n20261219051923_stoch_cross_US500_1D": {
+   "at": "2026-12-19T05:19:24Z",
+   "runs": [
+    "n20261219051923_stoch_cross_US500_1D|US500|1D"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "Nowość: stoch_cross na US500 1D (wyjście: czas)",
+   "author": "generator"
+  },
+  "m20261219051925_engulfing_US100_4h": {
+   "at": "2026-12-19T05:19:27Z",
+   "runs": [
+    "m20261219051925_engulfing_US100_4h|US100|4h"
+   ],
+   "best_verdict": "słaba",
+   "title": "Nowość — Wariant: engulfing + trend_sma na US100 1D (wyjście: cel) — filtr dd_from_high",
+   "author": "generator"
+  },
+  "m20261219051928_donchian_breakout_BNBBTC_4h": {
+   "at": "2026-12-19T05:19:29Z",
+   "runs": [
+    "m20261219051928_donchian_breakout_BNBBTC_4h|BNBBTC|4h"
+   ],
+   "best_verdict": "obiecująca",
+   "title": "Nowość — Wariant: ETH/BTC i BNB/BTC — interwał 4h",
+   "author": "generator"
   }
  },
  "struct_hashes": {
@@ -10770,7 +10878,19 @@
   "bc91c5e8f8e4": "m20261219042506_pivot_breakout_XAUUSD_4h|XAUUSD|4h",
   "6edfa4f4e95a": "m20261219042508_vol_breakout_XAUUSD_4h|XAUUSD|4h",
   "fdb32e142364": "m20261219042514_engulfing_US100_4h|US100|4h",
-  "b4ff23d2c1ae": "m20261219042516_engulfing_US100_4h|US100|4h"
+  "b4ff23d2c1ae": "m20261219042516_engulfing_US100_4h|US100|4h",
+  "26c214f157af": "t20261219051851_keltner_breakout_XAUUSD_1h|XAUUSD|1h",
+  "f893977fd0e7": "g20261219051857_impulse_go_XRPUSDT_1D|XRPUSDT|1D",
+  "7c0b7a824f47": "m20261219051900_bb_breakout_LINKUSDT_4h|LINKUSDT|4h",
+  "818473518b88": "g20261219051909_bb_revert_BNBUSDT_1D|BNBUSDT|1D",
+  "a40bf9948321": "g20261219051911_nr_breakout_ADAUSDT_1D|ADAUSDT|1D",
+  "fc84ebae435e": "t20261219051913_atr_breakout_LINKUSDT_4h|LINKUSDT|4h",
+  "75b44fb1553f": "g20261219051914_kama_cross_XRPUSDT_4h|XRPUSDT|4h",
+  "ff7df4abba64": "g20261219051916_rsi_revert_ETHUSDT_1h|ETHUSDT|1h",
+  "5368d41e0852": "m20261219051919_squeeze_release_BNBBTC_1h|BNBBTC|1h",
+  "ed2e14869134": "n20261219051923_stoch_cross_US500_1D|US500|1D",
+  "51c32efa6969": "m20261219051925_engulfing_US100_4h|US100|4h",
+  "39a74154b38d": "m20261219051928_donchian_breakout_BNBBTC_4h|BNBBTC|4h"
  },
  "srs": [
   0.030517,
@@ -11910,7 +12030,19 @@
   0.021433,
   0.024739,
   0.037701,
-  0.016781
+  0.016781,
+  0.030589,
+  0.041423,
+  0.06118,
+  0.013112,
+  0.025046,
+  0.0343,
+  0.029998,
+  -0.004099,
+  0.051362,
+  -0.022457,
+  0.043873,
+  0.047475
  ],
  "by_block": {
   "donchian_ens9": {
@@ -11930,10 +12062,10 @@
    }
   },
   "donchian_breakout": {
-   "runs": 69,
+   "runs": 70,
    "best_score": 5.250778,
    "verdicts": {
-    "obiecująca": 29,
+    "obiecująca": 30,
     "odrzucona": 12,
     "słaba": 13,
     "kandydat": 15
@@ -11974,11 +12106,11 @@
    }
   },
   "stoch_cross": {
-   "runs": 17,
+   "runs": 18,
    "best_score": 0.908458,
    "verdicts": {
     "słaba": 3,
-    "odrzucona": 14
+    "odrzucona": 15
    }
   },
   "ema_pullback": {
@@ -12016,10 +12148,10 @@
    }
   },
   "nr_breakout": {
-   "runs": 16,
+   "runs": 17,
    "best_score": 2.133398,
    "verdicts": {
-    "słaba": 6,
+    "słaba": 7,
     "odrzucona": 4,
     "obiecująca": 6
    }
@@ -12042,10 +12174,10 @@
    }
   },
   "rsi_revert": {
-   "runs": 11,
+   "runs": 12,
    "best_score": 0.405089,
    "verdicts": {
-    "odrzucona": 10,
+    "odrzucona": 11,
     "słaba": 1
    }
   },
@@ -12078,12 +12210,12 @@
    }
   },
   "engulfing": {
-   "runs": 73,
+   "runs": 74,
    "best_score": 1.415405,
    "verdicts": {
     "odrzucona": 34,
     "obiecująca": 10,
-    "słaba": 29
+    "słaba": 30
    }
   },
   "ma_cross": {
@@ -12123,20 +12255,20 @@
    }
   },
   "squeeze_release": {
-   "runs": 56,
+   "runs": 57,
    "best_score": 5.371333,
    "verdicts": {
     "odrzucona": 13,
     "obiecująca": 18,
     "słaba": 20,
-    "kandydat": 5
+    "kandydat": 6
    }
   },
   "bb_revert": {
-   "runs": 9,
+   "runs": 10,
    "best_score": 0.238014,
    "verdicts": {
-    "odrzucona": 8,
+    "odrzucona": 9,
     "słaba": 1
    }
   },
@@ -12178,12 +12310,12 @@
    }
   },
   "atr_breakout": {
-   "runs": 48,
+   "runs": 49,
    "best_score": 5.874684,
    "verdicts": {
     "obiecująca": 22,
     "kandydat": 9,
-    "słaba": 11,
+    "słaba": 12,
     "odrzucona": 6
    }
   },
@@ -12216,13 +12348,13 @@
    }
   },
   "keltner_breakout": {
-   "runs": 20,
+   "runs": 21,
    "best_score": 4.750175,
    "verdicts": {
     "odrzucona": 4,
     "obiecująca": 9,
     "kandydat": 3,
-    "słaba": 4
+    "słaba": 5
    }
   },
   "mfi_revert": {
@@ -12242,11 +12374,11 @@
    }
   },
   "kama_cross": {
-   "runs": 15,
+   "runs": 16,
    "best_score": 3.780469,
    "verdicts": {
     "odrzucona": 12,
-    "obiecująca": 2,
+    "obiecująca": 3,
     "słaba": 1
    }
   },
@@ -12279,10 +12411,10 @@
    }
   },
   "bb_breakout": {
-   "runs": 14,
+   "runs": 15,
    "best_score": 3.727556,
    "verdicts": {
-    "kandydat": 6,
+    "kandydat": 7,
     "obiecująca": 3,
     "słaba": 5
    }
@@ -12316,10 +12448,10 @@
    }
   },
   "impulse_go": {
-   "runs": 11,
+   "runs": 12,
    "best_score": 3.467437,
    "verdicts": {
-    "odrzucona": 4,
+    "odrzucona": 5,
     "obiecująca": 7
    }
   },
@@ -12408,40 +12540,40 @@
    "configs": 8176
   },
   "ETHUSDT": {
-   "runs": 114,
-   "configs": 8230
+   "runs": 115,
+   "configs": 8365
   },
   "SOLUSDT": {
    "runs": 3,
    "configs": 81
   },
   "XAUUSD": {
-   "runs": 184,
-   "configs": 15094
+   "runs": 185,
+   "configs": 15202
   },
   "US500": {
-   "runs": 139,
-   "configs": 11537
+   "runs": 140,
+   "configs": 11573
   },
   "US100": {
-   "runs": 144,
-   "configs": 11058
+   "runs": 145,
+   "configs": 11166
   },
   "BNBUSDT": {
-   "runs": 85,
-   "configs": 5101
+   "runs": 86,
+   "configs": 5301
   },
   "XRPUSDT": {
-   "runs": 74,
-   "configs": 4303
+   "runs": 76,
+   "configs": 4575
   },
   "ADAUSDT": {
-   "runs": 66,
-   "configs": 3627
+   "runs": 67,
+   "configs": 3645
   },
   "LINKUSDT": {
-   "runs": 60,
-   "configs": 4202
+   "runs": 62,
+   "configs": 4340
   },
   "DOGEUSDT": {
    "runs": 57,
@@ -12480,8 +12612,8 @@
    "configs": 636
   },
   "BNBBTC": {
-   "runs": 24,
-   "configs": 868
+   "runs": 26,
+   "configs": 1033
   },
   "USDJPY": {
    "runs": 5,
@@ -12626,7 +12758,9 @@
   "m20261217122251_ichimoku_cloud_ETHUSDT_4h|ETHUSDT|4h": 1,
   "m20261218090658_donchian_breakout_BNBUSDT_1h|BNBUSDT|1h": 1,
   "m20261218190838_ema_pullback_BTCUSDT_4h|BTCUSDT|4h": 1,
-  "t20261217023031_obv_cross_ADAUSDT_4h|ADAUSDT|4h": 1
+  "t20261217023031_obv_cross_ADAUSDT_4h|ADAUSDT|4h": 1,
+  "m20261217134359_keltner_breakout_BNBUSDT_1h|BNBUSDT|1h": 1,
+  "m20261218165515_atr_breakout_BTCUSDT_4h|BTCUSDT|4h": 1
  },
  "mutated": {
   "g20261214165447_ema_pullback_BTCUSDT_1h|BTCUSDT|1h": 3,
@@ -12789,7 +12923,7 @@
   "m20261216231618_ema_pullback_LINKUSDT_1h|LINKUSDT|1h": 1,
   "m20261217043002_pivot_breakout_XAUUSD_4h|XAUUSD|4h": 3,
   "m20261217093130_pivot_breakout_XAUUSD_4h|XAUUSD|4h": 3,
-  "m20261216182043_di_cross_BTCUSDT_1D|BTCUSDT|1D": 1,
+  "m20261216182043_di_cross_BTCUSDT_1D|BTCUSDT|1D": 2,
   "m20261217052850_ema_pullback_BTCUSDT_4h|BTCUSDT|4h": 2,
   "m20261217102757_pivot_breakout_XAUUSD_4h|XAUUSD|4h": 3,
   "m20261216172153_smma_bands_BTCUSDT_1h|BTCUSDT|1h": 3,
@@ -12917,7 +13051,7 @@
   "m20261218210604_donchian_breakout_ETHBTC_1h|ETHBTC|1h": 2,
   "g20261218234847_keltner_breakout_BTCUSDT_4h|BTCUSDT|4h": 1,
   "m20261218090654_atr_breakout_BNBUSDT_4h|BNBUSDT|4h": 2,
-  "m20261218032902_engulfing_US100_4h|US100|4h": 2,
+  "m20261218032902_engulfing_US100_4h|US100|4h": 3,
   "m20261217062938_engulfing_US100_1D|US100|1D": 1,
   "t20261216084020_squeeze_release_BNBUSDT_1h|BNBUSDT|1h": 1,
   "g20261216035949_atr_breakout_XRPUSDT_4h|XRPUSDT|4h": 1,
@@ -12931,10 +13065,14 @@
   "g20261218140950_atr_breakout_ETHUSDT_1h|ETHUSDT|1h": 1,
   "n20261218225322_ibs_revert_BTCUSDT_1D|BTCUSDT|1D": 1,
   "m20261218190851_donchian_breakout_ETHBTC_4h|ETHBTC|4h": 1,
-  "m20261217112226_vol_breakout_XAUUSD_4h|XAUUSD|4h": 1
+  "m20261217112226_vol_breakout_XAUUSD_4h|XAUUSD|4h": 1,
+  "m20261217062918_ema_pullback_BTCUSDT_4h|BTCUSDT|4h": 1,
+  "g20261218022952_bb_breakout_LINKUSDT_4h|LINKUSDT|4h": 1,
+  "m20261218195815_squeeze_release_BNBBTC_1h|BNBBTC|1h": 1,
+  "m20261218165539_donchian_breakout_BNBBTC_1h|BNBBTC|1h": 1
  },
- "n_eff_total": 7045.66,
- "sr_n": 71563,
- "sr_m1": 497.399897,
- "sr_m2": 66.254015
+ "n_eff_total": 7118.88,
+ "sr_n": 72743,
+ "sr_m1": 498.973945,
+ "sr_m2": 67.507504
 }
