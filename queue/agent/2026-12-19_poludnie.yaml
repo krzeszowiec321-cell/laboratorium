@@ -1,0 +1,42 @@
+# Hipotezy agenta południowego, 19 grudnia 2026. Indeksy USA przed decyzją Fed (ok. 8 transakcji rocznie).
+- id: a20261219p_dryf_fomc_1h
+  title: US500 i US100 — kupno przed decyzją Fed, sprzedaż tuż przed ogłoszeniem (1h)
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 5; raport 26.11, nr 11; Lucca, Moench (Journal of Finance 2015)"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [60]
+  side: long
+  custom: {module: dryf_fomc, params: {start: [1, 2], zapas: [0, 60], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: premia za niepewność wypłacana przed ogłoszeniem. Dane autorów kończą się w marcu 2011, więc nasze lata są
+    po odkryciu. Późniejsza praca (Kurov, Wolfe, Gilbert 2021) pokazuje, że po 2015 roku efekt prawie zniknął, dlatego
+    szanse są małe i jest to głównie sprawdzenie pomysłu z raportu. Tylko ok. 8 transakcji rocznie, więc próg 8 R rocznie
+    w VALID jest prawie nieosiągalny, a liczba transakcji leży na granicy c1. Na danych sprzed
+    przebudowy godzin z 19.12 pozycja zamyka się latem godzinę wcześniej, ale nigdy po ogłoszeniu.
+
+- id: a20261219p_dryf_fomc_1d
+  title: US500 i US100 — kupno przed dniem decyzji Fed, od zamknięcia do zamknięcia (1D)
+  author: agent-inzynier
+  source: a20261219p_dryf_fomc_1h (wersja dzienna)
+  priority: 2
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  custom: {module: dryf_fomc, params: {start: [1, 2], sl_atr: [0.75, 1.0, 1.5, 2.0]}}
+  notes: >-
+    Ta sama gra bez dokładnych godzin. Obejmuje też reakcję rynku na samą decyzję, więc jest bardziej losowa niż wersja 1h.
+    Na 1D progi liczby transakcji (25 i 20) i wyniku rocznego (4 R) pasują lepiej do zdarzenia, które trafia się 8 razy w roku.
+
+- id: a20261219p_dryf_fomc_kontrola
+  title: Kontrola — ta sama gra dwa tygodnie wcześniej, bez decyzji Fed, US500 i US100 (1h)
+  author: agent-inzynier
+  source: a20261219p_dryf_fomc_1h (test kontrolny)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [60]
+  side: long
+  custom: {module: dryf_fomc, params: {przes: [10], start: [1, 2], zapas: [0, 60], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Okno leży 10 dni roboczych przed posiedzeniem. Jeśli wypadnie podobnie do wersji
+    głównej, zysk pochodzi ze zwykłego wzrostu giełdy, a nie z decyzji Fed. Siatka ustalona przed obejrzeniem wyników.

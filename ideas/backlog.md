@@ -9,7 +9,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
    Uwaga (agent rano, 2026-12-19): nie używać do tego klocka `rel_strength_btc` na złocie. Doba złota kończy się o innej porze niż doba BTC, a godziny złota są latem przesunięte, więc grozi to zaglądaniem w przyszłość. Najpierw naprawa godzin albo osobny klocek, który bierze BTC z opóźnieniem co najmniej jednej doby.
 4. [wzięty 2026-12-17 → a20261217p_ostatnie_pol_godziny, a20261217p_polgodziny_kontrola_pory] **Momentum ostatniego pół godziny na US500/US100.** Tylko przy dużej zmienności. Raport 26.11, plan nr 7. Wymaga interwału 30m albo wejścia o stałej godzinie NY.
 5. [wzięty 2026-12-18 → a20261218p_strefa_szumu, a20261218p_strefa_szumu_kontrola] **Strefa szumu (noise area) na US500/US100, wersja niskoobrotowa.** Raport 26.11, plan nr 10. Wymaga 30m.
-6. **Dryf przed posiedzeniem FOMC.** Raport 26.11, plan nr 11. Wymaga kalendarza FOMC jako danych.
+6. [wzięty 2026-12-19 → a20261219p_dryf_fomc_1h, a20261219p_dryf_fomc_1d, a20261219p_dryf_fomc_kontrola] **Dryf przed posiedzeniem FOMC.** Raport 26.11, plan nr 11. Wymaga kalendarza FOMC jako danych.
 7. [wzięty 2026-12-15 → a20261215_squeeze_trend_htf] **Wybicie z kompresji zmienności (squeeze) z filtrem trendu wyższego interwału**, na złocie i indeksach 1h/4h.
 8. [wzięty 2026-12-15 → a20261215_hts_ger40_czas] **Wstęgi HTS na GER40 z wyjściem czasowym do 2,5 h** (tak trzymają uczniowie kanału) zamiast TP/trailingu.
 
@@ -17,8 +17,8 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 1. [zbudowane 2026-12-16 → rel_strength_btc] **Filtr siły względnej wobec BTC.** Long na altcoinie tylko wtedy, gdy jego zwrot z n barów jest większy niż zwrot BTC (short odwrotnie). Klocek ma dostęp do BTC wyrównany po czasie.
 2. [zbudowane 2026-12-17 → ostatnie_pol_godziny, na razie tylko czas zimowy; cały rok po naprawie godzin] **Momentum ostatniego pół godziny na US500 i US100 (30m).** Zwrot od otwarcia sesji do 15:30 NY wyznacza kierunek pozycji na ostatnie 30 minut. Tylko przy dużej zmienności. Raport 26.11, nr 7.
 3. [zbudowane 2026-12-18 → strefa_szumu, na razie tylko czas zimowy; cały rok po naprawie godzin] **Strefa szumu (noise area) na US500 i US100 (30m).** Wejście, gdy cena wyjdzie poza średni zakres ruchu z ostatnich 14 dni o tej samej porze. Wersja niskoobrotowa. Raport 26.11, nr 10.
-4. **Wyjście czasowe do 2,5 h dla wstęg HTS na GER40.** Tak trzymają pozycje uczniowie kanału. GER40 wraca po uzupełnieniu danych.
-5. **Dryf przed posiedzeniem FOMC.** Daty posiedzeń jako plik `lab/custom/fomc_dates.py` (publiczne daty od 2013). Raport 26.11, nr 11.
+4. [sprawdzone 2026-12-15 bez nowego klocka → a20261215_hts_ger40_czas, odrzucona: strata przy wyjściu po 1–3 h] **Wyjście czasowe do 2,5 h dla wstęg HTS na GER40.** Tak trzymają pozycje uczniowie kanału. GER40 wraca po uzupełnieniu danych.
+5. [zbudowane 2026-12-19 → dryf_fomc, daty posiedzeń w tym samym pliku] **Dryf przed posiedzeniem FOMC.** Daty posiedzeń jako plik `lab/custom/fomc_dates.py` (publiczne daty od 2013). Raport 26.11, nr 11.
 6. **Filtr godzin dla strategii bota (DTR Trap).** Sprawdzenie, które sesje UTC niosą wynik. Uwaga: to kalendarz, więc łatwo o dopasowanie do historii. Tylko jako opis, bez zmiany bota.
 
 ## Nowe kierunki (dział nowości, agent-odkrywca)
