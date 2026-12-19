@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:55:30Z",
+ "updated": "2026-12-19T17:15:10Z",
  "next_cycle": "2026-12-19T17:17:00Z",
  "last_cycle": {
   "finished": "2026-12-19T16:55:29Z",
@@ -13,11 +13,11 @@
   "queue": 3,
   "candidates": 101,
   "strong": 4,
-  "promising": 258,
+  "promising": 243,
   "verdicts": {
-   "odrzucona": 274,
-   "obiecująca": 258,
-   "słaba": 109,
+   "odrzucona": 242,
+   "obiecująca": 243,
+   "słaba": 92,
    "mocny kandydat": 4,
    "kandydat": 97,
    "błąd": 2
@@ -27,7 +27,7 @@
  },
  "started_at": "2026-12-14T16:42:27Z",
  "data": {
-  "updated": "2026-12-19T15:04:19.468291+00:00",
+  "updated": "2026-12-19T17:15:03.607198+00:00",
   "markets": {
    "BTCUSDT": {
     "bars": 980617,
@@ -85,45 +85,45 @@
     "last": "2026-12-18T23:55:00"
    },
    "XAUUSD": {
-    "bars": 1203342,
+    "bars": 1204698,
     "first": "2009-11-22T23:45:00",
     "last": "2026-12-18T21:55:00",
-    "missing_days": 18,
+    "missing_days": 0,
     "wersja": "2026-12-19T12:44:49Z"
    },
    "XAGUSD": {
-    "bars": 1057356,
+    "bars": 1058712,
     "first": "2011-11-23T00:00:00",
     "last": "2026-12-18T21:55:00",
-    "missing_days": 18,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:43:56Z"
    },
    "US100": {
-    "bars": 934576,
+    "bars": 936850,
     "first": "2013-04-22T00:00:00",
     "last": "2026-12-18T21:10:00",
-    "missing_days": 22,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:44:01Z"
    },
    "US500": {
-    "bars": 912472,
+    "bars": 917323,
     "first": "2013-04-22T00:00:00",
     "last": "2026-12-18T21:10:00",
-    "missing_days": 32,
+    "missing_days": 0,
     "wersja": "2026-12-19T12:44:21Z"
    },
    "GER40": {
-    "bars": 769464,
+    "bars": 773027,
     "first": "2013-08-22T06:00:00",
     "last": "2026-12-18T20:55:00",
-    "missing_days": 947,
+    "missing_days": 0,
     "wersja": "2026-12-19T12:43:34Z"
    },
    "WTIUSD": {
-    "bars": 955149,
+    "bars": 1003098,
     "first": "2010-11-24T00:15:00",
     "last": "2026-12-18T21:55:00",
-    "missing_days": 504,
+    "missing_days": 323,
     "wersja": "2026-12-19T12:43:24Z"
    },
    "EURGBP": {
@@ -144,17 +144,17 @@
     "last": "2026-12-18T23:55:00"
    },
    "USDJPY": {
-    "bars": 1252171,
-    "first": "2009-11-29T22:00:00",
+    "bars": 1264264,
+    "first": "2009-11-25T00:00:00",
     "last": "2026-12-18T21:55:00",
-    "missing_days": 43,
+    "missing_days": 0,
     "wersja": "2026-12-19T12:44:12Z"
    },
    "EURUSD": {
-    "bars": 1264589,
+    "bars": 1265164,
     "first": "2009-11-25T00:00:00",
     "last": "2026-12-18T21:55:00",
-    "missing_days": 2,
+    "missing_days": 0,
     "wersja": "2026-12-19T12:44:07Z"
    },
    "AUDNZD": {
