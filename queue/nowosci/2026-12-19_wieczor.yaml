@@ -1,0 +1,82 @@
+# Dział nowości, 19 grudnia 2026 (wieczór). Pierwsze próby, które korzystają z naprawionych godzin w czasie letnim USA.
+# Reguły i siatki ustalone bez oglądania wyników z lata. Bez nowych rynków (limit na dziś wykorzystany rano).
+- id: n20261219w_usdjpy_gotobi_lato
+  title: USD/JPY — dolary pod fixing w Tokio w dni rozliczeń, tylko czas letni (30 min, long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "powtórzenie n20261218r_usdjpy_gotobi na niewidzianych miesiącach; https://arxiv.org/abs/2301.13204"
+  priority: 2
+  markets: [USDJPY]
+  tfs: [30]
+  side: long
+  custom: {module: gotobi_rok, params: {start: [180, 300, 420, 480], sl_atr: [2.0, 4.0, 6.0], pora: [1], gotobi: [1]}}
+  notes: >-
+    Mechanizm: japońscy importerzy kupują dolary po kursie z 9:55 w Tokio w dni rozliczeń, bez względu na cenę, i to oni płacą
+    za pośpiech. Zimą wyszło +0,12 R w TRAIN i +0,12 R w VALID (308 transakcji, t 2,9), a zwykłe dni dały zero. Lata nikt u nas
+    nie sprawdzał, bo godziny w danych były przesunięte. To nie kopia, tylko niezależne powtórzenie: ta sama reguła i siatka,
+    inne miesiące. Mechanizm nie zależy od pory roku, więc jeśli lato nic nie da, wynik z zimy był raczej przypadkiem.
+    Ryzyka: ruch to kilka punktów bazowych, więc koszty ważą dużo, a spread nad ranem w Tokio bywa szerszy niż w teście.
+
+- id: n20261219w_usdjpy_gotobi_lato_kontrola
+  title: USD/JPY — ta sama gra latem w zwykłe dni (próba kontrolna, 30 min, long)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261219w_usdjpy_gotobi_lato
+  priority: 3
+  markets: [USDJPY]
+  tfs: [30]
+  side: long
+  custom: {module: gotobi_rok, params: {start: [180, 300, 420, 480], sl_atr: [2.0, 4.0, 6.0], pora: [1], gotobi: [0]}}
+  notes: >-
+    Mechanizm: żaden szczególny, to próba obalenia. Jeśli zwykłe dni wypadną latem równie dobrze, zarabia pora dnia albo wzrost
+    USD/JPY, a nie rozliczenia importerów. Nie zgłaszać jako finalisty, nawet gdy wyjdzie dobrze. Nie jest kopią kontroli z
+    18 grudnia, bo tamta obejmowała tylko zimę.
+
+- id: n20261219w_usdjpy_gotobi_rok
+  title: USD/JPY — dolary pod fixing w Tokio w dni rozliczeń, cały rok (30 min, long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Forex Trading Strategy That Might Be Executed Due to the Popularity of Gotobi Anomaly, https://arxiv.org/abs/2301.13204"
+  priority: 3
+  markets: [USDJPY]
+  tfs: [30]
+  side: long
+  custom: {module: gotobi_rok, params: {start: [180, 300, 420, 480], sl_atr: [2.0, 4.0, 6.0], pora: [2], gotobi: [1]}}
+  notes: >-
+    Mechanizm jak w wersji letniej. Po co osobno: wersja zimowa odpadła między innymi dlatego, że dawała za mało R na rok, a cały
+    rok to ok. dwa razy więcej transakcji. Uwaga przy ocenie: zima jest już znana i dodatnia, więc dobry wynik całego roku sam
+    niczego nie potwierdza. Liczy się tylko razem z dodatnim n20261219w_usdjpy_gotobi_lato. Nie jest kopią wyników laboratorium:
+    poza wersją zimową nic nie gra na jenie w godzinach Azji.
+
+- id: n20261219w_indeks_luka_powrot
+  title: US500, US100 i GER40 — powrót po dużej luce na otwarciu giełdy (30 min)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Vainio, Overnight Returns and Intraday Reversals (2026), https://www.utupub.fi/bitstreams/88057d2a-1ee8-4c05-9592-c535a21b502c/download"
+  priority: 2
+  markets: [US500, US100, GER40]
+  tfs: [30]
+  side: both
+  custom: {module: luka_otwarcia, params: {k: [0.5, 1.0, 1.5], trzymaj: [60, 150, 360], sl_luka: [1.0, 2.0], cel: [0, 1], opoz: [0]}}
+  notes: >-
+    Mechanizm: w nocy płynność jest mała, więc pilne zlecenia przesuwają kurs za daleko. Płacą ci, którzy nie mogą czekać do
+    otwarcia. Praca na akcjach z USA (2011-2024) widzi trwałe cofanie się ruchu z nocy w ciągu dnia, ale po kosztach strategia
+    traci. Indeks jest dużo tańszy w handlu niż koszyk akcji, za to efekt na całym indeksie może być słabszy, bo praca dotyczy
+    różnic między spółkami. Nie jest to kopia: pierwsza gra na lukę i przeciw ruchowi na otwarciu; wybicie pierwszej świecy
+    i strefa szumu grają z ruchem, a nocny dryf trzyma pozycję w nocy. Ryzyka: po ważnych danych luka częściej się
+    pogłębia, a spread tuż po otwarciu bywa szerszy niż w teście. Szanse umiarkowane.
+
+- id: n20261219w_indeks_luka_kontrola
+  title: US500, US100 i GER40 — ta sama gra zaczęta 2,5 godziny po otwarciu (próba kontrolna, 30 min)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261219w_indeks_luka_powrot
+  priority: 3
+  markets: [US500, US100, GER40]
+  tfs: [30]
+  side: both
+  custom: {module: luka_otwarcia, params: {k: [0.5, 1.0, 1.5], trzymaj: [60, 150], sl_luka: [1.0, 2.0], cel: [0, 1], opoz: [150]}}
+  notes: >-
+    Mechanizm: żaden szczególny, to próba obalenia. Gramy przeciw ruchowi od wczorajszego zamknięcia, ale w środku sesji, gdy
+    płynność dawno wróciła. Jeśli wypadnie podobnie, zarabia zwykły powrót indeksu po dużym ruchu, a nie otwarcie. Nie zgłaszać
+    jako finalisty, nawet gdy wyjdzie dobrze. Nie jest kopią, bo gra o innej porze.

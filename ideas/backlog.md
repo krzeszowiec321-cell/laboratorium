@@ -31,7 +31,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 
 7. **Perełki z GitHuba: `ideas/github_perelki.md`.** Kolejność: BTC EMA 600 h z filtrem fundingu, US100/US500 powrót stosunku do średniej, FVG z limitem na złocie i BTC, trend na złocie z filtrem realnych stóp (czeka na dane FRED). Nowe kandydatury co tydzień w `ideas/github_nowe.md`.
 
-8. **Czeka na naprawę godzin w danych HistData (digest 2026-12-16, wieczór).** Do tego czasu nie dodawać na CFD i FX hipotez zależnych od godziny w czasie letnim USA. Po naprawie: raport EIA na WTI jeszcze raz (nowe id), fixing EUR/GBP na cały rok, fixing złota o 15:00 w Londynie, powrót po luce otwarcia na US500 i US100.
+8. [częściowo wzięty 2026-12-19 wieczór → n20261219w_usdjpy_gotobi_lato, n20261219w_usdjpy_gotobi_rok, n20261219w_indeks_luka_powrot, z próbami kontrolnymi; godziny naprawione 2026-12-19; czekają: raport EIA (gdy ropa wyjdzie z blokady), fixing EUR/GBP na cały rok, fixing złota] **Czeka na naprawę godzin w danych HistData (digest 2026-12-16, wieczór).** Do tego czasu nie dodawać na CFD i FX hipotez zależnych od godziny w czasie letnim USA. Po naprawie: raport EIA na WTI jeszcze raz (nowe id), fixing EUR/GBP na cały rok, fixing złota o 15:00 w Londynie, powrót po luce otwarcia na US500 i US100.
 
 9. [wzięty 2026-12-18 wieczór → n20261218w_eurusd_dzien_europy, n20261218w_eurusd_dzien_usa, n20261218w_indeks_rebalans] **Przepływy instytucji o znanej porze:** waluta słabnie w godzinach pracy własnego kraju (Breedon, Ranaldo) oraz przywracanie proporcji akcji i obligacji na koniec miesiąca (NBER 33554). Cały rok na EUR/USD dopiero po naprawie godzin.
 
