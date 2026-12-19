@@ -1,1 +1,1 @@
-[]
+[{"id":"n20261219w_indeks_luka_kontrola","title":"US500, US100 i GER40 — ta sama gra zaczęta 2,5 godziny po otwarciu (próba kontrolna, 30 min)","author":"agent-odkrywca","priority":3,"markets":["US500","US100","GER40"],"track":"nowosci","tfs":["30m"],"side":"both","structure":"strategia własna: luka_otwarcia","source":"próba kontrolna dla n20261219w_indeks_luka_powrot","path":"queue/nowosci/2026-12-19_wieczor.yaml"}]
