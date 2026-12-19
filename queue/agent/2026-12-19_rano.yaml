@@ -1,0 +1,54 @@
+# Hipotezy agenta porannego, 19 grudnia 2026. Trzy próby obalenia: pary krypto innym sygnałem, trend poza krypto, spadki na altach.
+- id: a20261219_para_momentum_prosty
+  title: ETH/BTC i BNB/BTC — ten sam przepływ kapitału mierzony prostym momentum zamiast wybicia (4h)
+  author: agent-analityk
+  source: n20261217r_para_przeplyw (obiecująca na obu parach) i a20261218_para_przeplyw_short
+  priority: 2
+  markets: [ETHBTC, BNBBTC]
+  tfs: [240]
+  side: both
+  entry: {block: tsmom, params: {n: [40, 80, 160]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 5], hold: [0]}
+  notes: >-
+    Próba obalenia. Niemal wszystkie dobre wyniki trendu na parach pochodzą z jednego klocka, wybicia kanału Donchiana, a generator
+    sprawdził już kilkanaście jego odmian. Jeśli kapitał naprawdę stopniowo przechodzi między monetami, musi to być widać także
+    w najprostszej mierze: czy para stoi wyżej niż n barów temu. Jeśli momentum nie zarabia, sukces wybicia to raczej
+    dobór reguły. Wolne okna (ok. 7-27 dni), bo para to dwie pozycje i koszty są podwójne. Rozstrzyga c5 (koszty x2),
+    bo c10 liczy dla par prowizję jednej pozycji i jest za łagodne.
+
+- id: a20261219_wybicie_dzienne_makro
+  title: Wybicie dzienne ze złota — przeniesienie bez zmian na ropę, dolara do jena i euro do dolara (1D)
+  author: agent-analityk
+  source: g20261219042458_donchian_breakout_XAUUSD_1D (obiecująca, odpadła na istotności i c11)
+  priority: 2
+  markets: [WTIUSD, USDJPY, EURUSD]
+  tfs: [D]
+  side: both
+  entry: {block: donchian_breakout, params: {n: [20, 55, 100]}}
+  filters:
+    - {block: dd_from_high, params: {n: [50], x: [0.1]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0]}
+  notes: >-
+    Na złocie wybicie ze stałym celem daje +0,33 R w TRAIN i +0,30 R w VALID, ale to tylko 93 transakcje. Literatura o momentum
+    szeregu czasowego (Moskowitz, Ooi, Pedersen 2012) mówi, że trend działa szeroko, na towarach i walutach. Wniosek do
+    sprawdzenia: ten sam układ powinien być dodatni na większości z trzech rynków, a nie tylko na złocie. Stały cel sprawia,
+    że wyniku nie zrobi jeden wielki ruch. Nie wybierać po fakcie jednego rynku z trzech. Świeca dzienna słabo zależy od
+    przesunięcia godzin latem, ale ropa nie ma 2024 roku, a 2023 jest niepełny. c10 liczy walutom prowizję krypto, więc jest
+    dla nich za surowe. Wąski filtr obsunięcia na walutach prawie nic nie odcina i zostaje tylko dla zgodności z oryginałem.
+
+- id: a20261219_chmura_short
+  title: Chmura Ichimoku z filtrem bessy — tylko spadki na BNB, LINK i DOGE (4h)
+  author: agent-analityk
+  source: t20261219022749_ichimoku_cloud_BNBUSDT_4h (kandydat, gra w obie strony); ten sam układ na DOGE i LINK był obiecujący
+  priority: 3
+  markets: [BNBUSDT, LINKUSDT, DOGEUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: ichimoku_cloud, params: {tenkan: [9], kijun: [26], senkou: [52]}}
+  filters:
+    - {block: bear_filter, params: {n: [150, 200], k: [20]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Na BNB 73 ze 159 R pochodzi z hossy 2021 roku. Jeśli chmura rozpoznaje trend,
+    powinna zarabiać także na spadkach, zwłaszcza w 2018 i 2022 roku. Jeśli na większości monet short traci, wynik jest
+    głównie zakładem na wzrost altcoinów, tak jak wcześniej trend na BTC, który nie przeszedł HOLDOUT.
