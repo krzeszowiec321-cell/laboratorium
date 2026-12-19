@@ -1,8 +1,8 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 87374,
- "runs": 1294,
+ "configs": 88406,
+ "runs": 1319,
  "hypotheses": 1177,
  "done": {
   "r01_donchian_ens9_btc": {
@@ -123,7 +123,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Wybicie NR7 na złocie z filtrem wolnego trendu — XAUUSD 1D",
-   "author": "koordynator"
+   "author": "koordynator",
+   "wersje": {
+    "XAUUSD": "2026-12-19T12:44:49Z"
+   },
+   "przeliczono": "2026-12-19T15:50:13Z"
   },
   "r03_przelom_miesiaca_indeksy": {
    "at": "2026-12-14T18:39:41Z",
@@ -133,7 +137,12 @@
    ],
    "best_verdict": "słaba",
    "title": "Przełom miesiąca (wejście k dni przed końcem, wyjście po czasie) — US500 i US100 1D",
-   "author": "koordynator"
+   "author": "koordynator",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z",
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T15:50:14Z"
   },
   "r05_spadki_blisko_szczytu": {
    "at": "2026-12-14T18:39:43Z",
@@ -474,7 +483,13 @@
    ],
    "best_verdict": "odrzucona",
    "title": "Przecięcie linii +DI/−DI poza krypto — złoto, US100, US500 4h",
-   "author": "agent-analityk"
+   "author": "agent-analityk",
+   "wersje": {
+    "XAUUSD": "2026-12-19T12:44:49Z",
+    "US100": "2026-12-19T12:44:01Z",
+    "US500": "2026-12-19T12:44:21Z"
+   },
+   "przeliczono": "2026-12-19T15:50:24Z"
   },
   "a20261215_ema_pullback_funding": {
    "at": "2026-12-15T06:56:30Z",
@@ -770,10 +785,10 @@
   "u01_wstegi_hts": {
    "at": "2026-12-15T16:21:52Z",
    "runs": [
-    "u01_wstegi_hts|GER40|1h",
-    "u01_wstegi_hts|GER40|4h",
     "u01_wstegi_hts|BTCUSDT|1h",
     "u01_wstegi_hts|BTCUSDT|4h",
+    "u01_wstegi_hts|GER40|1h",
+    "u01_wstegi_hts|GER40|4h",
     "u01_wstegi_hts|US100|1h",
     "u01_wstegi_hts|US100|4h",
     "u01_wstegi_hts|XAUUSD|1h",
@@ -781,7 +796,13 @@
    ],
    "best_verdict": "kandydat",
    "title": "Wstęgi HTS (SMMA 33/144 z high/low) — tylko w kierunku trendu",
-   "author": "uzytkownik"
+   "author": "uzytkownik",
+   "wersje": {
+    "GER40": "2026-12-19T12:43:34Z",
+    "US100": "2026-12-19T12:44:01Z",
+    "XAUUSD": "2026-12-19T12:44:49Z"
+   },
+   "przeliczono": "2026-12-19T15:50:23Z"
   },
   "a20261215_hts_ger40_czas": {
    "at": "2026-12-15T16:21:53Z",
@@ -1925,7 +1946,12 @@
    ],
    "best_verdict": "obiecująca",
    "title": "Wybicie ze ściśnięcia zgodnie z trendem 4h — przeniesienie bez zmian na US500 i GER40 1h",
-   "author": "agent-analityk"
+   "author": "agent-analityk",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z",
+    "GER40": "2026-12-19T12:43:34Z"
+   },
+   "przeliczono": "2026-12-19T15:50:33Z"
   },
   "a20261216_squeeze_htf_short": {
    "at": "2026-12-16T07:24:08Z",
@@ -1935,7 +1961,12 @@
    ],
    "best_verdict": "obiecująca",
    "title": "Wybicie ze ściśnięcia zgodnie z trendem 4h — tylko spadki (short), US100 i złoto 1h",
-   "author": "agent-analityk"
+   "author": "agent-analityk",
+   "wersje": {
+    "US100": "2026-12-19T12:44:01Z",
+    "XAUUSD": "2026-12-19T12:44:49Z"
+   },
+   "przeliczono": "2026-12-19T15:50:38Z"
   },
   "a20261216_squeeze_htf_szeroki_sl": {
    "at": "2026-12-16T07:24:12Z",
@@ -2325,7 +2356,11 @@
    ],
    "best_verdict": "odrzucona",
    "title": "Srebro względem złota — powrót odchylenia do zera (1D i 4h)",
-   "author": "agent-odkrywca"
+   "author": "agent-odkrywca",
+   "wersje": {
+    "XAGUSD": "2026-12-19T12:43:56Z"
+   },
+   "przeliczono": "2026-12-19T15:50:47Z"
   },
   "m20261216103507_pivot_breakout_XAUUSD_1D": {
    "at": "2026-12-16T10:35:07Z",
@@ -3733,7 +3768,11 @@
    ],
    "best_verdict": "odrzucona",
    "title": "EUR/GBP — powrót kursu po fixingu o 16:00 w Londynie (30 min, tylko czas zimowy)",
-   "author": "agent-odkrywca"
+   "author": "agent-odkrywca",
+   "wersje": {
+    "EURGBP": "2026-12-19T12:44:07Z"
+   },
+   "przeliczono": "2026-12-19T15:50:52Z"
   },
   "n20261216w_krypto_kaskada": {
    "at": "2026-12-16T21:24:45Z",
@@ -5400,7 +5439,12 @@
    ],
    "best_verdict": "odrzucona",
    "title": "US500 i US100 — ostatnie pół godziny giełdy w stronę ruchu dnia (30 min, tylko czas zimowy)",
-   "author": "agent-inzynier"
+   "author": "agent-inzynier",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z",
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T15:50:42Z"
   },
   "a20261217p_polgodziny_kontrola_pory": {
    "at": "2026-12-17T13:43:58Z",
@@ -7964,7 +8008,12 @@
    ],
    "best_verdict": "obiecująca",
    "title": "US500 i US100 — wyjście ze strefy szumu, najwyżej jedna transakcja dziennie (30 min, tylko czas zimowy)",
-   "author": "agent-inzynier"
+   "author": "agent-inzynier",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z",
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T15:50:45Z"
   },
   "a20261218p_strefa_szumu_kontrola": {
    "at": "2026-12-18T13:16:41Z",
@@ -8253,7 +8302,11 @@
    ],
    "best_verdict": "słaba",
    "title": "USD/JPY — dolary kupowane pod fixing w Tokio w dni rozliczeń (30 min, tylko long, czas zimowy)",
-   "author": "agent-odkrywca"
+   "author": "agent-odkrywca",
+   "wersje": {
+    "USDJPY": "2026-12-19T12:44:12Z"
+   },
+   "przeliczono": "2026-12-19T15:50:54Z"
   },
   "n20261218r_usdjpy_po_fixingu": {
    "at": "2026-12-18T15:00:40Z",
@@ -8262,7 +8315,11 @@
    ],
    "best_verdict": "odrzucona",
    "title": "USD/JPY — cofnięcie po fixingu w Tokio w dni rozliczeń (30 min, tylko short, czas zimowy)",
-   "author": "agent-odkrywca"
+   "author": "agent-odkrywca",
+   "wersje": {
+    "USDJPY": "2026-12-19T12:44:12Z"
+   },
+   "przeliczono": "2026-12-19T15:50:54Z"
   },
   "n20261218r_koniec_miesiaca_fx": {
    "at": "2026-12-18T15:00:41Z",
@@ -13375,7 +13432,32 @@
   0.072562,
   0.051043,
   0.048877,
-  0.029333
+  0.029333,
+  0.020986,
+  0.02463,
+  0.016413,
+  -0.008372,
+  -0.010803,
+  1.2e-05,
+  0.029212,
+  0.014896,
+  0.023855,
+  -0.004492,
+  0.003444,
+  -0.006887,
+  0.027668,
+  0.033654,
+  0.014997,
+  0.030474,
+  0.005798,
+  0.016756,
+  0.018508,
+  0.029281,
+  0.003999,
+  -0.014923,
+  0.007639,
+  0.038255,
+  0.006232
  ],
  "by_block": {
   "donchian_ens9": {
@@ -13459,11 +13541,11 @@
    }
   },
   "di_cross": {
-   "runs": 26,
+   "runs": 29,
    "best_score": 2.429857,
    "verdicts": {
     "mocny kandydat": 1,
-    "odrzucona": 11,
+    "odrzucona": 14,
     "obiecująca": 8,
     "kandydat": 2,
     "słaba": 4
@@ -13481,20 +13563,20 @@
    }
   },
   "nr_breakout": {
-   "runs": 17,
+   "runs": 18,
    "best_score": 2.133398,
    "verdicts": {
-    "słaba": 7,
+    "słaba": 8,
     "odrzucona": 4,
     "obiecująca": 6
    }
   },
   "turn_of_month": {
-   "runs": 2,
-   "best_score": 0.295527,
+   "runs": 4,
+   "best_score": 0.314884,
    "verdicts": {
-    "słaba": 1,
-    "odrzucona": 1
+    "słaba": 2,
+    "odrzucona": 2
    }
   },
   "ibs_revert": {
@@ -13589,12 +13671,12 @@
    }
   },
   "squeeze_release": {
-   "runs": 66,
+   "runs": 70,
    "best_score": 5.371333,
    "verdicts": {
     "odrzucona": 13,
-    "obiecująca": 22,
-    "słaba": 24,
+    "obiecująca": 25,
+    "słaba": 25,
     "kandydat": 7
    }
   },
@@ -13616,13 +13698,13 @@
    }
   },
   "smma_bands": {
-   "runs": 38,
+   "runs": 44,
    "best_score": 2.81012,
    "verdicts": {
-    "odrzucona": 15,
+    "odrzucona": 19,
     "kandydat": 7,
     "obiecująca": 8,
-    "słaba": 8
+    "słaba": 10
    }
   },
   "macd_cross": {
@@ -13756,10 +13838,10 @@
    }
   },
   "metal_reszta": {
-   "runs": 2,
+   "runs": 4,
    "best_score": -0.00496,
    "verdicts": {
-    "odrzucona": 2
+    "odrzucona": 4
    }
   },
   "eia_reakcja": {
@@ -13770,10 +13852,10 @@
    }
   },
   "fixing_powrot": {
-   "runs": 1,
-   "best_score": 0.120678,
+   "runs": 2,
+   "best_score": 0.206697,
    "verdicts": {
-    "odrzucona": 1
+    "odrzucona": 2
    }
   },
   "skrajna_swieca": {
@@ -13801,10 +13883,10 @@
    }
   },
   "ostatnie_pol_godziny": {
-   "runs": 4,
+   "runs": 6,
    "best_score": 0.090716,
    "verdicts": {
-    "odrzucona": 4
+    "odrzucona": 6
    }
   },
   "para_weekend": {
@@ -13831,20 +13913,21 @@
    }
   },
   "strefa_szumu": {
-   "runs": 4,
-   "best_score": 0.454601,
+   "runs": 6,
+   "best_score": 0.456387,
    "verdicts": {
-    "obiecująca": 1,
+    "obiecująca": 3,
     "odrzucona": 2,
     "słaba": 1
    }
   },
   "gotobi": {
-   "runs": 3,
+   "runs": 5,
    "best_score": 0.537018,
    "verdicts": {
     "słaba": 1,
-    "odrzucona": 2
+    "odrzucona": 3,
+    "obiecująca": 1
    }
   },
   "koniec_miesiaca_fx": {
@@ -13891,16 +13974,16 @@
    "configs": 81
   },
   "XAUUSD": {
-   "runs": 195,
-   "configs": 15995
+   "runs": 200,
+   "configs": 16261
   },
   "US500": {
-   "runs": 145,
-   "configs": 11987
+   "runs": 150,
+   "configs": 12127
   },
   "US100": {
-   "runs": 159,
-   "configs": 12392
+   "runs": 166,
+   "configs": 12652
   },
   "BNBUSDT": {
    "runs": 93,
@@ -13935,20 +14018,20 @@
    "configs": 27
   },
   "GER40": {
-   "runs": 5,
-   "configs": 228
+   "runs": 8,
+   "configs": 396
   },
   "XAGUSD": {
-   "runs": 3,
-   "configs": 126
+   "runs": 5,
+   "configs": 234
   },
   "WTIUSD": {
    "runs": 12,
    "configs": 735
   },
   "EURGBP": {
-   "runs": 4,
-   "configs": 186
+   "runs": 5,
+   "configs": 258
   },
   "ETHBTC": {
    "runs": 44,
@@ -13959,8 +14042,8 @@
    "configs": 1645
   },
   "USDJPY": {
-   "runs": 6,
-   "configs": 78
+   "runs": 8,
+   "configs": 96
   },
   "EURUSD": {
    "runs": 8,
@@ -14457,10 +14540,10 @@
   "m20261219130710_obv_cross_XRPUSDT_1h|XRPUSDT|1h": 1,
   "t20261218023000_inside_bar_BTCUSDT_1D|BTCUSDT|1D": 1
  },
- "n_eff_total": 7833.94,
- "sr_n": 81542,
- "sr_m1": 539.216434,
- "sr_m2": 76.386735,
+ "n_eff_total": 7872.62,
+ "sr_n": 82574,
+ "sr_m1": 533.424724,
+ "sr_m2": 76.813341,
  "odjete": {
   "a20261218_para_przeplyw_short|ETHBTC|4h@2026-12-18T07:48:37Z": 2.85,
   "a20261218_para_przeplyw_short|BNBBTC|4h@2026-12-18T07:48:38Z": 2.83,
@@ -14490,6 +14573,31 @@
   "m20261217162621_donchian_breakout_ETHBTC_1h|ETHBTC|1h@2026-12-17T16:26:22Z": 2.27,
   "m20261217162624_donchian_breakout_BNBBTC_1h|BNBBTC|1h@2026-12-17T16:26:25Z": 2.53,
   "m20261217172113_squeeze_release_ETHBTC_4h|ETHBTC|4h@2026-12-17T17:21:14Z": 6.23,
-  "m20261217221917_donchian_breakout_ETHBTC_4h|ETHBTC|4h@2026-12-17T22:19:18Z": 2.39
+  "m20261217221917_donchian_breakout_ETHBTC_4h|ETHBTC|4h@2026-12-17T22:19:18Z": 2.39,
+  "r09_nr7_zloto_trend|XAUUSD|1D@2026-12-14T18:39:41Z": 0.0,
+  "r03_przelom_miesiaca_indeksy|US500|1D@2026-12-14T18:39:41Z": 0.0,
+  "r03_przelom_miesiaca_indeksy|US100|1D@2026-12-14T18:39:41Z": 0.0,
+  "u01_wstegi_hts|GER40|1h@2026-12-15T16:21:42Z": 4.39,
+  "u01_wstegi_hts|GER40|4h@2026-12-15T16:21:43Z": 7.38,
+  "u01_wstegi_hts|US100|1h@2026-12-15T16:21:48Z": 4.43,
+  "u01_wstegi_hts|US100|4h@2026-12-15T16:21:49Z": 8.02,
+  "u01_wstegi_hts|XAUUSD|1h@2026-12-15T16:21:50Z": 4.33,
+  "u01_wstegi_hts|XAUUSD|4h@2026-12-15T16:21:52Z": 6.99,
+  "a20261215_di_cross_poza_krypto|XAUUSD|4h@2026-12-15T06:56:24Z": 0.0,
+  "a20261215_di_cross_poza_krypto|US100|4h@2026-12-15T06:56:24Z": 0.0,
+  "a20261215_di_cross_poza_krypto|US500|4h@2026-12-15T06:56:24Z": 0.0,
+  "a20261216_squeeze_htf_us500_ger40|US500|1h@2026-12-16T07:24:01Z": 5.84,
+  "a20261216_squeeze_htf_us500_ger40|GER40|1h@2026-12-16T07:24:04Z": 6.24,
+  "a20261216_squeeze_htf_short|US100|1h@2026-12-16T07:24:05Z": 5.92,
+  "a20261216_squeeze_htf_short|XAUUSD|1h@2026-12-16T07:24:08Z": 5.63,
+  "a20261217p_ostatnie_pol_godziny|US500|30m@2026-12-17T13:43:55Z": 2.43,
+  "a20261217p_ostatnie_pol_godziny|US100|30m@2026-12-17T13:43:57Z": 2.34,
+  "a20261218p_strefa_szumu|US500|30m@2026-12-18T13:16:39Z": 2.17,
+  "a20261218p_strefa_szumu|US100|30m@2026-12-18T13:16:40Z": 2.09,
+  "n20261216r_srebro_zloto_reszta|XAGUSD|1D@2026-12-16T10:35:06Z": 9.85,
+  "n20261216r_srebro_zloto_reszta|XAGUSD|4h@2026-12-16T10:35:06Z": 5.6,
+  "n20261216w_eurgbp_fixing|EURGBP|30m@2026-12-16T21:24:42Z": 4.69,
+  "n20261218r_usdjpy_gotobi|USDJPY|30m@2026-12-18T15:00:39Z": 1.8,
+  "n20261218r_usdjpy_po_fixingu|USDJPY|30m@2026-12-18T15:00:40Z": 1.28
  }
 }
