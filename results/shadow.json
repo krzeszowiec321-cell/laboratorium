@@ -13,7 +13,7 @@
   "expected_Rtr": 0.263692,
   "trades": [],
   "open": null,
-  "updated": "2026-12-19T02:12:27Z"
+  "updated": "2026-12-19T08:03:44Z"
  },
  {
   "strategy_hash": "4ca2802612d9",
@@ -29,7 +29,7 @@
   "expected_Rtr": 0.224579,
   "trades": [],
   "open": null,
-  "updated": "2026-12-19T02:12:27Z"
+  "updated": "2026-12-19T08:03:44Z"
  },
  {
   "strategy_hash": "821aa95d6f42",
@@ -39,12 +39,19 @@
   "market": "ETHUSDT",
   "tf": "4h",
   "since": "2026-12-14T22:28:23Z",
-  "n": 0,
-  "sumR": 0.0,
-  "Rtr": null,
+  "n": 1,
+  "sumR": -1.011032,
+  "Rtr": -1.011032,
   "expected_Rtr": 0.225208,
-  "trades": [],
+  "trades": [
+   {
+    "ets": "2026-12-18T04:00:00Z",
+    "xts": "2026-12-18T15:55:00Z",
+    "side": -1,
+    "R": -1.011
+   }
+  ],
   "open": null,
-  "updated": "2026-12-19T02:12:27Z"
+  "updated": "2026-12-19T08:03:44Z"
  }
 ]
