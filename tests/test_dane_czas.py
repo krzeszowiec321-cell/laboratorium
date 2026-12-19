@@ -74,3 +74,12 @@ def test_luki_w_srodku_historii(tmp_path, monkeypatch):
     assert pd.Timestamp("2022-12-25") not in dz and pd.Timestamp("2023-01-02") not in dz
     D._zapisz_dni("XAUUSD", "puste", [pd.Timestamp("2022-12-26")])                       # potwierdzone święto
     assert pd.Timestamp("2022-12-26") not in D.luki("XAUUSD", a, do=pd.Timestamp("2023-01-06"))
+
+
+def test_skala_dukascopy_w_srodku_historii():
+    stare = np.column_stack([np.arange(0, 3000) * 300000.0 + _ms("2017-01-02"), *[np.full(3000, 2300.0)] * 4, np.ones(3000)])
+    nowe_tail = np.column_stack([np.arange(0, 300) * 300000.0 + _ms("2026-01-05"), *[np.full(300, 6000.0)] * 4, np.ones(300)])
+    old = np.vstack([stare, nowe_tail])
+    luka = np.column_stack([np.arange(0, 300) * 300000.0 + _ms("2017-01-13"), *[np.full(300, 2.31)] * 4, np.ones(300)])
+    out = D.match_scale(luka, old)                       # Dukascopy w innej skali (÷1000), a obok ceny ok. 2300
+    assert out is not None and abs(np.median(out[:, 4]) - 2310.0) < 1e-6

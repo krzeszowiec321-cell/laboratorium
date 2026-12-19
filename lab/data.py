@@ -373,7 +373,10 @@ def match_scale(new, old, fixed=None):
         new = new.copy(); new[:, 1:5] *= 1000.0 / float(fixed)   # fetch_dukascopy dzieli domyślnie przez ok. 1000
     if len(old) == 0:
         return new
-    ref = float(old[-1, 4])
+    # odniesienie: ceny w historii blisko czasu nowych danych (dziury w środku historii), nie ostatni bar
+    i = int(np.searchsorted(old[:, 0], new[0, 0]))
+    okno = old[max(0, i - 1440):min(len(old), i + 1440), 4]
+    ref = float(np.median(okno)) if len(okno) else float(old[-1, 4])
     first = float(np.median(new[: min(len(new), 288), 4]))
     if ref <= 0 or first <= 0:
         return new
