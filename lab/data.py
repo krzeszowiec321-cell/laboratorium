@@ -559,7 +559,7 @@ def przebuduj(sym, log=print, min_zgodnosc=0.97):
         zostaw = old[~hit]
     nowe, zle_obce = sanity_fix(sym, nowe)
     a = merge_save(sym, nowe, zostaw)          # przy tym samym czasie wygrywa Dukascopy (dopisane jako drugie)
-    braki = set(_wczytaj_dni(sym, "missing")) | set(zle_obce) | set(luki(sym, a))
+    braki = set(_wczytaj_dni(sym, "missing")) | set(luki(sym, a))     # dni z obcego odcinka mają bary z Dukascopy
     _zapisz_dni(sym, "missing", braki)
     w = zapisz_wersje(sym, "przebudowa 2026-12-19: czas HistData jako Nowy Jork z czasem letnim, wyrównanie tygodni, dziury do uzupełnienia")
     d = diagnoza(sym, a)
@@ -626,6 +626,15 @@ def update(sym, log=print):
                 log(f"  {sym}: HistData {len(hd)} barów 5m, do {pd.Timestamp(a_cur[-1, 0], unit='ms')}")
         mpath = os.path.join(C.DATA, f"{sym}_missing.json")
         missing = [pd.Timestamp(x) for x in json.load(open(mpath))] if os.path.exists(mpath) else []
+        if len(a_cur) and missing:                       # dni z listy braków, które mają już pełne dane, wypadają
+            dz, ile = np.unique(a_cur[:, 0] // C.DAY, return_counts=True)
+            pelne = set(pd.DatetimeIndex(pd.to_datetime(dz[ile >= 100] * C.DAY, unit="ms")))
+            przed = len(missing)
+            missing = [d for d in missing if d not in pelne]
+            if len(missing) < przed:
+                log(f"  {sym}: {przed - len(missing)} dni z listy braków ma już pełne dane — usuwam z listy")
+                with open(mpath, "w") as f:
+                    json.dump([f"{d:%Y-%m-%d}" for d in missing], f)
         if len(a_cur):                                   # dziury w środku historii (nie tylko na końcu)
             dz = luki(sym, a_cur, do=pd.Timestamp(int(a_cur[-1, 0]) - 3 * C.DAY, unit="ms").normalize())
             nowe_dz = sorted(set(dz) - set(missing))
