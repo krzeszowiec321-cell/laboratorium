@@ -37,3 +37,10 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
 - Otwarcie NYMEX: jeszcze gorzej, od −0,11 do −0,34 R, wszystkie 120 wariantów ujemne.
 - Koszt (spread) to 0,20–0,25 R na transakcję przy świecach 5m, bo zakres pierwszej świecy jest mały. Przed kosztami wynik jest bliski zera.
 - Wniosek: brak przewagi. Wybicie pierwszej świecy nie działa ani na DAX, ani na ropie.
+
+## 2026-12-19 — POPRAWKA do testów DAX i ropy (przesunięty czas w danych HistData)
+- Dane z HistData były latem (czas letni w USA) przesunięte o +1 h. Na DAX ruch otwarcia był w danych o 10:00 zamiast o 9:00 (2013 do połowy 2020 i 2024), na ropie przerwa dzienna wypadała o 18:00 zamiast o 17:00 NY (2012–2023). Część testów brała latem złą świecę.
+- Przeliczenie po poprawce (−1 h w czasie letnim USA na odcinkach z HistData; pominięte miesiące z niepewnym czasem: 2014-10, 2014-11, marzec 2019, 2020, 2024):
+  - DAX, dosłowna reguła: 5m od −0,10 do +0,08 R, 10m od −0,08 do +0,11 R, 15m od −0,06 do +0,05 R. Ze 120 wariantów 10 jest dodatnich w obu okresach, ale żaden istotnie. Najlepszy (10m, SL za świecą sygnału, do zamknięcia): +0,04 R do 2020 i +0,23 R (t 1,6) w 2021–2024. Wniosek bez zmian: brak udowodnionej przewagi, wynik bliżej zera niż przed poprawką.
+  - Ropa (2012–2023): nadal 0 ze 120 wariantów dodatnich w obu okresach, przy 17:00 i przy otwarciu NYMEX. Wniosek bez zmian.
+- Do naprawy w laboratorium: konwersja czasu HistData w `lab/data.py` (agenci zgłosili to 16.12, czeka na decyzję człowieka).
