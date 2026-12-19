@@ -1,9 +1,9 @@
 {
  "version": 1,
  "started_at": "2026-12-14T16:42:27Z",
- "configs": 93978,
- "runs": 1432,
- "hypotheses": 1186,
+ "configs": 94942,
+ "runs": 1446,
+ "hypotheses": 1187,
  "done": {
   "r01_donchian_ens9_btc": {
    "at": "2026-12-14T16:42:31Z",
@@ -1236,7 +1236,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Wariant: hma_turn + er_trend na ETHUSDT 1h (wyjście: mieszane) — wyjście trend",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z"
+   },
+   "przeliczono": "2026-12-19T22:48:23Z"
   },
   "g20261215213218_keltner_breakout_BNBUSDT_1h": {
    "at": "2026-12-15T21:32:20Z",
@@ -1254,7 +1258,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Transfer: vol_breakout + adx_trend na ETHUSDT 1D (wyjście: mieszane) → XAUUSD",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "XAUUSD": "2026-12-19T12:44:49Z"
+   },
+   "przeliczono": "2026-12-19T22:48:32Z"
   },
   "g20261215213222_kama_cross_DOGEUSDT_4h": {
    "at": "2026-12-15T21:32:22Z",
@@ -1281,7 +1289,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Transfer: inside_bar + dd_from_high na ADAUSDT 1D (wyjście: mieszane) → XAUUSD",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "XAUUSD": "2026-12-19T12:44:49Z"
+   },
+   "przeliczono": "2026-12-19T22:48:35Z"
   },
   "g20261215222533_ema_pullback_DOGEUSDT_4h": {
    "at": "2026-12-15T22:25:35Z",
@@ -1326,7 +1338,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Transfer: dip_buy na BTCUSDT 1h (wyjście: mieszane) → US500",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z"
+   },
+   "przeliczono": "2026-12-19T22:48:36Z"
   },
   "g20261215222541_mfi_revert_LINKUSDT_1D": {
    "at": "2026-12-15T22:25:41Z",
@@ -1414,7 +1430,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Wariant: Wstęgi HTS (SMMA 33/144 z high/low) — wyjście mieszane",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T22:48:38Z"
   },
   "g20261215225631_close_streak_XRPUSDT_4h": {
    "at": "2026-12-15T22:56:31Z",
@@ -1441,7 +1461,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Wariant: Wstęgi HTS (SMMA 33/144 z high/low) — wyjście trend",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T22:48:39Z"
   },
   "m20261215225634_squeeze_release_US100_1h": {
    "at": "2026-12-15T22:56:34Z",
@@ -1450,7 +1474,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Wariant: squeeze_release + bear_filter na US100 1h (wyjście: trend) — filtr ema_stack",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T22:48:40Z"
   },
   "m20261215225635_vol_breakout_US100_1D": {
    "at": "2026-12-15T22:56:37Z",
@@ -1459,7 +1487,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Wariant: vol_breakout + adx_trend na ETHUSDT 1D (wyjście: mieszane) — filtr near_high",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T22:48:42Z"
   },
   "m20261215225637_pivot_breakout_US500_1D": {
    "at": "2026-12-15T22:56:38Z",
@@ -1605,7 +1637,11 @@
    ],
    "best_verdict": "odrzucona",
    "title": "Nowość: engulfing na US100 1D (wyjście: mieszane)",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US100": "2026-12-19T12:44:01Z"
+   },
+   "przeliczono": "2026-12-19T22:48:45Z"
   },
   "n20261216002941_pivot_breakout_XAUUSD_4h": {
    "at": "2026-12-16T00:29:42Z",
@@ -1614,7 +1650,11 @@
    ],
    "best_verdict": "słaba",
    "title": "Nowość: pivot_breakout na XAUUSD 4h (wyjście: mieszane)",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "XAUUSD": "2026-12-19T12:44:49Z"
+   },
+   "przeliczono": "2026-12-19T22:48:47Z"
   },
   "n20261216002942_inside_bar_US500_4h": {
    "at": "2026-12-16T00:29:43Z",
@@ -1623,7 +1663,11 @@
    ],
    "best_verdict": "odrzucona",
    "title": "Nowość: inside_bar na US500 4h (wyjście: trend)",
-   "author": "generator"
+   "author": "generator",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z"
+   },
+   "przeliczono": "2026-12-19T22:48:47Z"
   },
   "g20261216015001_macd_cross_LINKUSDT_1h": {
    "at": "2026-12-16T01:50:02Z",
@@ -11310,6 +11354,22 @@
    "wersje": {
     "USDJPY": "2026-12-19T12:44:12Z"
    }
+  },
+  "n20261219w_indeks_luka_kontrola": {
+   "at": "2026-12-19T22:48:44Z",
+   "runs": [
+    "n20261219w_indeks_luka_kontrola|US500|30m",
+    "n20261219w_indeks_luka_kontrola|US100|30m",
+    "n20261219w_indeks_luka_kontrola|GER40|30m"
+   ],
+   "best_verdict": "odrzucona",
+   "title": "US500, US100 i GER40 — ta sama gra zaczęta 2,5 godziny po otwarciu (próba kontrolna, 30 min)",
+   "author": "agent-odkrywca",
+   "wersje": {
+    "US500": "2026-12-19T12:44:21Z",
+    "US100": "2026-12-19T12:44:01Z",
+    "GER40": "2026-12-19T12:43:34Z"
+   }
   }
  },
  "struct_hashes": {
@@ -12592,7 +12652,10 @@
   "edaefbe28b85": "n20261219w_indeks_luka_powrot|US100|30m",
   "9f743a582e39": "n20261219w_indeks_luka_powrot|GER40|30m",
   "bc877320a3f9": "n20261219w_usdjpy_gotobi_lato_kontrola|USDJPY|30m",
-  "d9fe262f13fd": "n20261219w_usdjpy_gotobi_rok|USDJPY|30m"
+  "d9fe262f13fd": "n20261219w_usdjpy_gotobi_rok|USDJPY|30m",
+  "85b7a9381bdf": "n20261219w_indeks_luka_kontrola|US500|30m",
+  "e1a78c7a2f4b": "n20261219w_indeks_luka_kontrola|US100|30m",
+  "cac4dc9c938b": "n20261219w_indeks_luka_kontrola|GER40|30m"
  },
  "srs": [
   0.030517,
@@ -14018,7 +14081,21 @@
   -0.011085,
   -0.038828,
   -0.022164,
-  0.05832
+  0.05832,
+  0.028967,
+  0.032957,
+  0.018207,
+  0.014425,
+  0.0228,
+  0.025373,
+  0.040499,
+  0.027213,
+  -0.05898,
+  -0.054619,
+  -0.024889,
+  0.023141,
+  0.021284,
+  0.002867
  ],
  "by_block": {
   "donchian_ens9": {
@@ -14072,11 +14149,11 @@
    }
   },
   "hma_turn": {
-   "runs": 26,
+   "runs": 27,
    "best_score": 3.577677,
    "verdicts": {
     "obiecująca": 11,
-    "słaba": 10,
+    "słaba": 11,
     "odrzucona": 4,
     "kandydat": 1
    }
@@ -14169,11 +14246,11 @@
    }
   },
   "pivot_breakout": {
-   "runs": 108,
+   "runs": 109,
    "best_score": 1.555894,
    "verdicts": {
     "odrzucona": 24,
-    "słaba": 58,
+    "słaba": 59,
     "obiecująca": 26
    }
   },
@@ -14187,12 +14264,12 @@
    }
   },
   "engulfing": {
-   "runs": 89,
+   "runs": 90,
    "best_score": 1.415405,
    "verdicts": {
     "odrzucona": 41,
     "obiecująca": 13,
-    "słaba": 35
+    "słaba": 36
    }
   },
   "ma_cross": {
@@ -14205,11 +14282,11 @@
    }
   },
   "inside_bar": {
-   "runs": 48,
+   "runs": 50,
    "best_score": 2.949441,
    "verdicts": {
-    "słaba": 21,
-    "odrzucona": 17,
+    "słaba": 22,
+    "odrzucona": 18,
     "obiecująca": 10
    }
   },
@@ -14223,20 +14300,20 @@
    }
   },
   "vol_breakout": {
-   "runs": 32,
+   "runs": 34,
    "best_score": 1.843595,
    "verdicts": {
-    "obiecująca": 9,
+    "obiecująca": 10,
     "odrzucona": 8,
-    "słaba": 15
+    "słaba": 16
    }
   },
   "squeeze_release": {
-   "runs": 81,
+   "runs": 82,
    "best_score": 5.371333,
    "verdicts": {
     "odrzucona": 15,
-    "obiecująca": 32,
+    "obiecująca": 33,
     "słaba": 26,
     "kandydat": 8
    }
@@ -14251,22 +14328,22 @@
    }
   },
   "dip_buy": {
-   "runs": 22,
+   "runs": 23,
    "best_score": 1.252793,
    "verdicts": {
     "obiecująca": 4,
-    "słaba": 3,
+    "słaba": 4,
     "odrzucona": 15
    }
   },
   "smma_bands": {
-   "runs": 46,
+   "runs": 48,
    "best_score": 2.81012,
    "verdicts": {
     "odrzucona": 21,
     "kandydat": 7,
     "obiecująca": 8,
-    "słaba": 10
+    "słaba": 12
    }
   },
   "macd_cross": {
@@ -14539,10 +14616,10 @@
    }
   },
   "luka_otwarcia": {
-   "runs": 3,
-   "best_score": -0.157569,
+   "runs": 6,
+   "best_score": -0.126774,
    "verdicts": {
-    "odrzucona": 3
+    "odrzucona": 6
    }
   }
  },
@@ -14560,16 +14637,16 @@
    "configs": 81
   },
   "XAUUSD": {
-   "runs": 223,
-   "configs": 17784
+   "runs": 226,
+   "configs": 18144
   },
   "US500": {
-   "runs": 186,
-   "configs": 14176
+   "runs": 190,
+   "configs": 14329
   },
   "US100": {
-   "runs": 196,
-   "configs": 14064
+   "runs": 202,
+   "configs": 14491
   },
   "BNBUSDT": {
    "runs": 93,
@@ -14604,8 +14681,8 @@
    "configs": 27
   },
   "GER40": {
-   "runs": 10,
-   "configs": 468
+   "runs": 11,
+   "configs": 492
   },
   "XAGUSD": {
    "runs": 6,
@@ -15134,10 +15211,10 @@
   "m20261219130710_obv_cross_XRPUSDT_1h|XRPUSDT|1h": 1,
   "t20261218023000_inside_bar_BTCUSDT_1D|BTCUSDT|1D": 1
  },
- "n_eff_total": 8195.44,
- "sr_n": 87948,
- "sr_m1": 532.606995,
- "sr_m2": 79.549597,
+ "n_eff_total": 8202.35,
+ "sr_n": 88912,
+ "sr_m1": 538.992299,
+ "sr_m2": 79.99399,
  "odjete": {
   "a20261218_para_przeplyw_short|ETHBTC|4h@2026-12-18T07:48:37Z": 2.85,
   "a20261218_para_przeplyw_short|BNBBTC|4h@2026-12-18T07:48:38Z": 2.83,
@@ -15290,6 +15367,17 @@
   "g20261215180612_chop_trend_start_US100_4h|US100|4h@2026-12-15T18:06:12Z": 8.23,
   "g20261215180614_ema_pullback_XAUUSD_4h|XAUUSD|4h@2026-12-15T18:06:15Z": 2.63,
   "t20261215195028_ma_cross_US500_1h|US500|1h@2026-12-15T19:50:31Z": 6.15,
-  "g20261215213214_bb_revert_US500_1D|US500|1D@2026-12-15T21:32:16Z": 7.41
+  "g20261215213214_bb_revert_US500_1D|US500|1D@2026-12-15T21:32:16Z": 7.41,
+  "m20261215213216_hma_turn_US500_1h|US500|1h@2026-12-15T21:32:18Z": 10.44,
+  "t20261215213220_vol_breakout_XAUUSD_1D|XAUUSD|1D@2026-12-15T21:32:22Z": 12.75,
+  "t20261215222531_inside_bar_XAUUSD_1D|XAUUSD|1D@2026-12-15T22:25:33Z": 7.77,
+  "t20261215222540_dip_buy_US500_1h|US500|1h@2026-12-15T22:25:41Z": 3.2,
+  "m20261215225629_smma_bands_US100_4h|US100|4h@2026-12-15T22:56:30Z": 9.16,
+  "m20261215225633_smma_bands_US100_4h|US100|4h@2026-12-15T22:56:33Z": 3.15,
+  "m20261215225634_squeeze_release_US100_1h|US100|1h@2026-12-15T22:56:34Z": 3.1,
+  "m20261215225635_vol_breakout_US100_1D|US100|1D@2026-12-15T22:56:37Z": 12.23,
+  "n20261216002940_engulfing_US100_1D|US100|1D@2026-12-16T00:29:41Z": 6.75,
+  "n20261216002941_pivot_breakout_XAUUSD_4h|XAUUSD|4h@2026-12-16T00:29:42Z": 8.4,
+  "n20261216002942_inside_bar_US500_4h|US500|4h@2026-12-16T00:29:43Z": 2.24
  }
 }
