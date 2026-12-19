@@ -90,6 +90,9 @@ for _m, _v in MARKETS.items():
 # Koszty MEXC (kryterium c10): standardowa stawka bazowa futures wg mexc.com/zero-fee (stan 12.2026): maker 0%, taker 0,04%;
 # plus poślizg 0,005%. Promocje (np. BTC 0%/0,01%, pary „0 Fee Fest”) celowo pomijamy — mogą się skończyć.
 MEXC_COST = dict(comm=0.0004, comm_tp=0.0, slip=0.00005)
+# Wersje danych niezależne od pliku z danymi (np. zmiana kosztów c10 dla par krypto 2026-12-19): przebiegi zakończone
+# wcześniej są nieaktualne i liczą się od nowa. Wersje z przebudowy danych są w data/manifest.json (lab/data.py).
+WERSJE = {"ETHBTC": "2026-12-19T12:50:00Z", "BNBBTC": "2026-12-19T12:50:00Z"}
 
 
 def koszt_wykonania(sym):

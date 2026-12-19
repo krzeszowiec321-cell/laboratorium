@@ -134,7 +134,7 @@ def run_family(s, sym, tf, lg):
     rec = dict(run_id=f"{s['id']}|{sym}|{C.tf_label(tf)}", spec_id=s["id"], title=s["title"], author=s["author"],
                source=s.get("source", ""), market=sym, tf=C.tf_label(tf), side=s["side"], structure=SP.describe(s),
                struct_hash=SP.structure_hash(s, sym, tf), started=store.now(), path=s.get("_path"),
-               track=s.get("track", "glowny"))
+               track=s.get("track", "glowny"), dane_wersja=store.wersja_rynku(sym))
     if not E.available(sym):
         rec.update(verdict="brak danych", reason=f"Brak danych dla {sym}.", finished=store.now(), dur_s=0)
         return rec, 0
@@ -243,13 +243,19 @@ def _best(k, ev):
     return d
 
 
+_POPRZ = {}          # ostatni przebieg każdego run_id (do zastąpienia wkładu przy przeliczeniu na nowych danych)
+
+
 def record(rec, n_configs, lg, s):
+    store.odejmij_stary_wklad(lg, _POPRZ.get(rec["run_id"]))
+    _POPRZ[rec["run_id"]] = rec
     lg["configs"] += int(n_configs)
     lg["runs"] += 1
     if rec.get("sr_daily") is not None and not pd.isna(rec["sr_daily"]):
         lg["srs"].append(float(rec["sr_daily"]))
     lg["n_eff_total"] = float(lg.get("n_eff_total", 0.0)) + float(rec.get("n_eff") or 0.0)
     srl = [x for x in (rec.pop("_sr_list", None) or []) if x is not None and np.isfinite(x)]
+    rec["sr_mom"] = [len(srl), float(np.sum(srl)) if srl else 0.0, float(np.sum(np.square(srl))) if srl else 0.0]
     lg["sr_n"] = int(lg.get("sr_n", 0)) + len(srl)
     lg["sr_m1"] = float(lg.get("sr_m1", 0.0)) + float(np.sum(srl)) if srl else float(lg.get("sr_m1", 0.0))
     lg["sr_m2"] = float(lg.get("sr_m2", 0.0)) + float(np.sum(np.square(srl))) if srl else float(lg.get("sr_m2", 0.0))
@@ -272,15 +278,46 @@ def record(rec, n_configs, lg, s):
               run_id=rec["run_id"], verdict=v)
 
 
+def nieaktualne_rynki(s, lg):
+    """Rynki hipotezy, na których ostatni przebieg był liczony na starszej wersji danych (do ponownego przeliczenia)."""
+    d = lg["done"].get(s["id"])
+    if not d:
+        return []
+    wers = d.get("wersje") or {}
+    out = []
+    for sym in s["markets"]:
+        w = store.wersja_rynku(sym)
+        if not w:
+            continue
+        if sym in wers:
+            if (wers[sym] or "") < w:
+                out.append(sym)
+        elif (d.get("at") or "") < w:
+            out.append(sym)
+    return out
+
+
 def pick_next(specs, lg, wait_days=3, track=None):
     """Następna hipoteza wg priorytetu. Hipoteza czeka na dane (do wait_days dni od pierwszego zauważenia),
-    jeśli któregoś z jej rynków jeszcze nie ma — potem idzie z tym, co jest."""
+    jeśli któregoś z jej rynków jeszcze nie ma — potem idzie z tym, co jest. Hipotezy już zrobione wracają, jeśli
+    któryś ich rynek dostał nową wersję danych (wtedy liczone są tylko te rynki: pole _tylko)."""
     import datetime as dt
-    todo = [s for s in specs if s["id"] not in lg["done"] and (track is None or s.get("track", "glowny") == track)]
+    todo = []
+    for s in specs:
+        if track is not None and s.get("track", "glowny") != track:
+            continue
+        if s["id"] not in lg["done"]:
+            todo.append(s)
+            continue
+        stare = [m for m in nieaktualne_rynki(s, lg) if E.available(m)]
+        if stare:
+            todo.append(dict(s, _tylko=stare))
     todo.sort(key=lambda s: (s["priority"], s.get("_path", "")))
     seen = lg.setdefault("seen", {})
     now = dt.datetime.now(dt.timezone.utc)
     for s in todo:
+        if s.get("_tylko"):
+            return s
         avail = [E.available(m) for m in s["markets"]]
         if all(avail):
             return s
@@ -292,10 +329,12 @@ def pick_next(specs, lg, wait_days=3, track=None):
 
 
 def process_spec(s, lg, deadline=None):
-    store.log("start", f"Testuję: {s['title']} ({', '.join(s['markets'])}; {', '.join(C.tf_label(t) for t in s['tfs'])})",
-              spec_id=s["id"])
+    tylko = s.get("_tylko")
+    rynki = tylko or s["markets"]
+    store.log("start", f"{'Przeliczam na nowych danych' if tylko else 'Testuję'}: {s['title']} ({', '.join(rynki)}; "
+                       f"{', '.join(C.tf_label(t) for t in s['tfs'])})", spec_id=s["id"])
     recs = []
-    for sym in s["markets"]:
+    for sym in rynki:
         for tf in s["tfs"]:
             try:
                 rec, n = run_family(s, sym, tf, lg)
@@ -311,9 +350,18 @@ def process_spec(s, lg, deadline=None):
             print(f"  {rec['run_id']}: {rec['verdict']} ({rec.get('dur_s')} s) {rec.get('reason', '')}", flush=True)
             E.clear_cache() if len(E._BASE) > 6 else None
     best = max(recs, key=lambda r: store.VERDICT_RANK.get(r["verdict"], 0)) if recs else None
-    lg["done"][s["id"]] = dict(at=store.now(), runs=[r["run_id"] for r in recs], best_verdict=best["verdict"] if best else None,
-                               title=s["title"], author=s["author"])
-    lg["hypotheses"] += 1
+    if tylko and s["id"] in lg["done"]:
+        d = lg["done"][s["id"]]
+        nowe = {r["run_id"] for r in recs}
+        d["runs"] = [x for x in d.get("runs", []) if x not in nowe] + [r["run_id"] for r in recs]
+        wers = d.setdefault("wersje", {})
+        for sym in tylko:
+            wers[sym] = store.wersja_rynku(sym)
+        d["przeliczono"] = store.now()
+    else:
+        lg["done"][s["id"]] = dict(at=store.now(), runs=[r["run_id"] for r in recs], best_verdict=best["verdict"] if best else None,
+                                   title=s["title"], author=s["author"], wersje={m: store.wersja_rynku(m) for m in s["markets"]})
+        lg["hypotheses"] += 1
     return recs
 
 
@@ -327,6 +375,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     t_end = time.time() + a.budget * 60
     lg = store.ledger()
+    try:
+        store.oczysc_nieaktualne()
+        _POPRZ.clear()
+        _POPRZ.update({r.get("run_id"): r for r in store.all_runs()})
+    except Exception as e:
+        traceback.print_exc()
+        store.log("blad", f"czyszczenie nieaktualnych przebiegów: {type(e).__name__}: {str(e)[:200]}")
     n_done = 0
     if a.spec:
         specs, errs = SP.load_queue(os.path.dirname(os.path.abspath(a.spec)))

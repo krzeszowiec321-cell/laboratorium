@@ -271,18 +271,46 @@ BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
 
 
-def _parse_histdata(txt):
-    """Linie 'YYYYMMDD HHMMSS;open;high;low;close;vol' w czasie EST bez zmiany czasu (UTC-5) -> tablica (ts UTC ms, o,h,l,c,v)."""
+NY = "America/New_York"
+
+
+def _histdata_rows(txt):
+    """Linie 'YYYYMMDD HHMMSS;open;high;low;close;vol' -> (czas lokalny bez strefy, ms; tablica o,h,l,c)."""
     rows = [ln.split(";") for ln in txt.splitlines() if ln[:1].isdigit()]
     if not rows:
+        return np.zeros(0, np.int64), np.zeros((0, 4))
+    loc = pd.to_datetime([r[0] for r in rows], format="%Y%m%d %H%M%S")
+    a = np.array([[float(x) for x in r[1:5]] for r in rows])
+    return loc.values.astype("datetime64[ms]").astype(np.int64), a
+
+
+def ny_do_utc(loc_ms):
+    """Czas lokalny Nowego Jorku (z czasem letnim USA) -> UTC ms. Godzin nieistniejących/podwójnych (niedziela 2:00)
+    rynki nie mają, więc przesunięcie do przodu / NaT to tylko zabezpieczenie."""
+    if len(loc_ms) == 0:
+        return np.zeros(0, np.int64)
+    t = pd.DatetimeIndex(pd.to_datetime(np.asarray(loc_ms), unit="ms")).tz_localize(NY, ambiguous="NaT", nonexistent="shift_forward")
+    out = t.tz_convert("UTC").tz_localize(None)
+    v = out.values.astype("datetime64[ms]").astype(np.int64)
+    v[pd.isna(out)] = np.iinfo(np.int64).min
+    return v
+
+
+def _parse_histdata(txt, stary=False):
+    """HistData -> tablica (ts UTC ms, o,h,l,c,v). Od 2026-12-19 czas pliku traktujemy jako czas Nowego Jorku z czasem
+    letnim (wcześniej stałe UTC-5, przez co latem dane były o +1 h za późno). stary=True: dawna konwersja (tylko do
+    rozpoznania barów zapisanych starą metodą)."""
+    loc, a = _histdata_rows(txt)
+    if len(loc) == 0:
         return np.zeros((0, 6))
-    ts = pd.to_datetime([r[0] for r in rows], format="%Y%m%d %H%M%S") + pd.Timedelta(hours=5)
-    a = np.array([[float(x) for x in r[1:6]] for r in rows])
-    return np.column_stack([ts.values.astype("datetime64[ms]").astype(np.int64), a[:, :4], np.ones(len(a))])
+    ts = loc + 5 * 3600000 if stary else ny_do_utc(loc)
+    ok = ts != np.iinfo(np.int64).min
+    return np.column_stack([ts[ok], a[ok], np.ones(int(ok.sum()))])
 
 
-def fetch_histdata_period(pair, year, month=None):
-    """Jeden plik M1 z histdata.com (rok albo miesiąc bieżącego roku). Zwraca tablicę albo None."""
+def fetch_histdata_period(pair, year, month=None, oba=False):
+    """Jeden plik M1 z histdata.com (rok albo miesiąc bieżącego roku). Zwraca tablicę albo None.
+    oba=True: para (nowa konwersja czasu, stara konwersja) — do przebudowy danych."""
     base = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/"
     ref = base + (f"{pair}/{year}/{month}" if month else f"{pair}/{year}")
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -301,40 +329,42 @@ def fetch_histdata_period(pair, year, month=None):
         return None
     z = zipfile.ZipFile(io.BytesIO(raw))
     names = [n for n in z.namelist() if n.lower().endswith(".csv")]
-    return _parse_histdata(z.read(names[0]).decode("utf-8", "ignore")) if names else None
+    if not names:
+        return None
+    txt = z.read(names[0]).decode("utf-8", "ignore")
+    return (_parse_histdata(txt), _parse_histdata(txt, stary=True)) if oba else _parse_histdata(txt)
 
 
-def fetch_histdata(sym, start_ms, log=print):
-    """Cała dostępna historia od start_ms: pełne lata jako pliki roczne, bieżący rok miesiącami."""
+def fetch_histdata(sym, start_ms, log=print, oba=False):
+    """Cała dostępna historia od start_ms: pełne lata jako pliki roczne, bieżący rok miesiącami.
+    Zwraca bary 5m po nowej konwersji czasu, wyrównane tydzień po tygodniu (wyrownaj_czas). oba=True: także bary 5m
+    po starej konwersji (do rozpoznania w starych danych barów, które pochodziły z HistData)."""
     pair = C.MARKETS[sym].get("histdata") or HISTDATA[sym]
     now = pd.Timestamp.utcnow().tz_localize(None)
     y0 = pd.Timestamp(start_ms, unit="ms").year
-    parts = []
-    for y in range(y0, now.year):
+    parts, parts_old = [], []
+    okresy = [(y, None) for y in range(y0, now.year)] + [(now.year, m) for m in range(1, now.month + 1)]
+    for y, m in okresy:
+        nazwa = f"{y}" if m is None else f"{y}-{m:02d}"
         try:
-            a = fetch_histdata_period(pair, y)
+            r = fetch_histdata_period(pair, y, m, oba=True)
         except Exception as e:
-            a = None
-            log(f"    histdata {pair} {y}: {type(e).__name__}: {e}")
-        if a is not None and len(a):
-            parts.append(a)
-            log(f"    histdata {pair} {y}: {len(a)} min")
-        time.sleep(1.0)
-    for m in range(1, now.month + 1):
-        try:
-            a = fetch_histdata_period(pair, now.year, m)
-        except Exception as e:
-            a = None
-            log(f"    histdata {pair} {now.year}-{m:02d}: {type(e).__name__}: {e}")
-        if a is not None and len(a):
-            parts.append(a)
-            log(f"    histdata {pair} {now.year}-{m:02d}: {len(a)} min")
+            r = None
+            log(f"    histdata {pair} {nazwa}: {type(e).__name__}: {e}")
+        if r is not None and len(r[0]):
+            parts.append(r[0]); parts_old.append(r[1])
+            log(f"    histdata {pair} {nazwa}: {len(r[0])} min")
         time.sleep(1.0)
     if not parts:
-        return np.zeros((0, 6))
-    a = np.vstack(parts)
-    a = a[a[:, 0] >= start_ms]
-    return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5])
+        return (np.zeros((0, 6)), np.zeros((0, 6))) if oba else np.zeros((0, 6))
+    def _5m(lst):
+        a = np.vstack(lst)
+        a = a[a[:, 0] >= start_ms]
+        return to5m(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5])
+    nowe, zle_dni = wyrownaj_czas(sym, _5m(parts), log=log)
+    if zle_dni:
+        _dopisz_braki(sym, zle_dni)
+    return (nowe, _5m(parts_old)) if oba else nowe
 
 
 def match_scale(new, old, fixed=None):
@@ -355,6 +385,184 @@ def match_scale(new, old, fixed=None):
             out = new.copy(); out[:, 1:5] /= f
             return out
     return None
+
+
+# ----------------------------------------------------------------------------- wyrównanie czasu (tydzień po tygodniu)
+def kotwica(sym):
+    """Znak rozpoznawczy właściwej godziny na danym rynku:
+    otwarcie_de — skok zmienności po otwarciu Xetra o 9:00 czasu Berlina (GER40),
+    tydzien_fx — otwarcie tygodnia w niedzielę o 17:00 czasu Nowego Jorku (waluty),
+    przerwa — codzienna przerwa 17:00–18:00 czasu Nowego Jorku (metale, ropa, indeksy USA; jak na CME)."""
+    if sym == "GER40":
+        return "otwarcie_de"
+    return "tydzien_fx" if C.MARKETS[sym].get("group") == "fx" else "przerwa"
+
+
+def _tydzien(ts_ms):
+    """Poniedziałek tygodnia handlowego (czas NY; niedzielne popołudnie i wieczór należą do następnego tygodnia)."""
+    ny = pd.DatetimeIndex(pd.to_datetime(ts_ms, unit="ms")).tz_localize("UTC").tz_convert(NY)
+    sh = (ny + pd.Timedelta(hours=8)).tz_localize(None).normalize()     # niedziela od 16:00 NY = nowy tydzień
+    return (sh - pd.to_timedelta(sh.dayofweek, unit="D")).values, ny
+
+
+def przesuniecia_tygodni(sym, a):
+    """Dla każdego tygodnia: przesunięcie czasu w godzinach (dane − prawda) albo None, gdy znak jest niewyraźny.
+    Zwraca DataFrame [tydzien, przes, pewne]."""
+    if len(a) == 0:
+        return pd.DataFrame(columns=["tydzien", "przes", "pewne"])
+    tyg, ny = _tydzien(a[:, 0])
+    k = kotwica(sym)
+    out = []
+    if k == "przerwa":
+        df = pd.DataFrame({"t": tyg, "h": ny.hour, "wd": ny.dayofweek})
+        df = df[df.wd < 4]
+        c = df.groupby(["t", "h"]).size().unstack(fill_value=0).reindex(columns=range(24), fill_value=0)
+        baza = c[[10, 11, 12, 13]].median(axis=1)
+        okno = c[[15, 16, 17, 18, 19, 20]]
+        h = okno.idxmin(axis=1)
+        mn = okno.min(axis=1)
+        for t in c.index:
+            pewne = baza[t] >= 20 and mn[t] <= 0.3 * baza[t]
+            out.append((t, int(h[t]) - 17 if pewne else None, bool(pewne)))
+    elif k == "tydzien_fx":
+        gap = np.r_[np.inf, np.diff(a[:, 0])] > 30 * 3600 * 1000
+        for t, x in zip(tyg[gap], ny[gap]):
+            g = x.hour + x.minute / 60.0
+            p = int(round(g - 17.0))
+            pewne = abs(g - (17.0 + p)) <= 0.25
+            out.append((t, p if pewne else None, bool(pewne)))
+    else:
+        be = pd.DatetimeIndex(pd.to_datetime(a[:, 0], unit="ms")).tz_localize("UTC").tz_convert("Europe/Berlin")
+        rng = a[:, 2] - a[:, 3]
+        df = pd.DataFrame({"t": tyg, "d": be.tz_localize(None).normalize(), "h": be.hour, "m": be.minute, "wd": be.dayofweek, "r": rng})
+        df = df[df.wd < 5]
+        med = df[(df.h >= 7) & (df.h < 17)].groupby("d").r.median()
+        df["rn"] = df.r / df.d.map(med)
+        x = df[df.m < 15].groupby(["t", "h"]).rn.mean().unstack()
+        for t in x.index:
+            w = x.loc[t].reindex([8, 9, 10])
+            if w.isna().any():
+                out.append((t, None, False)); continue
+            srt = w.sort_values(ascending=False)
+            pewne = srt.iloc[0] >= 1.3 * srt.iloc[1]
+            out.append((t, int(srt.index[0]) - 9 if pewne else None, bool(pewne)))
+    return pd.DataFrame(out, columns=["tydzien", "przes", "pewne"]).drop_duplicates("tydzien", keep="first")
+
+
+def wyrownaj_czas(sym, a, log=print):
+    """Poprawia tygodnie z wyraźnym przesunięciem o ±1 h (np. HistData w niektórych latach przełączało czas według
+    innego kalendarza). Tygodnie z wyraźnym przesunięciem większym niż 1 h są usuwane, a ich dni trafiają na listę
+    braków (do uzupełnienia z Dukascopy). Zwraca (tablica, lista dni do pobrania)."""
+    if len(a) == 0:
+        return a, []
+    pt = przesuniecia_tygodni(sym, a)
+    tyg, _ = _tydzien(a[:, 0])
+    mapa = {t: p for t, p in zip(pt.tydzien, pt.przes) if p is not None}
+    przes = np.array([mapa.get(t, 0) or 0 for t in tyg])
+    popr = np.isin(przes, [-1, 1])
+    zle = np.abs(przes) > 1
+    b = a.copy()
+    b[popr, 0] -= przes[popr] * 3600000
+    zle_dni = sorted({pd.Timestamp(int(x), unit="ms").normalize() for x in a[zle, 0]})
+    zle_dni = [d for d in zle_dni if d.dayofweek < 5]
+    b = b[~zle]
+    b = b[np.argsort(b[:, 0], kind="stable")]
+    b = b[np.r_[True, np.diff(b[:, 0]) > 0]]
+    n_t = len(mapa)
+    log(f"  {sym}: wyrównanie czasu ({kotwica(sym)}): tygodni z wyraźnym znakiem {n_t}, w porządku "
+        f"{sum(1 for p in mapa.values() if p == 0)}, poprawionych o ±1 h {sum(1 for p in mapa.values() if abs(p) == 1)}, "
+        f"usuniętych (przesunięcie > 1 h) {sum(1 for p in mapa.values() if abs(p) > 1)}; niewyraźnych {int((~pt.pewne).sum())}")
+    return b, zle_dni
+
+
+def diagnoza(sym, a, od=None, do=None):
+    """Kontrola po fakcie: odsetek miesięcy, w których przeważają tygodnie z właściwą godziną (przesunięcie 0)."""
+    pt = przesuniecia_tygodni(sym, a)
+    pt = pt[pt.pewne]
+    if od is not None:
+        pt = pt[pt.tydzien >= np.datetime64(od)]
+    if do is not None:
+        pt = pt[pt.tydzien < np.datetime64(do)]
+    if pt.empty:
+        return dict(miesiecy=0, dobre=None, zle=[])
+    pt = pt.assign(m=pd.to_datetime(pt.tydzien).dt.strftime("%Y-%m"))
+    m = pt.groupby("m").przes.agg(lambda x: (x == 0).mean())
+    return dict(miesiecy=int(len(m)), dobre=round(float((m >= 0.5).mean()), 4), zle=list(m[m < 0.5].index))
+
+
+# ----------------------------------------------------------------------------- dziury w środku historii
+def _plik(sym, rodzaj):
+    return os.path.join(C.DATA, f"{sym}_{rodzaj}.json")
+
+
+def _wczytaj_dni(sym, rodzaj):
+    p = _plik(sym, rodzaj)
+    return [pd.Timestamp(x) for x in json.load(open(p))] if os.path.exists(p) else []
+
+
+def _zapisz_dni(sym, rodzaj, dni):
+    with open(_plik(sym, rodzaj), "w") as f:
+        json.dump(sorted({f"{pd.Timestamp(d):%Y-%m-%d}" for d in dni}), f)
+
+
+def _dopisz_braki(sym, dni):
+    _zapisz_dni(sym, "missing", list(_wczytaj_dni(sym, "missing")) + list(dni))
+
+
+def luki(sym, a, do=None):
+    """Dni robocze (pon–pt, bez 25.12 i 1.01) od startu rynku do wczoraj bez żadnej świecy, z pominięciem dni
+    potwierdzonych jako puste (Dukascopy też nie ma danych — święta)."""
+    start = pd.Timestamp(C.MARKETS[sym]["start"]).normalize()
+    koniec = (do or (pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=1)))
+    dni = pd.date_range(start, koniec, freq="D")
+    dni = dni[(dni.dayofweek < 5) & ~((dni.month == 12) & (dni.day == 25)) & ~((dni.month == 1) & (dni.day == 1))]
+    sa = set(pd.DatetimeIndex(pd.to_datetime(np.unique(a[:, 0] // C.DAY) * C.DAY, unit="ms"))) if len(a) else set()
+    puste = set(_wczytaj_dni(sym, "puste"))
+    return [d for d in dni if d not in sa and d not in puste]
+
+
+# ----------------------------------------------------------------------------- przebudowa i wersja danych
+def zapisz_wersje(sym, powod):
+    w = dict(wersja=pd.Timestamp.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), powod=powod)
+    with open(_plik(sym, "wersja"), "w") as f:
+        json.dump(w, f, ensure_ascii=False)
+    return w
+
+
+def przebuduj(sym, log=print, min_zgodnosc=0.97):
+    """Przebudowa historii rynku z HistData nową konwersją czasu. Bary, które w starych danych pochodziły z HistData
+    (identyczne z dawną konwersją), są zastępowane nowymi; bary z Dukascopy zostają. Potem kontrola obcych odcinków,
+    dziury → lista braków (uzupełni `update` z Dukascopy) i nowa wersja danych."""
+    cfg = C.MARKETS[sym]
+    if cfg["source"] != "dukascopy" or not (cfg.get("histdata") or sym in HISTDATA):
+        log(f"  {sym}: nie pochodzi z HistData — przebudowa niepotrzebna")
+        return None
+    old = load_existing(sym)
+    start_ms = pd.Timestamp(cfg["start"]).value // 10**6 - 40 * C.DAY
+    nowe, stare = fetch_histdata(sym, start_ms, log, oba=True)
+    if len(nowe) == 0:
+        raise RuntimeError("HistData nie zwróciło danych — stare dane bez zmian")
+    zostaw = old
+    if len(old):
+        st = stare[np.argsort(stare[:, 0], kind="stable")]
+        i = np.minimum(np.searchsorted(st[:, 0], old[:, 0]), len(st) - 1)
+        hit = (st[i, 0] == old[:, 0]) & (np.abs(st[i, 4] - old[:, 4]) <= 1e-9 * np.abs(old[:, 4]) + 1e-12)
+        w_zakresie = (old[:, 0] >= st[0, 0]) & (old[:, 0] <= st[-1, 0])
+        zg = float(hit[w_zakresie].mean()) if w_zakresie.any() else 1.0
+        log(f"  {sym}: stare bary z HistData rozpoznane: {int(hit.sum())} z {int(w_zakresie.sum())} w zakresie HistData "
+            f"({100 * zg:.2f}%); zostaje {int((~hit).sum())} barów z innych źródeł (Dukascopy)")
+        if sym != "GER40" and zg < min_zgodnosc:
+            raise RuntimeError(f"za mała zgodność starych danych z HistData ({100 * zg:.1f}%) — przerywam, dane bez zmian")
+        zostaw = old[~hit]
+    nowe, zle_obce = sanity_fix(sym, nowe)
+    a = merge_save(sym, nowe, zostaw)          # przy tym samym czasie wygrywa Dukascopy (dopisane jako drugie)
+    braki = set(_wczytaj_dni(sym, "missing")) | set(zle_obce) | set(luki(sym, a))
+    _zapisz_dni(sym, "missing", braki)
+    w = zapisz_wersje(sym, "przebudowa 2026-12-19: czas HistData jako Nowy Jork z czasem letnim, wyrównanie tygodni, dziury do uzupełnienia")
+    d = diagnoza(sym, a)
+    log(f"  {sym}: po przebudowie {len(a)} barów; brakujących dni {len(braki)}; miesiące z właściwą godziną: "
+        f"{d['dobre']} z {d['miesiecy']}; wersja {w['wersja']}")
+    return a
 
 
 # ----------------------------------------------------------------------------- kontrola jakości
@@ -415,6 +623,14 @@ def update(sym, log=print):
                 log(f"  {sym}: HistData {len(hd)} barów 5m, do {pd.Timestamp(a_cur[-1, 0], unit='ms')}")
         mpath = os.path.join(C.DATA, f"{sym}_missing.json")
         missing = [pd.Timestamp(x) for x in json.load(open(mpath))] if os.path.exists(mpath) else []
+        if len(a_cur):                                   # dziury w środku historii (nie tylko na końcu)
+            dz = luki(sym, a_cur, do=pd.Timestamp(int(a_cur[-1, 0]) - 3 * C.DAY, unit="ms").normalize())
+            nowe_dz = sorted(set(dz) - set(missing))
+            if nowe_dz:
+                log(f"  {sym}: dziury w środku historii: {len(nowe_dz)} dni roboczych bez świec (np. {nowe_dz[0]:%Y-%m-%d})")
+                missing = sorted(set(missing) | set(nowe_dz))
+                with open(mpath, "w") as f:
+                    json.dump([f"{d:%Y-%m-%d}" for d in missing], f)
         a_cur, bad_days = sanity_fix(sym, a_cur)
         if bad_days:
             np.save(path(sym), a_cur)
@@ -432,9 +648,14 @@ def update(sym, log=print):
             if time.time() > deadline:
                 log(f"  {sym}: koniec budżetu czasu; zostało {len(todo) - i} dni na następną aktualizację")
                 break
-            got, failed = fetch_dukascopy(cfg["duka"], None, days=todo[i:i + 60])
+            porcja = todo[i:i + 60]
+            got, failed = fetch_dukascopy(cfg["duka"], None, days=porcja)
             failed_all += failed
-            done_days += len(todo[i:i + 60])
+            done_days += len(porcja)
+            z_danymi = set(pd.DatetimeIndex(pd.to_datetime(np.unique(got[:, 0] // C.DAY) * C.DAY, unit="ms"))) if len(got) else set()
+            puste = [d for d in porcja if d not in set(failed) and d not in z_danymi and d.dayofweek < 5]
+            if puste:                                    # Dukascopy też nic nie ma (święto) — nie pytamy ponownie
+                _zapisz_dni(sym, "puste", _wczytaj_dni(sym, "puste") + puste)
             if len(got):
                 got = match_scale(got, a_cur, cfg.get("duka_scale"))
                 if got is None:
@@ -487,6 +708,9 @@ def write_manifest(failed=()):
         mp = os.path.join(C.DATA, f"{sym}_missing.json")
         if os.path.exists(mp) and man["markets"].get(sym):
             man["markets"][sym]["missing_days"] = len(json.load(open(mp)))
+        wp = _plik(sym, "wersja")
+        if os.path.exists(wp) and man["markets"].get(sym):
+            man["markets"][sym]["wersja"] = json.load(open(wp)).get("wersja")
     with open(os.path.join(C.DATA, "manifest.json"), "w") as f:
         json.dump(man, f, indent=1)
     return man
@@ -507,7 +731,7 @@ def clean(sym):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["update", "info", "manifest", "clean"])
+    ap.add_argument("cmd", choices=["update", "info", "manifest", "clean", "przebuduj", "diagnoza"])
     ap.add_argument("--markets", nargs="*", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "info":
@@ -520,6 +744,24 @@ def main(argv=None):
         for sym in (a.markets or list(C.MARKETS)):
             if os.path.exists(path(sym)):
                 clean(sym)
+        return
+    if a.cmd == "diagnoza":
+        for sym in (a.markets or [m for m, v in C.MARKETS.items() if v["source"] == "dukascopy"]):
+            if os.path.exists(path(sym)):
+                d = diagnoza(sym, load_existing(sym))
+                print(f"{sym}: miesiące z właściwą godziną {d['dobre']} z {d['miesiecy']}; złe: {', '.join(d['zle'][:12])}"
+                      f"{' …' if len(d['zle']) > 12 else ''}; dziury: {len(luki(sym, load_existing(sym)))}")
+        return
+    if a.cmd == "przebuduj":
+        fails = []
+        for sym in (a.markets or []):
+            try:
+                przebuduj(sym)
+            except Exception as e:
+                print(f"  {sym}: przebudowa NIEUDANA {type(e).__name__}: {e}", flush=True)
+                fails.append(sym)
+        if fails:
+            sys.exit(1)
         return
     syms = a.markets or list(C.MARKETS)
     fails = []

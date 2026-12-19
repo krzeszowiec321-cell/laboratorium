@@ -146,7 +146,7 @@ def sync_proposals():
         if p["run_id"] in known:
             continue
         rec = find_run(p["run_id"])
-        if rec is None:
+        if rec is None or store.nieaktualny(rec):
             continue
         fin.append(dict(strategy_hash=rec.get("strategy_hash"), run_id=p["run_id"], title=rec["title"], market=rec["market"],
                         tf=rec["tf"], side=rec["side"], params=rec["best"]["params"], spec_id=rec["spec_id"],

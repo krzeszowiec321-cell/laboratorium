@@ -40,7 +40,7 @@ def _f(x, d=2):
 
 
 def summary(since=None, track=None):
-    runs = store.all_runs()
+    runs = store.all_runs(aktualne=True)
     if since:
         runs = [r for r in runs if r.get("finished", "") >= since]
     if track:

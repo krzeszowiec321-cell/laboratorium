@@ -50,10 +50,10 @@ def write_all(lg, run_info=None):
                   tfs=[C.tf_label(t) for t in s["tfs"]], side=s["side"], structure=SP.describe(s), source=s.get("source", ""),
                   path=s.get("_path")) for s in specs if s["id"] not in lg["done"]]
     queue.sort(key=lambda q: (q["priority"], q["path"] or ""))
-    runs = store.recent_runs(400)
+    runs = [r for r in store.recent_runs(400) if not store.nieaktualny(r)]
     lb = store.leaderboard()
     verdicts = {}
-    for r in store.all_runs():
+    for r in store.all_runs(aktualne=True):
         verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
     regs = load_all()
     blocks = [dict(name=b.name, kind=b.kind, desc=b.desc, mode=b.mode, tags=list(b.tags), auto=b.auto,

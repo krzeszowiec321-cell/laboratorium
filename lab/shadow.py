@@ -25,9 +25,12 @@ def main():
                             holdout={"mexc_Rtr": ((r.get("checks") or {}).get("mexc") or {}).get("valid")}))
     obs = obs[:20]
     out = []
+    from .holdout import find_run
     for f in fin + obs:
         if f.get("status") not in ("w teście w przód",) or not f.get("shadow_from"):
             continue
+        if f.get("kind") != "obserwacja" and store.nieaktualny(find_run(f["run_id"]) or {}):
+            continue                                     # finalista policzony na starszej wersji danych
         s = find_spec(f["spec_id"])
         if s is None or not E.available(f["market"]):
             continue

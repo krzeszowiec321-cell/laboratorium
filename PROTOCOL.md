@@ -62,5 +62,17 @@ Opóźnienie wejścia o 1 bar, przesunięcie siatki barów o pół interwału, w
 Poprawki 2026-12-19:
 - c10 i HOLDOUT liczą koszty wykonania według rynku (wyżej); wcześniej wszystkie rynki miały koszty MEXC.
 - Pogłębione testy (opóźnienie o 1 świecę, przesunięcie o pół świecy, walk-forward) obejmują też dział nowości: do 2 wpisów na cykl.
-- Dane z HistData: czas liczony w strefie Nowego Jorku z czasem letnim (wcześniej stałe UTC−5, przez co latem dane były przesunięte o +1 h). Wyniki rynków spoza krypto w USDT przeliczono od nowa po przebudowie danych (stare przebiegi w `results/archiwum/`).
+- Dane z HistData: czas liczony w strefie Nowego Jorku z czasem letnim. Wcześniej było to stałe UTC−5, przez co latem dane były przesunięte o +1 h; widać to po ruchu otwarcia DAX o 10:00 zamiast 9:00 i po przerwie ropy o 18:00 zamiast 17:00 czasu NY. Do tego każdy tydzień jest sprawdzany po znaku rozpoznawczym rynku:
+  - przerwa 17:00–18:00 NY dla metali, ropy i indeksów USA;
+  - otwarcie tygodnia w niedzielę o 17:00 NY dla walut;
+  - skok zmienności o 9:00 w Berlinie dla GER40.
+
+  Tygodnie przesunięte o ±1 h są poprawiane. Tygodnie przesunięte bardziej (np. ropa w 2011 roku) są usuwane i pobierane z Dukascopy.
+- Dziury w środku historii (dni robocze bez świec, np. ropa od 12.2023 do 2026) trafiają na listę braków i są pobierane z Dukascopy. Dni, w których Dukascopy też nic nie ma (święta), są zapamiętywane w `<rynek>_puste.json`. Kwarantanna bez zmian: rynek z ponad 20 brakującymi dniami jest niedostępny, dopóki dane się nie uzupełnią.
+- Wersje danych: przebudowa zapisuje wersję rynku w manifeście danych. Wersje niezależne od danych (np. koszty c10 dla ETH/BTC i BNB/BTC) są w `config.WERSJE`. Każdy przebieg zapisuje `dane_wersja`. Przebieg na starszej wersji jest nieaktualny:
+  - znika z rankingów (kopia trafia do `results/archiwum/`);
+  - nie liczy się do portfela, obserwacji ani finalistów;
+  - jego hipoteza wraca do kolejki tylko dla tych rynków.
+
+  Wkład starego przebiegu w rejestr prób do c11 jest odejmowany dopiero przy przeliczeniu, więc poprzeczka deflowanego Sharpe'a chwilowo nie spada. Momenty SR dla przebiegów sprzed 2026-12-19 nie były zapisywane osobno i zostają w rejestrze (przybliżenie).
 

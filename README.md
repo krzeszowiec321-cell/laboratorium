@@ -73,3 +73,7 @@ python -m lab.data update --markets BTCUSDT   # dane
 python -m lab.runner --budget 5               # cykl
 python -m pytest -q tests                     # testy
 ```
+
+### Poprawka danych (2026-12-19)
+Historia rynków spoza krypto (HistData) była latem przesunięta o godzinę. Dane zostały przebudowane z poprawnym czasem i sprawdzone tydzień po tygodniu, a dziury w historii uzupełnione z Dukascopy. Workflow „Dane” ma do tego przycisk `przebuduj = tak`; diagnozę pokazuje `python -m lab.data diagnoza`. Przebiegi policzone na starych danych są nieaktualne: zniknęły z rankingów i przeliczają się same w kolejnych cyklach. Szczegóły w `PROTOCOL.md`, w sekcji „Poprawki 2026-12-19”.
+

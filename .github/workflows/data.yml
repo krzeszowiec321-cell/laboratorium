@@ -4,12 +4,20 @@ on:
   schedule:
     - cron: "23 1,7,13,19 * * *"
   workflow_dispatch:
+    inputs:
+      przebuduj:
+        description: "tak = przebuduj historię rynków CFD/FX z HistData (nowy czas, wyrównanie tygodni, dziury)"
+        default: "nie"
 
 permissions:
   contents: write
 
 env:
   PYTHONUNBUFFERED: "1"
+
+concurrency:
+  group: dane
+  cancel-in-progress: false
 
 jobs:
   wydanie:
@@ -80,7 +88,14 @@ jobs:
           mkdir -p data
           gh release download dane -p "${{ matrix.rynek }}_5m.npy" -D data --clobber || true
           gh release download dane -p "${{ matrix.rynek }}_missing.json" -D data --clobber || true
+          gh release download dane -p "${{ matrix.rynek }}_puste.json" -D data --clobber || true
+          gh release download dane -p "${{ matrix.rynek }}_wersja.json" -D data --clobber || true
+      - name: Przebudowa historii (HistData z nowym czasem, wyrównanie tygodni, dziury)
+        if: github.event.inputs.przebuduj == 'tak'
+        continue-on-error: true
+        run: python -m lab.data przebuduj --markets ${{ matrix.rynek }}
       - name: Kontrola jakości (obce odcinki danych)
+        if: github.event.inputs.przebuduj != 'tak'
         run: python -m lab.data clean --markets ${{ matrix.rynek }}
       - name: Wyślij po kontroli
         env:
@@ -99,6 +114,10 @@ jobs:
         run: |
           ls data/${{ matrix.rynek }}_* >/dev/null 2>&1 || exit 0
           gh release upload dane data/${{ matrix.rynek }}_* --clobber
+      - name: Diagnoza czasu po aktualizacji
+        if: always()
+        continue-on-error: true
+        run: python -m lab.data diagnoza --markets ${{ matrix.rynek }}
 
   koniec:
     needs: [krypto, cfd]
@@ -120,7 +139,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p data
-          gh release download dane -p '*.npy' -p '*_missing.json' -D data --clobber
+          gh release download dane -p '*.npy' -p '*_missing.json' -p '*_wersja.json' -D data --clobber
       - name: Spis danych (manifest)
         env:
           GH_TOKEN: ${{ github.token }}
