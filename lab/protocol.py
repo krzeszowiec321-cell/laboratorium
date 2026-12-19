@@ -9,7 +9,7 @@ c6  niezależność: co najmniej połowa rynków kontrolnych (>= 30 transakcji; 
 c7  PBO rodziny (CSCV, <= 200 zestawów) <= 0,3
 c8  istotność: statystyka t (TRAIN+VALID) >= 2 i suma R w VALID >= 8 R/rok (dzienne: 4 R/rok)
 c9  losowe wejścia (ta sama strona, czas trzymania, ryzyko): p <= 0,05
-c10 koszty MEXC (taker 0,04%): R/transakcję > 0 w TRAIN i VALID
+c10 koszty wykonania: R/transakcję > 0 w TRAIN i VALID (krypto w USDT: MEXC taker 0,04%; pary krypto: MEXC ×2, dwie nogi; FX, surowce, indeksy: koszty rynku ×2)
 c11 deflowany Sharpe (Bailey, López de Prado) >= 0,95; liczba prób = efektywna liczba niezależnych zestawów
     w całym laboratorium (suma po przebiegach, z korelacji dziennych wyników), wariancja = ze wszystkich zestawów
 """
@@ -28,7 +28,7 @@ CRITERIA = {
     "c7": "PBO",
     "c8": "istotność",
     "c9": "losowe wejścia",
-    "c10": "koszty MEXC",
+    "c10": "koszty wykonania",
     "c11": "deflowany Sharpe",
 }
 

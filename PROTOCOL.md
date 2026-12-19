@@ -31,7 +31,7 @@ Struktura (wejście, filtry, wyjścia) plus siatka parametrów. Maks. 200 zestaw
 | c7 | PBO | ≤ 0,3 (CSCV, 10 bloków, cała rodzina na rynku i interwale) |
 | c8 | istotność | t ≥ 2 (TRAIN+VALID) i VALID ≥ 8 R/rok (1D: 4 R/rok) |
 | c9 | losowe wejścia | p ≤ 0,05 (300 symulacji, ta sama strona, czas trzymania i ryzyko) |
-| c10 | koszty MEXC | R/transakcję > 0 w TRAIN i VALID przy takerze 0,04% |
+| c10 | koszty wykonania | R/transakcję > 0 w TRAIN i VALID. Krypto w USDT: MEXC, taker 0,04%. Pary krypto (ETH/BTC, BNB/BTC): MEXC ×2, bo to dwie nogi. FX, surowce i indeksy: koszty rynku ×2. Od 2026-12-19; te same koszty w HOLDOUT, obserwacji i portfelu. |
 | c11 | deflowany Sharpe | ≥ 0,95; liczba prób = efektywna liczba niezależnych zestawów w całym laboratorium (z korelacji dziennych wyników w każdym przebiegu), wariancja Sharpe'a ze wszystkich zestawów |
 
 Rynki kontrolne: krypto ↔ pozostałe monety z długą historią (BTC, ETH, SOL, BNB, XRP, ADA, LINK, DOGE); złoto ↔ srebro; US100, US500 ↔ GER40.
@@ -58,3 +58,9 @@ Opóźnienie wejścia o 1 bar, przesunięcie siatki barów o pół interwału, w
 - Szacunki miesięczne (ryzyko dobrane do obsunięcia 20%) są liczone w próbie. Ranking wybierany jest spośród tysięcy prób, więc przyszły wynik będzie zwykle wyraźnie gorszy. Panel zawsze to zaznacza.
 - Raportujemy także porażki. Cmentarz klocków i powody odrzucenia są publiczne.
 - Błąd w silniku albo w klocku zgłaszamy i poprawiamy. Wyniki sprzed poprawki oznaczamy, a nie kasujemy.
+
+Poprawki 2026-12-19:
+- c10 i HOLDOUT liczą koszty wykonania według rynku (wyżej); wcześniej wszystkie rynki miały koszty MEXC.
+- Pogłębione testy (opóźnienie o 1 świecę, przesunięcie o pół świecy, walk-forward) obejmują też dział nowości: do 2 wpisów na cykl.
+- Dane z HistData: czas liczony w strefie Nowego Jorku z czasem letnim (wcześniej stałe UTC−5, przez co latem dane były przesunięte o +1 h). Wyniki rynków spoza krypto w USDT przeliczono od nowa po przebudowie danych (stare przebiegi w `results/archiwum/`).
+

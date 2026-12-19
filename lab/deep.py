@@ -85,8 +85,14 @@ def check(rec):
     return out
 
 
-def run(max_n=3):
-    lb = store.leaderboard()
+def run(max_n=3, max_nov=2):
+    """Pogłębione testy: ranking główny (max_n) i dział nowości (max_nov) — od 2026-12-19 oba."""
+    done = _plansza(store.leaderboard(), store.LEADER, max_n)
+    done += _plansza(store.leaderboard_nov(), store.LEADER_NOV, max_nov)
+    return done
+
+
+def _plansza(lb, sciezka, max_n):
     todo = [r for r in lb if r.get("verdict") in ("mocny kandydat", "kandydat", "obiecująca") and "deep" not in r]
     done = 0
     for r in todo[:max_n]:
@@ -102,7 +108,7 @@ def run(max_n=3):
                                    f"(opóźnienie {'✓' if d['ok']['delay1'] else '✗'}, przesunięcie {'✓' if d['ok']['offset'] else '✗'}, "
                                    f"walk-forward {'✓' if d['ok']['wf'] else '✗'}).", run_id=r["run_id"])
     if done:
-        store.dump(store.LEADER, lb)
+        store.dump(sciezka, lb)
     return done
 
 

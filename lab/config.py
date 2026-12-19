@@ -91,6 +91,26 @@ for _m, _v in MARKETS.items():
 # plus poślizg 0,005%. Promocje (np. BTC 0%/0,01%, pary „0 Fee Fest”) celowo pomijamy — mogą się skończyć.
 MEXC_COST = dict(comm=0.0004, comm_tp=0.0, slip=0.00005)
 
+
+def koszt_wykonania(sym):
+    """Koszty wykonania do c10, HOLDOUT, obserwacji i portfela (od 2026-12-19, zależnie od rynku):
+    - krypto w USDT: MEXC (taker 0,04% + poślizg),
+    - pary krypto (np. ETH/BTC, BNB/BTC): na MEXC to dwie nogi w USDT, więc podwójna prowizja i poślizg,
+    - pozostałe (FX, surowce, indeksy): własny model kosztów rynku ×2 (spread, prowizja, poślizg, finansowanie)."""
+    m = MARKETS[sym]
+    if m["source"] == "binance":
+        if sym.endswith("USDT"):
+            return dict(cost=MEXC_COST, stress=1.0)
+        return dict(cost={k: 2 * v for k, v in MEXC_COST.items()}, stress=1.0)
+    return dict(cost=None, stress=2.0)
+
+
+def opis_kosztu(sym):
+    m = MARKETS[sym]
+    if m["source"] == "binance":
+        return "koszty MEXC" if sym.endswith("USDT") else "koszty MEXC ×2 (dwie nogi)"
+    return "koszty rynku ×2"
+
 # Progi kryteriów (protokół, wersja z 2026-12-14). Klucz "D" = świece dzienne.
 CRIT = {
     "min_train_n": {30: 60, 60: 60, 240: 60, "D": 25},   # 1D: TRAIN krypto trwa tylko 3,3 roku (od 09.2017)

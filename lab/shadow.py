@@ -33,7 +33,7 @@ def main():
             continue
         since = pd.Timestamp(f["shadow_from"]).tz_localize(None) if pd.Timestamp(f["shadow_from"]).tzinfo else pd.Timestamp(f["shadow_from"])
         since_ms = since.value // 10**6
-        t = strategy_trades(s, f["market"], TFMAP[f["tf"]], f["params"], cost=C.MEXC_COST)
+        t = strategy_trades(s, f["market"], TFMAP[f["tf"]], f["params"], **C.koszt_wykonania(f["market"]))
         sh = t[t.ets >= since_ms]
         closed = sh[sh.why != 6]
         open_ = sh[sh.why == 6]

@@ -34,7 +34,7 @@ def daily_series(r, spread=False):
     tf = TFMAP[r["tf"]]
     df = E.bars(r["market"], tf)
     kw = compose.build(df, s, r["best"]["params"])
-    t = E.run(r["market"], tf, b=E.load(r["market"], cost=C.MEXC_COST), bars_df=df, **kw)
+    t = E.run(r["market"], tf, b=E.load(r["market"], **C.koszt_wykonania(r["market"])), bars_df=df, **kw)
     t = t[t.ets < C.VALID_END]
     return spread_R(t) if spread else E.daily_R(t)
 

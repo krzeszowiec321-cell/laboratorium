@@ -84,9 +84,9 @@ def full_check(s, sym, tf, df, p, results, pl, pbo_val, ledger_snapshot, t=None,
     rp, rm = P.random_entry_test(t, sym, tf)
     cr["c9"] = int(not pd.isna(rp) and rp <= C.CRIT["rand_p"])
     ck["rand_p"], ck["rand_mean"] = rp, rm
-    evm = E.evaluate(run_combo(s, sym, tf, df, p, cost=C.MEXC_COST), sym)
+    evm = E.evaluate(run_combo(s, sym, tf, df, p, **C.koszt_wykonania(sym)), sym)
     cr["c10"] = int((evm["train_Rtr"] or -1) > 0 and (evm["valid_Rtr"] or -1) > 0) if evm["train_n"] and evm["valid_n"] else 0
-    ck["mexc"] = dict(train=evm["train_Rtr"], valid=evm["valid_Rtr"])
+    ck["mexc"] = dict(train=evm["train_Rtr"], valid=evm["valid_Rtr"], opis=C.opis_kosztu(sym))
     sr, T, sk, ku = P.daily_sr(t)
     n_sr = ledger_snapshot.get("sr_n", 0)
     if n_sr >= 200:
@@ -120,7 +120,7 @@ def explain_partial(cr, ck):
         "c7": lambda: f"PBO {pl_num(ck['pbo'], 2, False)}",
         "c8": lambda: f"istotność (t = {pl_num(ck['t'], 1, False)}, VALID {pl_num(ck['valid_R_per_year'], 1)} R/rok)",
         "c9": lambda: f"losowe wejścia (p = {pl_num(ck['rand_p'], 2, False)})",
-        "c10": lambda: f"koszty MEXC (VALID {pl_num(ck['mexc']['valid'])})",
+        "c10": lambda: f"{ck['mexc'].get('opis', 'koszty MEXC')} (VALID {pl_num(ck['mexc']['valid'])})",
         "c11": lambda: f"deflowany Sharpe {pl_num(ck['dsr']['value'], 2, False)}",
     }
     bad = [names[c]() for c in ORDER[3:] if not cr.get(c) and c in names]

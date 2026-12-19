@@ -63,9 +63,9 @@ def holdout_done():
     return done
 
 
-def strategy_trades(s, sym, tf, params, cost=None):
+def strategy_trades(s, sym, tf, params, cost=None, stress=1.0):
     df = E.bars(sym, tf, allow_holdout=True)
-    b = E.load(sym, allow_holdout=True, cost=cost)
+    b = E.load(sym, allow_holdout=True, cost=cost, stress=stress)
     kw = compose.build(df, s, params)
     return E.run(sym, tf, b=b, bars_df=df, allow_holdout=True, **kw)
 
@@ -95,7 +95,7 @@ def run_holdout(run_id, proposed=None):
         print(f"HOLDOUT tej strategii już był ({done[h]['ran_at']}) — nie liczę ponownie.")
         return done[h]
     t = strategy_trades(s, sym, tf, params)
-    tm = strategy_trades(s, sym, tf, params, cost=C.MEXC_COST)
+    tm = strategy_trades(s, sym, tf, params, **C.koszt_wykonania(sym))
     ho = t[t.ets >= C.VALID_END]
     hm = tm[tm.ets >= C.VALID_END]
     base, mexc = summarize(ho), summarize(hm)
