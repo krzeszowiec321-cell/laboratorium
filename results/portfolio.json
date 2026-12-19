@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:53:45Z",
+ "updated": "2026-12-19T11:50:42Z",
  "risk_budget_dd": 0.2,
  "note": "Szacunek w próbie (TRAIN+VALID, koszty MEXC), bez procentu składanego. To nie jest prognoza: strategie wybrano spośród wielu prób, więc w przyszłości wynik będzie zwykle wyraźnie słabszy.",
  "members": [
