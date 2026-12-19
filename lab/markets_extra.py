@@ -36,4 +36,12 @@ EXTRA = {
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="usdjpy", duka="usdjpy"),
     "EURUSD": dict(start="2010-01-04", spread=("bp", 0.8), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.0001, fin_s=0.00005,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="eurusd", duka="eurusd"),
+    # 2026-12-19 rano. Dwie waluty surowcowe z różnych powodów: AUD/NZD łączy dwie bardzo podobne gospodarki (mniej wspólnego
+    # ruchu z dolarem), a USD/CAD zależy od ropy. Spready ostrożne, jak u brokera detalicznego. Finansowanie na minus z obu stron;
+    # droższy jest long AUD/NZD, bo przez większość lat stopy w Nowej Zelandii były wyższe. Historia z HistData ma latem
+    # przesunięcie o +1 h (digest 2026-12-16), więc na razie tylko interwały i reguły bez pory dnia.
+    "AUDNZD": dict(start="2010-01-04", spread=("bp", 2.0), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.0001, fin_s=0.00005,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="audnzd", duka="audnzd"),
+    "USDCAD": dict(start="2010-01-04", spread=("bp", 1.2), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00007, fin_s=0.00007,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="usdcad", duka="usdcad"),
 }

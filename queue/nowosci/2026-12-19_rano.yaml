@@ -1,0 +1,69 @@
+# Dział nowości, 19 grudnia 2026 (rano). Dwa nowe rynki: AUD/NZD i USD/CAD (limit na dziś wykorzystany).
+# Hipotezy na nowych rynkach ruszą po pierwszym pobraniu danych. Reguły ustalone bez oglądania wyników, żadna nie zależy od godziny.
+- id: n20261219r_usdcad_dogania_rope
+  title: USD/CAD — dolar kanadyjski nadgania duży ruch ropy (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Ferraro, Rogoff, Rossi, Can Oil Prices Forecast Exchange Rates?, https://www.nber.org/papers/w17998"
+  priority: 2
+  markets: [USDCAD]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_ropa, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: Kanada żyje z eksportu ropy, więc jej waluta powinna iść za ceną ropy. Gdy ropa mocno ruszyła, a kurs przeszedł
+    mniej niż połowę zwykłej drogi, gramy na resztę. Tracą ci, którzy wymieniają walutę, nie patrząc na ropę. Publikacja znajduje
+    związek na danych dziennych, ale przewidywanie z opóźnieniem nazywa ulotnym, a na miesiącach i kwartałach nie widzi go prawie
+    wcale. Próg i warunek połowy drogi są nasze. Nie jest to kopia: pierwszy sygnał z surowca na walutę, gra na opóźnienie, a nie
+    na powrót (srebro i złoto) ani na trend. Ryzyka: rynek walutowy jest szybki, więc po dobie może nic nie zostać; ropa kończy
+    się w naszych danych 1.12.2023, więc 2024 rok nie da transakcji.
+
+- id: n20261219r_eurusd_dogania_rope_kontrola
+  title: EUR/USD — ta sama gra na walucie importera ropy (próba kontrolna, 1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261219r_usdcad_dogania_rope
+  priority: 3
+  markets: [EURUSD]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_ropa, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: żaden szczególny, to próba obalenia. Strefa euro ropę kupuje, a nie sprzedaje. Jeśli wypadnie podobnie jak USD/CAD,
+    zarabia wspólny ruch dolara, a nie kanadyjska ropa. Nie zgłaszać jako finalisty, nawet gdy wyjdzie dobrze. Nie jest kopią
+    wcześniejszych prób na EUR/USD, bo tamte grały porę dnia i koniec miesiąca.
+
+- id: n20261219r_audnzd_powrot
+  title: AUD/NZD — powrót do średniej między dwiema podobnymi gospodarkami (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "pomysł własny; przeciw: Huang, RBNZ DP2004/08, https://www.rbnz.govt.nz/hub/publications/discussion-paper/2004/dp2004-08"
+  priority: 2
+  markets: [AUDNZD]
+  tfs: [D, 240]
+  side: both
+  entry: {block: zscore_revert, params: {n: [20, 50], z: [1.5, 2.0, 2.5]}}
+  exit: {sl_atr: [2.5, 4.0], tp_r: [0], trail_atr: [0], hold: [10, 20], signal: {block: channel_mid_exit, params: {n: [20]}}}
+  notes: >-
+    Mechanizm: Australia i Nowa Zelandia mają podobne gospodarki i mocno ze sobą handlują, więc wspólne wstrząsy się znoszą.
+    Zostają przepływy firm i funduszy, które wypychają kurs na krótko. Tracą ci, którzy muszą wymienić walutę od razu. Nie jest to
+    kopia: nowy rynek bez dolara i euro, gra przeciw ruchowi. To najbliższy krewny n20261216r_eurgbp_powrot, który odpadł, ale tu
+    nie ma filtra ADX, bo na 1D zostawiał za mało transakcji. Ryzyka: publikacja banku centralnego Nowej Zelandii nie znajduje
+    trwałego poziomu, do którego kurs by wracał, więc liczymy tylko na krótkie odchylenia; spread jest szerszy niż na głównych
+    parach, a popularność tej pary wśród graczy na powrót to częściowo wiedza po fakcie.
+
+- id: n20261219r_eurusd_powrot_kontrola
+  title: EUR/USD — ten sam powrót do średniej na parze różnych gospodarek (próba kontrolna, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261219r_audnzd_powrot
+  priority: 3
+  markets: [EURUSD]
+  tfs: [D, 240]
+  side: both
+  entry: {block: zscore_revert, params: {n: [20, 50], z: [1.5, 2.0, 2.5]}}
+  exit: {sl_atr: [2.5, 4.0], tp_r: [0], trail_atr: [0], hold: [10, 20], signal: {block: channel_mid_exit, params: {n: [20]}}}
+  notes: >-
+    Mechanizm: żaden szczególny, to próba obalenia. Euro i dolar dzielą różne cykle stóp i inwestycji, więc kurs częściej idzie w
+    długich trendach. Jeśli wypadnie podobnie jak AUD/NZD, podobieństwo gospodarek nie ma znaczenia. Nie zgłaszać jako finalisty,
+    nawet gdy wyjdzie dobrze. Nie jest kopią: pierwsza gra na powrót do średniej na EUR/USD.
