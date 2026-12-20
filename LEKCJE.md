@@ -44,3 +44,11 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
   - DAX, dosłowna reguła: 5m od −0,10 do +0,08 R, 10m od −0,08 do +0,11 R, 15m od −0,06 do +0,05 R. Ze 120 wariantów 10 jest dodatnich w obu okresach, ale żaden istotnie. Najlepszy (10m, SL za świecą sygnału, do zamknięcia): +0,04 R do 2020 i +0,23 R (t 1,6) w 2021–2024. Wniosek bez zmian: brak udowodnionej przewagi, wynik bliżej zera niż przed poprawką.
   - Ropa (2012–2023): nadal 0 ze 120 wariantów dodatnich w obu okresach, przy 17:00 i przy otwarciu NYMEX. Wniosek bez zmian.
 - Do naprawy w laboratorium: konwersja czasu HistData w `lab/data.py` (agenci zgłosili to 16.12, czeka na decyzję człowieka).
+
+## 2026-12-21 — „hedge” z HTS (Zsuirad_Nezrok), czyli martyngał / zone recovery, na EUR/USD
+- Mechanika z filmu: start 0,1 lota; zamiast SL po D pipsach (10–20) pozycja przeciwna o wielkości mnożnik × druga strona (×2: 0,2 → dokładka 0,3 → 0,6…). Zamknięcie wszystkiego przy małym zysku (2 $) albo przy limicie straty. Wariant „duży mnożnik” (×5, ×10) ma tylko jeden poziom.
+- Test: EUR/USD, świece 1 min, 2013–2024. Wejście: zamknięcie M5 poza wstęgą Bollingera 20/2 (gra na powrót) w sesji 7–17 Londyn, bez ściśnięcia wstęg; do porównania wejścia losowe. Koszt 1 pip na każdy otwarty lot.
+- Teza „hedge ratuje 8 z 10 stratnych sytuacji” się potwierdza: 80–95% cykli z hedge kończy się na plusie, ogólna trafność 90–98%. Średni zysk to jednak 6–11 $, a średnia strata 100–500 $, więc PF wynosi 0,40–0,83 i wszystkie warianty tracą w obu okresach. Wejścia losowe dają prawie to samo.
+- Bez kosztów wynik jest wokół zera (losowe wejścia nawet lepiej niż wstęga). Hedge nie tworzy przewagi, tylko zamienia wiele małych strat na rzadkie duże i mnoży obroty, czyli koszty.
+- Samo wejście na wstędze ze zwykłym SL/TP 20/20: PF 0,92 i 0,96 przy losowych 0,90 i 0,92. Lekko lepsze od losowego, ale nie pokrywa kosztów.
+- Wniosek: nie testujemy kolejnych martyngałów ani siatek. Pasuje do jego myfxbook: 74% trafień, PF 1,07.
