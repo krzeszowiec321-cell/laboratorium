@@ -21,6 +21,8 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 5. [zbudowane 2026-12-19 → dryf_fomc, daty posiedzeń w tym samym pliku] **Dryf przed posiedzeniem FOMC.** Daty posiedzeń jako plik `lab/custom/fomc_dates.py` (publiczne daty od 2013). Raport 26.11, nr 11.
 6. **Filtr godzin dla strategii bota (DTR Trap).** Sprawdzenie, które sesje UTC niosą wynik. Uwaga: to kalendarz, więc łatwo o dopasowanie do historii. Tylko jako opis, bez zmiany bota.
 
+7. **Strefa szumu latem na US500 i US100** (dopisane 2026-12-20 rano). Godziny w danych są naprawione, a lato jest okresem, którego `strefa_szumu` nie widziała. Nowy moduł z tą samą regułą i parametrem pory roku, jak `gotobi_rok`: najpierw samo lato i próba kontrolna (`pora: 0`), cały rok dopiero potem. Uwaga na święta letnie (Memorial Day, 19 czerwca, 4 lipca, Labor Day) i skrócone sesje. Siatka bez zmian. To uczciwe powtórzenie: zimą było +0,12 i +0,11 R na US500, ale bez istotności. Ta pozycja jest ważniejsza niż nr 6.
+
 ## Nowe kierunki (dział nowości, agent-odkrywca)
 1. [częściowo wzięty 2026-12-16 → n20261216r_wti_raport_eia, n20261216r_wti_squeeze_htf; Brent czeka] **Ropa WTI i Brent** (HistData `wtiusd`, `bcousd`). Trend i sezonowość zapasów: środowy raport EIA, okresy wysokiej zmienności.
 2. [częściowo wzięty 2026-12-16 → n20261216r_eurgbp_powrot, inna para: EUR/GBP; 2026-12-18 → oba rynki dodane, n20261218r_usdjpy_gotobi, n20261218r_usdjpy_po_fixingu, n20261218r_koniec_miesiaca_fx; sesja londyńska czeka] **USD/JPY i EUR/USD na 1h i 4h.** Powrót do średniej w sesji azjatyckiej, wybicia w sesji londyńskiej.

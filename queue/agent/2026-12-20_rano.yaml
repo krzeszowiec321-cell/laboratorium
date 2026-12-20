@@ -1,0 +1,52 @@
+# Hipotezy agenta porannego, 20 grudnia 2026. Trzy próby obalenia: złoto tylko na spadkach, to samo wybicie na innych rynkach, OBV tylko na spadkach.
+- id: a20261220_zloto_szczyt_short
+  title: Złoto — przebicie ostatniego dołka zgodnie z trendem, tylko gra na spadki (4h)
+  author: agent-analityk
+  source: m20261216072434_pivot_breakout_XAUUSD_4h (obiecująca, gra w obie strony; odpadła na PBO i c11)
+  priority: 2
+  markets: [XAUUSD]
+  tfs: [240]
+  side: short
+  entry: {block: pivot_breakout, params: {r: [2, 3, 5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0], trail_atr: [3], hold: [0]}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Po przeliczeniu danych kilkanaście odmian trendu na złocie 4h jest obiecujących,
+    a złoto w latach 2019-2024 mocno rosło. Jeśli działa mechanizm (ruch po przebiciu poziomu trwa, bo uruchamia zlecenia stop),
+    short też powinien zarabiać, zwłaszcza w spadkach 2012-2015. Jeśli nie zarabia, wynik to głównie zakład na wzrost złota.
+    Siatka węższa niż u generatora: bez stałego celu, zawsze ze stopem podążającym, żeby nie mnożyć prób.
+
+- id: a20261220_zloto_szczyt_przeniesienie
+  title: Przebicie ostatniego szczytu ze złota — przeniesienie na ropę, dolara do jena i DAX (4h)
+  author: agent-analityk
+  source: m20261216072434_pivot_breakout_XAUUSD_4h (782 transakcje na złocie)
+  priority: 2
+  markets: [WTIUSD, USDJPY, GER40]
+  tfs: [240]
+  side: both
+  entry: {block: pivot_breakout, params: {r: [2, 3, 5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0], trail_atr: [3], hold: [0]}
+  notes: >-
+    Trend według literatury działa szeroko (Moskowitz, Ooi, Pedersen 2012), więc ten układ powinien być dodatni na większości
+    z trzech rynków. Wczorajsza wersja dzienna (a20261219_wybicie_dzienne_makro) miała na ropie tylko 6 transakcji w VALID
+    i nic nie rozstrzygnęła; na 4h transakcji jest dużo więcej. Na srebrze ten układ daje tylko +0,05 R, więc szanse są
+    umiarkowane. Z góry ustalone: liczy się większość rynków, nie wybieramy po fakcie najlepszego z trzech.
+
+- id: a20261220_obv_short
+  title: Wolumen OBV przecina swoją średnią — tylko gra na spadki na XRP, ADA i LINK (4h)
+  author: agent-analityk
+  source: m20261216152743_obv_cross_XRPUSDT_4h, t20261217023031_obv_cross_ADAUSDT_4h, t20261219032336_obv_cross_LINKUSDT_4h (kandydaci w obie strony)
+  priority: 3
+  markets: [XRPUSDT, ADAUSDT, LINKUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: obv_cross, params: {n: [20, 50]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3, 5], hold: [0]}
+  notes: >-
+    Próba obalenia. OBV daje najwięcej kandydatów z krypto, ale w odmianie z XRP 110 z ok. 231 R pochodzi z samego 2024 roku.
+    Jeśli wolumen naprawdę pokazuje, kto przejmuje rynek, odpływ powinien zapowiadać spadki tak samo jak napływ wzrosty.
+    Jeśli short traci na większości monet, to kolejny zakład na wzrost altcoinów, jak chmura Ichimoku 19.12
+    i di_cross, który nie przeszedł HOLDOUT. Finansowanie shortów liczymy jako zero, więc koszty nie zawyżają porażki.
