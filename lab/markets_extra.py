@@ -49,4 +49,14 @@ EXTRA = {
     # z obu stron, takie samo dla long i short: na plus z różnicy stóp nie liczymy.
     "EURNOK": dict(start="2010-01-04", spread=("bp", 6.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0001, fin_s=0.0001,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="eurnok", duka="eurnok"),
+    # 2026-12-20 wieczór. Indeksy spoza USA (backlog „Nowe kierunki” nr 3): niezależne sprawdzenie pomysłów, które na US500
+    # dały słaby, ale dodatni wynik (kupowanie spadków, przełom miesiąca). Kody Dukascopy z listy instrumentów dukascopy-node
+    # (gbridxgbp = FTSE 100, jpnidxjpy = Japan 225; świece minutowe od 2011-09). Spready ostrożne, jak u brokera detalicznego
+    # (FTSE ok. 1 pkt przy ~7500, Nikkei ok. 10 pkt przy ~35000). Finansowanie jak na US500: long droższy.
+    # UK100: sesja kasowa Londynu 8:00-16:30 to 9:00-17:30 w Berlinie, a obie strefy zmieniają czas tego samego dnia, więc
+    # „de_cash” daje właściwą świecę dzienną. JPN225: sesja w Tokio mieści się w dobie „fx” (koniec 17:00 NY).
+    "UK100": dict(start="2011-10-03", spread=("pts", 1.0), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00015, fin_s=0.00005,
+                  group="index", day="de_cash", controls=["GER40"], source="dukascopy", histdata="ukxgbp", duka="gbridxgbp"),
+    "JPN225": dict(start="2011-10-03", spread=("pts", 10.0), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.00015, fin_s=0.00005,
+                   group="index", day="fx", controls=["US500"], source="dukascopy", histdata="jpxjpy", duka="jpnidxjpy"),
 }

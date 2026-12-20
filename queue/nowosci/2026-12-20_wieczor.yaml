@@ -1,0 +1,59 @@
+# Dział nowości, 20 grudnia 2026 (wieczór). Dwa nowe rynki: FTSE 100 (UK100) i Nikkei (JPN225), backlog „Nowe kierunki” nr 3.
+# Wszystkie trzy hipotezy to przeniesienie BEZ ZMIAN reguł i siatek, które na US500/US100 dały słaby, ale dodatni wynik.
+# Nic nie dobieram do nowych rynków, więc to czyste sprawdzenie poza próbą. Reguły ustalone bez oglądania wyników R.
+# Hipotezy na UK100 i JPN225 czekają na pierwsze pobranie danych (workflow „Dane”); GER40 ruszy od razu.
+- id: n20261220w_indeksy_przelom_miesiaca
+  title: FTSE, Nikkei i DAX — przełom miesiąca, przeniesienie bez zmian z US500 (1D, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "McConnell, Xu, Equity Returns at the Turn of the Month (FAJ 2008), https://doi.org/10.2469/faj.v64.n2.11; reguła r03_przelom_miesiaca_indeksy"
+  priority: 2
+  markets: [UK100, JPN225, GER40]
+  tfs: [D]
+  side: long
+  entry: {block: turn_of_month, params: {k: [1, 2, 3, 4]}}
+  exit: {sl_pct: [0.03, 0.05], tp_r: [0], trail_atr: [0], hold: [3, 5, 7]}
+  notes: >-
+    Mechanizm: na przełomie miesiąca wpływają pensje, składki emerytalne i dywidendy, które fundusze kupują bez względu na
+    cenę, a zarządzający poprawiają wyniki na koniec miesiąca. Płacą ci, którzy kupują w ustalonym dniu. Praca z FAJ widzi efekt
+    w 31 z 35 krajów. Na US500 reguła dała +0,09 i +0,07 R (słaba, t = 1,2), więc pytanie brzmi: czy to przypadek jednego rynku?
+    Nie jest to kopia: trzy rynki, na których reguła nie była sprawdzana, bez zmiany siatki. Przekonuje tylko wynik dodatni na
+    większości z nich. Ryzyko: ok. 12 transakcji rocznie na rynek, więc istotność będzie trudna.
+
+- id: n20261220w_indeksy_spadki_blisko_szczytu
+  title: FTSE, Nikkei i DAX — kupowanie spadków blisko szczytu 52-tygodniowego (IBS), przeniesienie bez zmian (1D, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "reguła r05_spadki_blisko_szczytu (raport 26.11, nr 5); George, Hwang, The 52-Week High and Momentum Investing (JF 2004)"
+  priority: 2
+  markets: [UK100, JPN225, GER40]
+  tfs: [D]
+  side: long
+  entry: {block: ibs_revert, params: {th: [0.1, 0.2, 0.3]}}
+  filters:
+    - {block: near_high, params: {n: [250], pct: [0.05, 0.10, 0.20]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [3, 5, 10]}
+  notes: >-
+    Mechanizm: gdy indeks jest blisko szczytu, a dzień zamyka się przy dołku, sprzedają głównie ci, którzy muszą szybko zmniejszyć
+    ryzyko (fundusze pilnujące zmienności, wezwania do dopłat). Płacą za pośpiech, a kupujący, który daje im płynność, zarabia
+    na odbiciu w kolejnych dniach. Na US500 reguła dała +0,17 i +0,21 R (słaba, t = 2,2, odpadła na rynku kontrolnym). Nie jest
+    to kopia: nowe rynki bez zmiany siatki. Gdy wyjdzie dodatnio tylko na jednym z trzech, to nie jest potwierdzenie.
+
+- id: n20261220w_indeksy_connors_rsi2
+  title: FTSE, Nikkei i DAX — Connors RSI(2) nad SMA(200), przeniesienie bez zmian (1D, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "reguła r05b_connors_rsi2_indeksy (Connors, Alvarez, Short Term Trading Strategies That Work, 2008)"
+  priority: 3
+  markets: [UK100, JPN225, GER40]
+  tfs: [D]
+  side: long
+  entry: {block: rsi_revert, params: {n: [2], lo: [5, 10, 15]}}
+  filters:
+    - {block: trend_sma, params: {n: [150, 200]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [5, 10], signal: {block: rsi_exit, params: {n: [2], th: [60, 70]}}}
+  notes: >-
+    Mechanizm ten sam co przy IBS: krótkie wyprzedanie w trendzie wzrostowym, płacą ci, którzy sprzedają w pośpiechu. To druga,
+    niezależna reguła na to samo zjawisko: jeśli zarobi IBS, a RSI(2) nie, to raczej szczęście jednej reguły. Na US500 +0,06 i
+    +0,14 R (słaba), na US100 za mało w TRAIN. Nie jest to kopia: nowe rynki, siatka bez zmian. Ryzyko: mało transakcji
+    (ok. 8 rocznie na rynek).
