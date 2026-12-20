@@ -4,8 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       zadanie:
-        description: "historia | statystyki | dxy"
+        description: "historia | statystyki | dxy | m1"
         default: historia
+      para:
+        description: "m1: para z HistData (np. eurusd)"
+        default: "eurusd"
       kontrakty:
         description: "historia: tak = kontrakty wieczyste Binance (od 2019-09)"
         default: "nie"
@@ -68,6 +71,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload mapa historia/dxy_* --clobber
+
+  m1:
+    if: github.event.inputs.zadanie == 'm1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Świece 1-minutowe z HistData 2013–2024
+        run: python mapa/m1.py ${{ github.event.inputs.para || 'eurusd' }} historia
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Wydanie „mapa”
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload mapa historia/*_1m.f64 --clobber
 
   statystyki:
     if: github.event.inputs.zadanie == 'statystyki'
