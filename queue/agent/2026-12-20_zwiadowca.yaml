@@ -1,0 +1,30 @@
+# Zwiadowca niedzielny, 20 grudnia 2026. Indeksy USA w dniu wygasania opcji (12 transakcji rocznie).
+- id: a20261220z_trzeci_piatek
+  title: US500 i US100 — short na otwarciu w dniu wygasania opcji (trzeci piątek), wyjście do 13:00 NY (30 min)
+  author: agent-zwiadowca
+  source: "Baltussen, Terstegge, Whelan, The Derivative Payoff Bias (2024), https://www.aeaweb.org/conference/2025/program/paper/N7rsBN2N"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [30]
+  side: short
+  custom: {module: trzeci_piatek, params: {koniec: [660, 720, 780], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: animatorzy opcji zabezpieczają w nocy wygasające pozycje i pchają kurs w górę przed rozliczeniem na otwarciu.
+    Płacą posiadacze i wystawcy opcji rozliczanych po zawyżonym kursie, a po otwarciu kurs wraca do południa. Autorzy
+    podają ok. 0,27% brutto i 0,24% po kosztach na zdarzenie (kontrakty na S&P 500, dane do 2021). Lata 2022–2024 są po
+    ich próbie. Tylko ok. 12 transakcji rocznie, więc próg 8 R rocznie w VALID jest prawie nieosiągalny: to głównie
+    sprawdzenie mechanizmu na obu indeksach, razem z kontrolą. GER40 jako rynek kontrolny c6 nie ma tego rozliczenia.
+    Przesunięcie siatki barów o 15 minut w testach pogłębionych da zero transakcji, bo reguła wymaga baru kończącego się o 9:30.
+
+- id: a20261220z_trzeci_piatek_kontrola
+  title: Kontrola — ta sama gra w pozostałe piątki, US500 i US100
+  author: agent-zwiadowca
+  source: a20261220z_trzeci_piatek (próba kontrolna)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [30]
+  side: short
+  custom: {module: trzeci_piatek, params: {kontrola: [1], koniec: [660, 720, 780], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Jeśli zwykłe piątki wypadną podobnie, wynik nie ma związku z opcjami.
+    Siatka ta sama co w wersji głównej, ustalona przed obejrzeniem wyników.
