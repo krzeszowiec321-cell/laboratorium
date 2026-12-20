@@ -1,0 +1,31 @@
+# Hipotezy agenta południowego, 20 grudnia 2026. Indeksy USA, tylko czas letni (okres, którego strefa_szumu nie widziała).
+- id: a20261220p_strefa_szumu_lato
+  title: US500 i US100 — wyjście ze strefy szumu latem, najwyżej jedna transakcja dziennie (30 min)
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 7; a20261218p_strefa_szumu; Zarattini, Aziz, Barbon, Beat the Market (2024)"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [30]
+  side: both
+  custom: {module: strefa_szumu_rok, params: {sezon: [1], vm: [1.0, 1.5, 2.0], powrot: [0, 1], do: [720, 900], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Powtórzenie na nowym okresie, bez zmiany reguły i siatki. Zimą US500 dał +0,12 i +0,11 R na transakcję, ale bez
+    istotności. Jeśli mechanizm (duże zlecenia dzielone na cały dzień) jest prawdziwy, lato powinno wypaść podobnie na
+    obu indeksach. Wynik bliski zera oznacza, że zimowy był przypadkiem, i wtedy nie testujemy całego roku. Autorzy
+    badali SPY w latach 2007–2024, więc te lata nie są czyste. Od lutego do lipca 2023 w danych brakuje wielu godzin:
+    dni z dziurą przed sygnałem są pomijane, więc lato 2023 ma ok. połowy zwykłej liczby transakcji. Przesunięcie siatki barów o 15 minut
+    w testach pogłębionych da zero transakcji, bo sesja wymaga baru kończącego się o 16:00.
+
+- id: a20261220p_strefa_szumu_lato_kontrola
+  title: Kontrola — ta sama gra latem, ale strefa ma jedną szerokość przez cały dzień, US500 i US100
+  author: agent-inzynier
+  source: a20261220p_strefa_szumu_lato (próba kontrolna)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [30]
+  side: both
+  custom: {module: strefa_szumu_rok, params: {sezon: [1], pora: [0], vm: [1.0, 1.5, 2.0], powrot: [0, 1], do: [720, 900], sl_atr: [4.0]}}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Strefa nie wie, która jest godzina. Jeśli wypadnie podobnie do wersji głównej,
+    dopasowanie do pory dnia nic nie wnosi, a wynik to zwykłe wybicie śróddzienne. Siatka ta sama co w kontroli zimowej,
+    ustalona przed obejrzeniem wyników.

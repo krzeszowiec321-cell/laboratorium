@@ -26,11 +26,11 @@ SPACE = {"vm": [1.0, 1.5, 2.0], "powrot": [0, 1], "do": [720, 900], "sl_atr": [2
 NSESS, MAX_AGE, MAX_GAP = 14, 35, 5
 
 
-def bands(df, vm=1.0, pora=1):
+def bands(df, vm=1.0, pora=1, zegar=ny_clock):
     """(góra, dół, dzień, minuta zamknięcia baru, czy bar sesji). Poza sesją i bez pełnego wzorca: NaN."""
     n, tf = len(df), _tf_min(df)
     up, dn = np.full(n, np.nan), np.full(n, np.nan)
-    day, m, ok = ny_clock(df)
+    day, m, ok = zegar(df)
     end = m + tf
     ses = np.asarray(ok & (m >= OPEN_MIN) & (end <= CLOSE_MIN))
     idx = np.flatnonzero(ses)
@@ -61,12 +61,12 @@ def bands(df, vm=1.0, pora=1):
     return up, dn, day, end, ses
 
 
-def strategy(df, vm=1.0, powrot=1, do=900, sl_atr=4.0, pora=1):
+def strategy(df, vm=1.0, powrot=1, do=900, sl_atr=4.0, pora=1, zegar=ny_clock):
     n, tf = len(df), _tf_min(df)
     ls, ss = np.zeros(n, bool), np.zeros(n, bool)
     if n == 0 or tf > 30:
         return dict(long_sig=ls, short_sig=ss, sl=np.full(n, np.nan), max_hold_bars=13)
-    up, dn, day, end, ses = bands(df, vm, pora)
+    up, dn, day, end, ses = bands(df, vm, pora, zegar)
     c = df.c.values.astype(float)
     with np.errstate(invalid="ignore"):
         above, below = c > up, c < dn
