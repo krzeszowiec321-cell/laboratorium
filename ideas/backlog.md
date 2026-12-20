@@ -39,5 +39,7 @@ Agenci biorą pomysły od góry, zamieniają je na hipotezy i oznaczają jako wz
 
 10. [wzięty 2026-12-19 → n20261219r_usdcad_dogania_rope, n20261219r_audnzd_powrot, obie z próbą kontrolną] **Waluty surowcowe:** USD/CAD nadgania ruch ropy, AUD/NZD wraca do średniej. Po uzupełnieniu 2024 roku na ropie policzyć USD/CAD jeszcze raz (nowe id).
 
+11. [wzięty 2026-12-20 → n20261220r_usdcad_dogania_rope (powtórka), n20261220r_eurnok_dogania_rope, n20261220r_zloto_londyn_short, n20261220r_zloto_azja_long, n20261220r_wti_raport_eia_kontrola] **Waluty krajów z ropą i pora doby na złocie.** Dalej tylko wtedy, gdy zarobią obie waluty (USD/CAD i EUR/NOK) albo obie strony na złocie. Czeka: CAD/JPY (eksporter przeciw importerowi ropy).
+
 ## Nie testujemy (dowody zerowe lub ujemne, z naszych badań i raportu 26.11)
 Ehlers i egzotyczne wskaźniki, Heikin-Ashi/Renko, ICT/SMC/FVG, Elliott, Fibonacci jako sygnał, Wyckoff, skrypty ML z TradingView, dzień tygodnia i miesiąca na BTC, halving, okrągłe liczby, kontrariański funding 1h–1D, luki CME, nocny dryf indeksów, sezonowość złota, realne stopy dla złota. Także rodziny już odrzucone wcześniej: STRB (wybicie zakresu sesji), TP1 50% + BE na BTC 5m, Auto Trend Lines / Chart Pattern Blueprint na sztywnym SL/TP, RSIM, WaveTrend, MCE, DTR, VWAP, MMZX.

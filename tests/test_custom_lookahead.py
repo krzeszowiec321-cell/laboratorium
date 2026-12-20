@@ -37,7 +37,12 @@ def test_custom_causal(mod, tfi, which):
     if tf != "D":
         df = df.iloc[-4000:].reset_index(drop=True)
     p = _params(getattr(m, "SPACE", {}), which)
-    full = m.strategy(df, **p)
+    try:
+        full = m.strategy(df, **p)
+    except RuntimeError as e:
+        if "brak danych" not in str(e):
+            raise
+        pytest.skip(str(e))
     rng = np.random.default_rng(11)
     sig = np.flatnonzero(np.asarray(full.get("long_sig") if full.get("long_sig") is not None else np.zeros(len(df)), bool))
     cuts = list(rng.integers(len(df) // 3, len(df), 6)) + [int(i) + d for i in sig[-4:] for d in (1, 2, 3) if i + d < len(df)]

@@ -1,0 +1,98 @@
+# Dział nowości, 20 grudnia 2026 (rano). Jeden nowy rynek: EUR/NOK (drugie miejsce w limicie wolne).
+# Reguły i siatki ustalone bez oglądania wyników R nowych prób. Hipoteza na EUR/NOK czeka na pierwsze pobranie danych.
+- id: n20261220r_usdcad_dogania_rope
+  title: USD/CAD — dolar kanadyjski nadgania duży ruch ropy (1D, powtórka na pełnych danych)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Ferraro, Rogoff, Rossi, Can Oil Prices Forecast Exchange Rates?, https://www.nber.org/papers/w17998"
+  priority: 2
+  markets: [USDCAD]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_ropa, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: Kanada żyje z eksportu ropy, więc jej waluta powinna iść za ceną ropy. Gdy ropa mocno ruszyła, a kurs przeszedł
+    mniej niż połowę zwykłej drogi, gramy na resztę. Tracą ci, którzy wymieniają walutę, nie patrząc na ropę. To ta sama reguła
+    i siatka co n20261219r_usdcad_dogania_rope, która nie miała żadnej transakcji, bo ropa była zablokowana przez braki w
+    danych. Nie jest to więc kopia wyniku, tylko pierwsze prawdziwe sprawdzenie. Ryzyko: rynek walutowy jest szybki i po dobie
+    może nic nie zostać.
+
+- id: n20261220r_eurnok_dogania_rope
+  title: EUR/NOK — korona norweska nadgania duży ruch ropy (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "The relation between oil price and exchange rate: evidence from Norway, https://biopen.bi.no/bi-xmlui/handle/11250/2483160"
+  priority: 2
+  markets: [EURNOK]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_ropa, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm ten sam co na USD/CAD: Norwegia żyje z ropy i gazu, a korona jest mniej płynna, więc informacja może dochodzić do
+    niej wolniej. Praca z BI Norwegian znajduje na danych dziennych, że wczorajsza zmiana ceny ropy pomaga przewidzieć kurs
+    korony do dolara. Nie jest to kopia: nowy rynek bez dolara, więc wspólny ruch dolara i ropy nie może tu sam zarabiać. Jeśli
+    zarobi tylko jedna z dwóch walut, wynik traktować jako słaby. Ryzyka: dużo szerszy spread (przyjęte 6 pb) i słabszy związek
+    korony z ropą w ostatnich latach.
+
+- id: n20261220r_eurusd_dogania_rope_kontrola
+  title: EUR/USD — ta sama gra na walucie importera ropy (próba kontrolna, 1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261220r_usdcad_dogania_rope i n20261220r_eurnok_dogania_rope
+  priority: 3
+  markets: [EURUSD]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_ropa, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: żaden szczególny, to próba obalenia. Strefa euro ropę kupuje, a nie sprzedaje. Jeśli wypadnie podobnie, zarabia
+    wspólny ruch dolara, a nie waluty krajów z ropą. Nie zgłaszać jako finalisty, nawet gdy wyjdzie dobrze. Nie jest kopią
+    poprzedniej kontroli, bo ta po przebudowie danych miała 0 transakcji z powodu braków w ropie.
+
+- id: n20261220r_wti_raport_eia_kontrola
+  title: Ropa WTI — ta sama gra o 10:30 w Nowym Jorku, ale we wtorek, bez raportu (próba kontrolna, 30 min)
+  author: agent-odkrywca
+  track: nowosci
+  source: próba kontrolna dla n20261216r_wti_raport_eia
+  priority: 2
+  markets: [WTIUSD]
+  tfs: [30]
+  side: both
+  custom: {module: eia_kontrola, params: {dzien: [1], k: [0.0, 0.5, 1.0], hold: [2, 4, 7], sl_atr: [1.5, 2.5, 4.0]}}
+  notes: >-
+    Mechanizm: żaden szczególny, to próba obalenia. Gra po środowym raporcie o zapasach dała po naprawie danych +0,17 R w TRAIN
+    i +0,09 R w VALID. Jeśli wtorek wypadnie podobnie, zarabia zwykły ruch ropy o tej porze, a nie raport. Jeśli wyjdzie zero,
+    rośnie wiarygodność środy. Nie zgłaszać jako finalisty, nawet gdy wyjdzie dobrze. Nie jest kopią: dni bez raportu.
+
+- id: n20261220r_zloto_londyn_short
+  title: Złoto — spadki w godzinach Londynu, do popołudniowego fixingu (30 min, tylko short)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Donati, Jung, Gold Price Dynamics Around the Clock, https://research.cbs.dk/en/studentProjects/gold-price-dynamics-around-the-clock/"
+  priority: 2
+  markets: [XAUUSD]
+  tfs: [30]
+  side: short
+  custom: {module: zloto_pora, params: {faza: [0], start: [480, 540, 630], koniec: [870, 900], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: w godzinach Londynu przeważa podaż (m.in. kopalnie i pośrednicy), a duże zlecenia rozliczane po kursie z fixingu
+    o 15:00 są wykonywane bez względu na cenę. To ich nadawcy płacą za pośpiech. Praca magisterska z Kopenhagi widzi wzrosty
+    złota w godzinach Azji i spadki przez resztę doby, ale po kosztach zostaje z tego niewiele. Nie jest to kopia: dotąd
+    na złocie grały wybicia, trend i powrót do średniej, a nie pora dnia; short dodatkowo nie korzysta z hossy złota.
+    Ryzyko: średni ruch może być mniejszy niż koszt.
+
+- id: n20261220r_zloto_azja_long
+  title: Złoto — wzrosty w godzinach handlu w Chinach i Indiach (30 min, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Donati, Jung, Gold Price Dynamics Around the Clock, https://research.cbs.dk/en/studentProjects/gold-price-dynamics-around-the-clock/"
+  priority: 3
+  markets: [XAUUSD]
+  tfs: [30]
+  side: long
+  custom: {module: zloto_pora, params: {faza: [1], start: [480, 540, 600], koniec: [840, 930], sl_atr: [2.0, 4.0, 6.0]}}
+  notes: >-
+    Mechanizm: Chiny i Indie kupują fizyczne złoto w swoich godzinach pracy i muszą je sprowadzić, więc płacą wyższą cenę.
+    To druga połowa tej samej tezy co n20261220r_zloto_londyn_short. Gdy zarobi tylko long, podejrzana jest zwykła hossa złota;
+    przekonuje dopiero dodatni wynik obu stron. Nie jest to kopia: pierwsza gra na złocie w godzinach Azji. Ryzyko: spread
+    nad ranem w Azji bywa szerszy niż w teście.

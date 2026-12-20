@@ -30,9 +30,8 @@ def signals(c, oil, n, z0):
 
 
 def strategy(df, n=2, z0=1.5, hold=5, sl_atr=4.0):
-    none = np.zeros(len(df), bool)
     sl = float(sl_atr) * I.atr(df, 14)
-    if not E.available("WTIUSD"):                                           # bez ropy nie ma sygnałów
-        return dict(long_sig=none, short_sig=none.copy(), sl=sl, max_hold_bars=int(hold))
+    if not E.available("WTIUSD"):       # błąd zamiast cichych 0 transakcji (2026-12-19 dało to mylący werdykt „odrzucona”)
+        raise RuntimeError("brak danych WTIUSD: test nieważny, zgłosić ponownie pod nowym id")
     up, dn = signals(df.c.values.astype(float), partner_close(df, "WTIUSD", df.attrs.get("tf", "D")), int(n), z0)
     return dict(long_sig=up, short_sig=dn, sl=sl, max_hold_bars=int(hold))

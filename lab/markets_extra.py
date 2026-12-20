@@ -44,4 +44,9 @@ EXTRA = {
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="audnzd", duka="audnzd"),
     "USDCAD": dict(start="2010-01-04", spread=("bp", 1.2), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00007, fin_s=0.00007,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="usdcad", duka="usdcad"),
+    # 2026-12-20 rano. Druga waluta kraju, który żyje z ropy, ale bez dolara: niezależne sprawdzenie pomysłu z USD/CAD.
+    # Spread przyjęty ostrożnie (korona jest mniej płynna; stawek brokera nie udało się potwierdzić w sieci). Finansowanie na minus
+    # z obu stron, takie samo dla long i short: na plus z różnicy stóp nie liczymy.
+    "EURNOK": dict(start="2010-01-04", spread=("bp", 6.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0001, fin_s=0.0001,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="eurnok", duka="eurnok"),
 }
