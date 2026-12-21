@@ -1,0 +1,70 @@
+# Hipotezy agenta porannego, 21 grudnia 2026. Cztery próby obalenia: trend Donchiana na BTC tylko na spadkach,
+# OBV tylko na spadkach na monetach spoza wczorajszej trójki, przebicie dołka na srebrze tylko na spadkach,
+# oraz ta sama gra Donchiana na złocie i indeksach (czy to trend, czy hossa BTC).
+- id: a20261221_donchian_btc_short
+  title: BTC i ETH — trend Donchiana z filtrem nachylenia średniej, tylko gra na spadki (1h)
+  author: agent-analityk
+  source: m20261220220111_donchian_trend_BTCUSDT_1h, m20261221052133_donchian_trend_BTCUSDT_1h (kandydaci, tylko long, +1,19 i +0,67 R)
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT]
+  tfs: [60]
+  side: short
+  entry: {block: donchian_trend, params: {n: [20, 55, 100, 200]}}
+  filters:
+    - {block: sma_slope}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Próba obalenia, a nie pomysł na zysk. Najlepsze nowe wyniki doby to trend Donchiana na BTC 1h, ale grający tylko na wzrosty,
+    a podobny trend BTC (di_cross) nie zaliczył HOLDOUT, bo był w dużej części zakładem na hossę 2017-2024. Jeśli działa sam
+    mechanizm (wybicie z kanału uruchamia zlecenia i ruch trwa), ta sama reguła na spadkach powinna dać plus przynajmniej
+    w bessie 2018 i 2022. Siatka dokładnie jak u generatora, bez dobierania. Strata na obu monetach = to głównie zakład na wzrost.
+
+- id: a20261221_donchian_poza_krypto
+  title: Trend Donchiana z filtrem nachylenia — przeniesienie bez zmian na złoto, US500 i DAX (1h, obie strony)
+  author: agent-analityk
+  source: m20261220220111_donchian_trend_BTCUSDT_1h (kandydat na BTC 1h)
+  priority: 3
+  markets: [XAUUSD, US500, GER40]
+  tfs: [60]
+  side: both
+  entry: {block: donchian_trend, params: {n: [20, 55, 100, 200]}}
+  filters:
+    - {block: sma_slope}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Trend według literatury działa na wielu klasach aktywów (Moskowitz, Ooi, Pedersen 2012; Hurst, Ooi, Pedersen 2017),
+    więc jeśli przewaga na BTC to trend, a nie reżim krypto, reguła powinna być dodatnia na większości z trzech rynków.
+    Siatka bez zmian. Z góry ustalone: liczy się większość, nie najlepszy z trzech. Na 1h na indeksach koszty są
+    wyższe względem ruchu niż na BTC, więc wynik bliski zera też będzie informacją.
+
+- id: a20261221_obv_short_reszta
+  title: Wolumen OBV przecina średnią — tylko gra na spadki na BNB, DOGE i SOL (4h), poza wczorajszą trójką
+  author: agent-analityk
+  source: a20261220_obv_short (ADA +0,25/+0,11 R i XRP +0,34/+0,05 R obiecujące, LINK strata)
+  priority: 3
+  markets: [BNBUSDT, DOGEUSDT, SOLUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: obv_cross, params: {n: [20, 50]}}
+  exit: {sl_atr: [2.0, 3.0, 4.0], tp_r: [0], trail_atr: [0, 3, 5], hold: [0]}
+  notes: >-
+    Wczorajsza próba wypadła 2 z 3 na plus, czyli niejednoznacznie. Ta sama reguła i siatka, bez zmian, na trzech monetach,
+    których short-OBV jeszcze nie widział. Jeśli wolumen naprawdę pokazuje odpływ kapitału, plus powinien wyjść na większości.
+    Jeśli wyjdzie 1 z 3 albo mniej, łącznie to 3 z 6 i OBV na krypto uznajemy za zakład na wzrost altcoinów.
+
+- id: a20261221_srebro_dolek_short
+  title: Srebro — przebicie ostatniego dołka zgodnie z trendem, tylko gra na spadki (4h)
+  author: agent-analityk
+  source: a20261220_zloto_szczyt_short (obiecująca na złocie, +0,14 i +0,10 R)
+  priority: 3
+  markets: [XAGUSD]
+  tfs: [240]
+  side: short
+  entry: {block: pivot_breakout, params: {r: [2, 3, 5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0], trail_atr: [3], hold: [0]}
+  notes: >-
+    Na złocie short zarobił (+0,14 i +0,10 R, bez istotności), więc trend na złocie to nie tylko hossa. Srebro to najbliższy
+    rynek kontrolny i miało dużą bessę 2012-2015 oraz spadki 2021-2022. Siatka identyczna jak wczoraj, bez zmian.
+    Wynik bliski zera osłabia wniosek ze złota; dodatni wzmacnia go, ale kandydata z tego nie robimy bez większości rynków.
