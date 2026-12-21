@@ -45,12 +45,12 @@
 "na_zywo": false,
 "opis": "it is a experience about your own trading rule survive the market",
 "pierwszy_raz": "2026-12-16",
-"readme": 0,
+"readme": 2233,
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/1h-barryy/2026-10-07_market-strategy-lab",
 "wynik": 1.0,
-"zmiana": "2026-11-15"
+"zmiana": "2026-12-18"
 },
 "1hellb9y/Fx-Hydra-Landing-Page": {
 "gwiazdki": 0,
@@ -102,7 +102,7 @@
 ],
 "url": "https://github.com/2TheMooon/btc-strategy-lab",
 "wynik": 4.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "3260700740-sketch/strategy-backtest-research": {
 "gwiazdki": 0,
@@ -202,7 +202,7 @@
 "zmiana": "2026-10-29"
 },
 "9nix6/Median-and-Turbo-Renko-indicator-bundle": {
-"gwiazdki": 104,
+"gwiazdki": 101,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -213,7 +213,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/9nix6/Median-and-Turbo-Renko-indicator-bundle",
-"wynik": 3.02,
+"wynik": 3.01,
 "zmiana": "2026-11-23"
 },
 "A1125504/quant-strategy-lab": {
@@ -449,6 +449,21 @@
 "url": "https://github.com/AayanShaikh007/Signum",
 "wynik": 4.3,
 "zmiana": "2026-11-19"
+},
+"Aazlxn/statistical-arbitrage-pairs-trading": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Quantitative analysis and out-of-sample backtesting of a mean-reversion pairs trading strategy in Python.",
+"pierwszy_raz": "2026-12-21",
+"readme": 1847,
+"rygor": true,
+"rynki": [],
+"url": "https://github.com/Aazlxn/statistical-arbitrage-pairs-trading",
+"wynik": 6.0,
+"zmiana": "2026-12-17"
 },
 "AbdulWasay13/TradingView-Pipe-Executor": {
 "gwiazdki": 134,
@@ -760,12 +775,12 @@
 "na_zywo": false,
 "opis": " Backtested systematic trading strategies: one engine one results schema every number reproducible.",
 "pierwszy_raz": "2026-12-16",
-"readme": 6013,
+"readme": 6123,
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/AlgoStrategyLab/strategy-lab",
 "wynik": 3.48,
-"zmiana": "2026-12-08"
+"zmiana": "2026-12-21"
 },
 "Aliyarmm/EV---Expert-advisor-Visualizer": {
 "gwiazdki": 0,
@@ -1146,7 +1161,7 @@
 "rynki": [],
 "url": "https://github.com/Aryan-Bhendarkar/Quant-Platform",
 "wynik": 3.0,
-"zmiana": "2026-12-13"
+"zmiana": "2026-12-17"
 },
 "Asish-baidya29/Global-Futures-Trend-Following-Backtesting-Platform": {
 "gwiazdki": 0,
@@ -1201,7 +1216,7 @@
 ],
 "url": "https://github.com/AtaCanYmc/ForexFactoryScrapper",
 "wynik": 2.23,
-"zmiana": "2026-12-03"
+"zmiana": "2026-12-17"
 },
 "AtharvaBhide0809/StrategyLab-Prototype": {
 "gwiazdki": 0,
@@ -1285,6 +1300,42 @@
 "url": "https://github.com/Ayushi13901/goldstreet",
 "wynik": 4.0,
 "zmiana": "2026-08-13"
+},
+"BX-BROKER/BX-GOLD-V3D-ATR10": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": true,
+"opis": "Official XAUUSD Pullback-to-Reaction-Line Strategy · Release 1.0.0",
+"pierwszy_raz": "2026-12-21",
+"readme": 20481,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/BX-BROKER/BX-GOLD-V3D-ATR10",
+"wynik": 8.0,
+"zmiana": "2026-12-17"
+},
+"BackerVacuum/vptont": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Free crypto trading bot by BYTtrade: 4 backtested 4h trend-following strategies for perpetual futures, reproducible backtest, web panel, 11 ",
+"pierwszy_raz": "2026-12-21",
+"readme": 18766,
+"rygor": true,
+"rynki": [
+"krypto",
+"surowce"
+],
+"url": "https://github.com/BackerVacuum/vptont",
+"wynik": 4.0,
+"zmiana": "2026-12-20"
 },
 "Bakomebandias/Ultimate-Gold-Scalper-V3-bandiaB": {
 "gwiazdki": 2,
@@ -1426,7 +1477,7 @@
 "na_zywo": false,
 "opis": "Autonomous quant research OS in a single HTML file - 118 strategies, AI researcher with validation gauntlet, ML lab, portfolio optimizers an",
 "pierwszy_raz": "2026-12-16",
-"readme": 22340,
+"readme": 22971,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -1437,7 +1488,7 @@
 ],
 "url": "https://github.com/BoyTiger-1/alphalab",
 "wynik": 6.0,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-19"
 },
 "BreakIntoQuant/Autonomous-Reinforcement-Learning-Quant-Trader": {
 "gwiazdki": 0,
@@ -1462,14 +1513,14 @@
 "na_zywo": true,
 "opis": "Open-source algorithmic forex trading bot for OANDA (Python) — cell-based execution, wide-stop ratchet exits, a full backtesting research pr",
 "pierwszy_raz": "2026-12-16",
-"readme": 17480,
+"readme": 17479,
 "rygor": true,
 "rynki": [
 "forex"
 ],
 "url": "https://github.com/BrockStar3540/mr-scrooge-v6",
 "wynik": 9.36,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "BuhDuy256/walk-forward-lab": {
 "gwiazdki": 0,
@@ -1502,7 +1553,7 @@
 "zloto"
 ],
 "url": "https://github.com/CHUN7288/news-skill",
-"wynik": 3.0,
+"wynik": 2.0,
 "zmiana": "2026-06-18"
 },
 "CN79/myedgeos-strategy-lab": {
@@ -1538,7 +1589,7 @@
 "zmiana": "2026-10-31"
 },
 "CamusGIT/EvoQuant": {
-"gwiazdki": 129,
+"gwiazdki": 124,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -1549,7 +1600,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/CamusGIT/EvoQuant",
-"wynik": 3.11,
+"wynik": 3.1,
 "zmiana": "2026-09-02"
 },
 "Captainanonimus/Quant-strategy-lab": {
@@ -1688,7 +1739,7 @@
 "na_zywo": false,
 "opis": "One-screen market dashboard in IST: tick-by-tick gold, BTC, WTI and Nasdaq prices, live chart with a CRT/ICT/SMC strategy scanner, market se",
 "pierwszy_raz": "2026-12-16",
-"readme": 65009,
+"readme": 65203,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -1700,7 +1751,7 @@
 ],
 "url": "https://github.com/CodeMuscle/isobar",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-17"
 },
 "CollinChris/trading-strategy-lab": {
 "gwiazdki": 0,
@@ -1717,7 +1768,7 @@
 ],
 "url": "https://github.com/CollinChris/trading-strategy-lab",
 "wynik": 8.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "ColtonTurner21/Golden-Cross-Strategy-Backtest": {
 "gwiazdki": 0,
@@ -1750,6 +1801,24 @@
 "url": "https://github.com/Contractor-x/Voli-MCP",
 "wynik": 1.48,
 "zmiana": "2026-12-08"
+},
+"CoolTayyab/forex-bot": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "EMA crossover strategy with ATR stops, a backtest engine with spread and commission, and a bot for MetaTrader 5 demo accounts. Not financial",
+"pierwszy_raz": "2026-12-21",
+"readme": 10247,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/CoolTayyab/forex-bot",
+"wynik": 6.0,
+"zmiana": "2026-12-20"
 },
 "CostaJr007/b3-statistical-arbitrage-pairs-trading": {
 "gwiazdki": 0,
@@ -1908,14 +1977,14 @@
 "na_zywo": false,
 "opis": "Public track record for trading strategies on gno.land: publish a backtest, then only live returns can be appended. Gnome Tavern hackathon.",
 "pierwszy_raz": "2026-12-16",
-"readme": 9688,
+"readme": 10343,
 "rygor": true,
 "rynki": [
 "krypto"
 ],
 "url": "https://github.com/Daniel5733/stratboard",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "DarrenChailand/mean-reversion-pairs-trading": {
 "gwiazdki": 0,
@@ -2016,7 +2085,7 @@
 ],
 "url": "https://github.com/Designated-AICoder/sri-lankan-exchange-rates",
 "wynik": 2.3,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-20"
 },
 "DevFlowClaude/xauusd-signal-master": {
 "gwiazdki": 2,
@@ -2134,13 +2203,13 @@
 },
 "Dnosa/QuantLab-Monte-Carlo-Algorithmic-Trading-Backtesting-Simulator": {
 "gwiazdki": 0,
-"koszty": false,
+"koszty": true,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "QuantLab is a multi-market quantitative trading research platform designed to backtest trading strategies, perform Monte Carlo simulations, ",
 "pierwszy_raz": "2026-12-16",
-"readme": 5245,
+"readme": 7896,
 "rygor": false,
 "rynki": [
 "krypto",
@@ -2148,8 +2217,8 @@
 "zloto"
 ],
 "url": "https://github.com/Dnosa/QuantLab-Monte-Carlo-Algorithmic-Trading-Backtesting-Simulator",
-"wynik": 1.0,
-"zmiana": "2026-12-12"
+"wynik": 2.0,
+"zmiana": "2026-12-19"
 },
 "Don-Gio/QuantumTius": {
 "gwiazdki": 20,
@@ -2231,7 +2300,7 @@
 ],
 "url": "https://github.com/Dream-XR/MT5-Post-Trade-Insight-Reporter",
 "wynik": 3.09,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "DuxDevelopments/myfxbook-data": {
 "gwiazdki": 0,
@@ -2264,7 +2333,7 @@
 "zmiana": "2026-10-15"
 },
 "EA31337/EA31337": {
-"gwiazdki": 1407,
+"gwiazdki": 1410,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -2282,7 +2351,7 @@
 "zmiana": "2026-04-07"
 },
 "EA31337/EA31337-Libre": {
-"gwiazdki": 285,
+"gwiazdki": 284,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -2296,7 +2365,7 @@
 "surowce"
 ],
 "url": "https://github.com/EA31337/EA31337-Libre",
-"wynik": 2.46,
+"wynik": 2.45,
 "zmiana": "2024-10-11"
 },
 "EVMCOD/evtradelabs-research-data": {
@@ -2384,7 +2453,7 @@
 "zmiana": "2025-06-04"
 },
 "EarnForex/Heiken-Ashi-Naive": {
-"gwiazdki": 18,
+"gwiazdki": 19,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -2397,7 +2466,7 @@
 "forex"
 ],
 "url": "https://github.com/EarnForex/Heiken-Ashi-Naive",
-"wynik": 5.28,
+"wynik": 5.3,
 "zmiana": "2025-08-08"
 },
 "EarnForex/MarketProfile": {
@@ -2465,7 +2534,7 @@
 "zmiana": "2025-08-08"
 },
 "EarnForex/Support-and-Resistance": {
-"gwiazdki": 40,
+"gwiazdki": 41,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -2476,7 +2545,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/EarnForex/Support-and-Resistance",
-"wynik": 2.61,
+"wynik": 2.62,
 "zmiana": "2026-10-12"
 },
 "EarnForex/Trade-Assistant": {
@@ -2521,8 +2590,8 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/EarnForex/Trading-Session-Time",
-"wynik": 1.28,
-"zmiana": "2026-03-30"
+"wynik": 2.28,
+"zmiana": "2026-12-17"
 },
 "EarnForex/WRB-Hidden-Gap": {
 "gwiazdki": 17,
@@ -2542,7 +2611,7 @@
 "zmiana": "2025-08-08"
 },
 "EarnForex/myRandom": {
-"gwiazdki": 10,
+"gwiazdki": 9,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -2555,7 +2624,7 @@
 "forex"
 ],
 "url": "https://github.com/EarnForex/myRandom",
-"wynik": 5.04,
+"wynik": 5.0,
 "zmiana": "2025-08-08"
 },
 "Eccentric-Traders/Eccentric-Traders": {
@@ -2798,7 +2867,7 @@
 ],
 "url": "https://github.com/FOREXfunguru/FOREX",
 "wynik": 2.08,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-20"
 },
 "FabianNylen/Autonomous-lead-quant-researcher": {
 "gwiazdki": 0,
@@ -2849,7 +2918,7 @@
 "zmiana": "2026-10-09"
 },
 "FelipeMachado25/trading-lab": {
-"gwiazdki": 0,
+"gwiazdki": 1,
 "koszty": true,
 "liczby": false,
 "lista": false,
@@ -2862,7 +2931,7 @@
 "indeksy"
 ],
 "url": "https://github.com/FelipeMachado25/trading-lab",
-"wynik": 6.0,
+"wynik": 6.3,
 "zmiana": "2026-12-15"
 },
 "FeziweMelvin/XAUUSD-Gold-Price": {
@@ -2930,7 +2999,7 @@
 "rynki": [],
 "url": "https://github.com/GONAH-dotcom/Myfxbook-tracker",
 "wynik": 3.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "GeneralTradingSarl/expert-mt5": {
 "gwiazdki": 31,
@@ -3051,6 +3120,41 @@
 "wynik": 2.0,
 "zmiana": "2026-11-21"
 },
+"GilgameshSG/quantscript": {
+"gwiazdki": 16,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "QuantScript SDK — a trading scripting language, backtesting engine, and simulated broker for automated trading. Write strategies in .qs, bac",
+"pierwszy_raz": "2026-12-21",
+"readme": 11221,
+"rygor": false,
+"rynki": [
+"krypto",
+"forex",
+"zloto",
+"indeksy"
+],
+"url": "https://github.com/GilgameshSG/quantscript",
+"wynik": 3.23,
+"zmiana": "2026-12-21"
+},
+"GirntCompute/girnt": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Computational trading infrastructure on Robinhood Chain (4663). Strategy Lab, causal backtester, Cholesky Monte Carlo, SDK, MCP server, and ",
+"pierwszy_raz": "2026-12-21",
+"readme": 4280,
+"rygor": true,
+"rynki": [],
+"url": "https://github.com/GirntCompute/girnt",
+"wynik": 4.0,
+"zmiana": "2026-12-20"
+},
 "GoktugGulcan/AMPRADE": {
 "gwiazdki": 0,
 "koszty": true,
@@ -3066,7 +3170,7 @@
 ],
 "url": "https://github.com/GoktugGulcan/AMPRADE",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-17"
 },
 "Gord-Nik/MyFXBookCurrenciesParser": {
 "gwiazdki": 0,
@@ -3254,7 +3358,7 @@
 ],
 "url": "https://github.com/HarshitK2814/riding-every-horizon",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "Hassaan-js/XAU-USD-Algo-": {
 "gwiazdki": 1,
@@ -3323,7 +3427,7 @@
 "zmiana": "2026-07-20"
 },
 "HeCC928/shanghai-strategy-lab": {
-"gwiazdki": 43,
+"gwiazdki": 39,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -3334,7 +3438,7 @@
 "rygor": true,
 "rynki": [],
 "url": "https://github.com/HeCC928/shanghai-strategy-lab",
-"wynik": 7.64,
+"wynik": 7.6,
 "zmiana": "2026-10-02"
 },
 "HemaAkshita-code/singularity-quant-trading-system": {
@@ -3413,7 +3517,7 @@
 "rynki": [],
 "url": "https://github.com/Hyunwoo-Ml/trading-strategy-lab",
 "wynik": 1.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "I-am-Uchenna/quant-trend-following-optimization": {
 "gwiazdki": 0,
@@ -3468,7 +3572,7 @@
 "zmiana": "2024-12-10"
 },
 "Ichinga-Samuel/aiomql": {
-"gwiazdki": 155,
+"gwiazdki": 156,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -3482,7 +3586,7 @@
 "forex"
 ],
 "url": "https://github.com/Ichinga-Samuel/aiomql",
-"wynik": 3.19,
+"wynik": 3.2,
 "zmiana": "2026-07-26"
 },
 "Iftekhar-mobin/quant-market-regime-research": {
@@ -3536,6 +3640,24 @@
 "wynik": 0.3,
 "zmiana": "2026-03-17"
 },
+"Imranfxts/imranfx": {
+"gwiazdki": 1,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Imran FX - financial strategy analyst and funded trader portfolio. Showcases XAU/USD SMC strategies, ICT concepts, and a prop-firm journey.",
+"pierwszy_raz": "2026-12-21",
+"readme": 0,
+"rygor": false,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/Imranfxts/imranfx",
+"wynik": 0.3,
+"zmiana": "2026-03-17"
+},
 "InfinitySudo/trading-bots-platform": {
 "gwiazdki": 0,
 "koszty": true,
@@ -3551,7 +3673,7 @@
 "surowce"
 ],
 "url": "https://github.com/InfinitySudo/trading-bots-platform",
-"wynik": 6.0,
+"wynik": 5.0,
 "zmiana": "2026-06-16"
 },
 "Ioksan/ai-news-desk": {
@@ -3636,7 +3758,7 @@
 "krypto"
 ],
 "url": "https://github.com/ItsmeSamayah/crypto-strategy-lab",
-"wynik": 5.0,
+"wynik": 4.0,
 "zmiana": "2026-06-19"
 },
 "Itszeeshanrajput/TradeEngine": {
@@ -4210,7 +4332,7 @@
 ],
 "url": "https://github.com/KAPKEPOT/tonpo-bot",
 "wynik": 6.26,
-"zmiana": "2026-12-10"
+"zmiana": "2026-12-17"
 },
 "KBryan/post-quantum-agent-authority": {
 "gwiazdki": 2,
@@ -4227,7 +4349,7 @@
 ],
 "url": "https://github.com/KBryan/post-quantum-agent-authority",
 "wynik": 1.48,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "KCNyu/clawock": {
 "gwiazdki": 28,
@@ -4237,14 +4359,14 @@
 "na_zywo": false,
 "opis": "Stock investment and portfolio decision workflows for AI agents: Claude Code, Codex, OpenClaw, DeepSeek Harness (dsh plugin) or your own scr",
 "pierwszy_raz": "2026-12-16",
-"readme": 51208,
+"readme": 54029,
 "rygor": false,
 "rynki": [
 "indeksy"
 ],
 "url": "https://github.com/KCNyu/clawock",
 "wynik": 5.46,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "KEINOS/go-verdict": {
 "gwiazdki": 0,
@@ -4259,7 +4381,7 @@
 "rynki": [],
 "url": "https://github.com/KEINOS/go-verdict",
 "wynik": 1.0,
-"zmiana": "2026-12-14"
+"zmiana": "2026-12-21"
 },
 "KVignesh122/AssetNewsSentimentAnalyzer": {
 "gwiazdki": 198,
@@ -4362,7 +4484,7 @@
 ],
 "url": "https://github.com/Kelpin-13/donchian-analyst",
 "wynik": 4.0,
-"zmiana": "2026-12-12"
+"zmiana": "2026-12-17"
 },
 "Keqing69/MT5Backtests": {
 "gwiazdki": 0,
@@ -4380,14 +4502,14 @@
 "zmiana": "2026-04-22"
 },
 "Kernel-Hunter/kandle": {
-"gwiazdki": 79,
+"gwiazdki": 82,
 "koszty": true,
 "liczby": false,
 "lista": true,
 "na_zywo": false,
 "opis": "Free, open-source charts for crypto, stocks and forex that your AI agent can drive. Indicators, drawing tools, scripts with strategy backtes",
 "pierwszy_raz": "2026-12-16",
-"readme": 67830,
+"readme": 72572,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -4395,8 +4517,8 @@
 "indeksy"
 ],
 "url": "https://github.com/Kernel-Hunter/kandle",
-"wynik": 0.9,
-"zmiana": "2026-12-14"
+"wynik": 0.92,
+"zmiana": "2026-12-18"
 },
 "Kevin857/gold-forecast": {
 "gwiazdki": 12,
@@ -4913,6 +5035,114 @@
 "wynik": 4.0,
 "zmiana": "2026-05-25"
 },
+"LunqFX/awesome-metatrader-mql4-mql5-pinescript": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": true,
+"na_zywo": false,
+"opis": "Curated list of open-source MetaTrader 4 & 5 (MQL4/MQL5), TradingView Pine Script v6, non-repainting verification tools, prop-firm risk calc",
+"pierwszy_raz": "2026-12-21",
+"readme": 7753,
+"rygor": false,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/LunqFX/awesome-metatrader-mql4-mql5-pinescript",
+"wynik": -3.0,
+"zmiana": "2026-12-18"
+},
+"LunqFX/ftmo-prop-firm-risk-calculator-mt4-mt5": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Open-source FTMO & Prop Firm risk calculator, XAUUSD lot sizer, drawdown monitor for MT4/MT5 (.mq4/.mq5), plus an interactive browser-based ",
+"pierwszy_raz": "2026-12-21",
+"readme": 4678,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/LunqFX/ftmo-prop-firm-risk-calculator-mt4-mt5",
+"wynik": 6.0,
+"zmiana": "2026-12-18"
+},
+"LunqFX/mt4-mt5-backtest-report-analyzer": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Open-source MT4 & MT5 CSV trade history exporters (.mq4/.mq5), Node.js CLI auditor, and client-side browser report analyzer with Equity Curv",
+"pierwszy_raz": "2026-12-21",
+"readme": 3879,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/LunqFX/mt4-mt5-backtest-report-analyzer",
+"wynik": 5.0,
+"zmiana": "2026-12-18"
+},
+"LunqFX/mt4-mt5-broker-spread-slippage-logger": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Open-source MT4 & MT5 broker spread and rollover spike CSV logger (.mq4/.mq5) plus a 24-hour GMT spread profile CLI analyzer for XAUUSD, For",
+"pierwszy_raz": "2026-12-21",
+"readme": 3503,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/LunqFX/mt4-mt5-broker-spread-slippage-logger",
+"wynik": 6.0,
+"zmiana": "2026-12-18"
+},
+"LunqFX/mt4-mt5-non-repainting-tester": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Free open-source MT4/MT5 Strategy Tester repainting detector (.mq4/.mq5) + Pine Script v6 closed-candle audit templates & code scanner. Veri",
+"pierwszy_raz": "2026-12-21",
+"readme": 6851,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/LunqFX/mt4-mt5-non-repainting-tester",
+"wynik": 3.0,
+"zmiana": "2026-12-18"
+},
+"LunqFX/xauusd-gold-trading-toolkit-mt4-mt5": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Open-source XAUUSD (Gold) position size, $0.10 pip value (2-digit/3-digit broker), margin & 24h GMT session volatility calculator + read-onl",
+"pierwszy_raz": "2026-12-21",
+"readme": 5408,
+"rygor": false,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/LunqFX/xauusd-gold-trading-toolkit-mt4-mt5",
+"wynik": 2.0,
+"zmiana": "2026-12-18"
+},
 "MBRSignal/MBR-gold-pro": {
 "gwiazdki": 2,
 "koszty": false,
@@ -4949,7 +5179,7 @@
 "zmiana": "2025-07-21"
 },
 "MT5-Automation-Labs/mt5-xauusd-bot": {
-"gwiazdki": 157,
+"gwiazdki": 164,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -4962,7 +5192,7 @@
 "zloto"
 ],
 "url": "https://github.com/MT5-Automation-Labs/mt5-xauusd-bot",
-"wynik": 3.2,
+"wynik": 3.22,
 "zmiana": "2026-10-15"
 },
 "Mabhinav9999/EvoQuant-StrategyLab": {
@@ -5068,7 +5298,7 @@
 "zmiana": "2026-11-05"
 },
 "Marco210210/AI-Enhanced-HFT": {
-"gwiazdki": 25,
+"gwiazdki": 26,
 "koszty": false,
 "liczby": true,
 "lista": false,
@@ -5081,7 +5311,7 @@
 "forex"
 ],
 "url": "https://github.com/Marco210210/AI-Enhanced-HFT",
-"wynik": 5.41,
+"wynik": 5.43,
 "zmiana": "2025-07-10"
 },
 "MartinAmsler/MyFxBookec": {
@@ -5303,11 +5533,10 @@
 "na_zywo": false,
 "opis": "Python SDK for the MetaTrader 4 (MT4) API: connect to hosted terminals, read account and market data, and integrate trading workflows via gR",
 "pierwszy_raz": "2026-12-16",
-"readme": 11340,
+"readme": 16800,
 "rygor": false,
 "rynki": [
-"forex",
-"indeksy"
+"forex"
 ],
 "url": "https://github.com/MetaRPC/PyMT4",
 "wynik": 1.48,
@@ -5321,7 +5550,7 @@
 "na_zywo": false,
 "opis": "Python SDK for the MetaTrader 5 (MT5) API. Connect to hosted terminals, read account data, stream quotes and integrate trading workflows wit",
 "pierwszy_raz": "2026-12-16",
-"readme": 9974,
+"readme": 12221,
 "rygor": false,
 "rynki": [
 "forex",
@@ -5329,7 +5558,7 @@
 ],
 "url": "https://github.com/MetaRPC/PyMT5",
 "wynik": 1.48,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-20"
 },
 "MiaZ1234/Futures-Trend-Analysis-Trend-Following-Strategy-Backtest": {
 "gwiazdki": 0,
@@ -5785,7 +6014,7 @@
 "zmiana": "2025-03-19"
 },
 "NulvexN/Forex-Scalping-EA-MT5-MT1": {
-"gwiazdki": 42,
+"gwiazdki": 45,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -5799,7 +6028,7 @@
 "zloto"
 ],
 "url": "https://github.com/NulvexN/Forex-Scalping-EA-MT5-MT1",
-"wynik": 1.63,
+"wynik": 1.66,
 "zmiana": "2026-04-08"
 },
 "Nurlan328/ai-trader": {
@@ -5885,7 +6114,7 @@
 "zmiana": "2026-02-22"
 },
 "Opselon/ForexTradingBot": {
-"gwiazdki": 66,
+"gwiazdki": 67,
 "koszty": false,
 "liczby": false,
 "lista": true,
@@ -6153,7 +6382,7 @@
 ],
 "url": "https://github.com/PridiL/fx-sentiment-dashboard",
 "wynik": 3.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "Prosper0013/myfxbook-vercel-news-api": {
 "gwiazdki": 0,
@@ -6306,7 +6535,7 @@
 ],
 "url": "https://github.com/QuarkFX/forex-economic-calendar",
 "wynik": 3.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "RAJUSHANIGARAPU/autonomous-investor-writeup": {
 "gwiazdki": 0,
@@ -6349,7 +6578,7 @@
 "na_zywo": false,
 "opis": "Trading Algos META 4/5 Pine",
 "pierwszy_raz": "2026-12-16",
-"readme": 31116,
+"readme": 31415,
 "rygor": false,
 "rynki": [
 "krypto",
@@ -6357,7 +6586,7 @@
 ],
 "url": "https://github.com/RPNATION1/Tradingalgos",
 "wynik": 1.7,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-20"
 },
 "RadoslavPetkow/xauusd-strategy-research": {
 "gwiazdki": 0,
@@ -6568,7 +6797,7 @@
 "zmiana": "2026-08-10"
 },
 "RobertN1D/XAUUSD-GOLD-SCALPER-MT5-EA-FREE-SOURCE-CODE": {
-"gwiazdki": 19,
+"gwiazdki": 20,
 "koszty": true,
 "liczby": false,
 "lista": false,
@@ -6581,7 +6810,7 @@
 "zloto"
 ],
 "url": "https://github.com/RobertN1D/XAUUSD-GOLD-SCALPER-MT5-EA-FREE-SOURCE-CODE",
-"wynik": 2.3,
+"wynik": 2.32,
 "zmiana": "2026-05-03"
 },
 "Rocky30o/futuresedge-regime-filtered-backtesting": {
@@ -6924,6 +7153,23 @@
 "wynik": 3.3,
 "zmiana": "2025-07-29"
 },
+"SatenderKumar3024/quant-backtest-engine": {
+"gwiazdki": 1,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "An event-driven quantitative research framework for systematic trading, transaction-cost modeling, portfolio accounting, statistical validat",
+"pierwszy_raz": "2026-12-21",
+"readme": 27312,
+"rygor": true,
+"rynki": [
+"zloto"
+],
+"url": "https://github.com/SatenderKumar3024/quant-backtest-engine",
+"wynik": 4.3,
+"zmiana": "2026-12-17"
+},
 "Seanjohnx/Economic-Event-Alert-System": {
 "gwiazdki": 0,
 "koszty": false,
@@ -7050,7 +7296,7 @@
 "na_zywo": false,
 "opis": "Python backtesting framework: SMA crossover, time-series and sector momentum vs. buy-and-hold, after costs, with bias controls, walk-forward",
 "pierwszy_raz": "2026-12-16",
-"readme": 19234,
+"readme": 19235,
 "rygor": true,
 "rynki": [
 "indeksy",
@@ -7058,7 +7304,7 @@
 ],
 "url": "https://github.com/Siiirrreee/algorithmic-trading-strategy",
 "wynik": 6.0,
-"zmiana": "2026-12-14"
+"zmiana": "2026-12-21"
 },
 "SmartDeveloper0620/Myfxbook": {
 "gwiazdki": 0,
@@ -7197,6 +7443,26 @@
 "wynik": 6.3,
 "zmiana": "2026-09-08"
 },
+"TamNguyenMinh2494/fibquant": {
+"gwiazdki": 1,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Causal swing strategy research toolkit (XAUUSD / BTC): H4 structure, Fibonacci pullback limit entries, regime filter, causal volume profile.",
+"pierwszy_raz": "2026-12-21",
+"readme": 11559,
+"rygor": true,
+"rynki": [
+"krypto",
+"forex",
+"zloto",
+"surowce"
+],
+"url": "https://github.com/TamNguyenMinh2494/fibquant",
+"wynik": 4.3,
+"zmiana": "2026-12-18"
+},
 "Tamanna-das/Quantitative-Momentum-Strategy-Backtesting-": {
 "gwiazdki": 0,
 "koszty": true,
@@ -7300,7 +7566,7 @@
 "zmiana": "2026-09-06"
 },
 "ThaiTrevor/gold-mcp": {
-"gwiazdki": 11,
+"gwiazdki": 12,
 "koszty": true,
 "liczby": false,
 "lista": false,
@@ -7316,7 +7582,7 @@
 "indeksy"
 ],
 "url": "https://github.com/ThaiTrevor/gold-mcp",
-"wynik": 5.08,
+"wynik": 5.11,
 "zmiana": "2026-08-31"
 },
 "Tharun078/trading-strategy-backtests": {
@@ -7351,7 +7617,7 @@
 "indeksy"
 ],
 "url": "https://github.com/TheEvidenceDesk/BOOK4-BOT",
-"wynik": 4.48,
+"wynik": 3.48,
 "zmiana": "2026-06-20"
 },
 "ThePathsOfSaga/ForexRetailSentimentAnalysis": {
@@ -7402,7 +7668,7 @@
 "zmiana": "2026-12-09"
 },
 "TheSnowGuru/PyTrader-python-mt4-mt5-trading-api-connector-drag-n-drop": {
-"gwiazdki": 1085,
+"gwiazdki": 1086,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -7443,14 +7709,16 @@
 "na_zywo": false,
 "opis": "ICT / SMC / Price Action Strategies Backtester: turns ICT, SMC and price-action setups into rules and tests them on 12 years of 1-minute EUR",
 "pierwszy_raz": "2026-12-16",
-"readme": 10783,
+"readme": 14479,
 "rygor": true,
 "rynki": [
-"forex"
+"forex",
+"zloto",
+"indeksy"
 ],
 "url": "https://github.com/TheWolfOfBist/bistwolfie-trading-strategy-backtester",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "TheunikFinancer/Eurusd-Simple-Moving-Average": {
 "gwiazdki": 0,
@@ -7636,6 +7904,21 @@
 "wynik": 1.0,
 "zmiana": "2025-04-11"
 },
+"VanteruAbhiramReddy/Trading-Journal": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "An offline-first desktop trading journal built with Electron, JavaScript, and SQLite. Record and organize trades across backtesting, forward",
+"pierwszy_raz": "2026-12-21",
+"readme": 0,
+"rygor": false,
+"rynki": [],
+"url": "https://github.com/VanteruAbhiramReddy/Trading-Journal",
+"wynik": 1.0,
+"zmiana": "2026-12-21"
+},
 "VarunKesarwani/VarunKesarwani": {
 "gwiazdki": 2,
 "koszty": false,
@@ -7700,6 +7983,21 @@
 "url": "https://github.com/VelmoPk/Smart-Money-Concepts-indicator-MT5",
 "wynik": 1.78,
 "zmiana": "2026-11-02"
+},
+"VictorArauz-maker/Mq4": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Su objetivo principal es resolver uno de los problemas más comunes entre traders algorítmicos y desarrolladores de Expert Advisors: la falta",
+"pierwszy_raz": "2026-12-21",
+"readme": 0,
+"rygor": false,
+"rynki": [],
+"url": "https://github.com/VictorArauz-maker/Mq4",
+"wynik": 1.0,
+"zmiana": "2026-12-17"
 },
 "VictorFouquet/AutoresearchTrading": {
 "gwiazdki": 1,
@@ -7786,7 +8084,7 @@
 "zmiana": "2026-12-16"
 },
 "Viprasol-Tech/claude-trading-skills": {
-"gwiazdki": 0,
+"gwiazdki": 1,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -7802,7 +8100,7 @@
 "surowce"
 ],
 "url": "https://github.com/Viprasol-Tech/claude-trading-skills",
-"wynik": 8.0,
+"wynik": 8.3,
 "zmiana": "2026-12-16"
 },
 "VoxHash/ForexSmartBot": {
@@ -7821,7 +8119,7 @@
 ],
 "url": "https://github.com/VoxHash/ForexSmartBot",
 "wynik": 5.4,
-"zmiana": "2026-11-02"
+"zmiana": "2026-12-20"
 },
 "VrilyaSSLuxion/8EMATC-MT4-EA": {
 "gwiazdki": 0,
@@ -7831,7 +8129,7 @@
 "na_zywo": false,
 "opis": "8 EMA Trend Continuation EA – Expert Advisor für MetaTrader 4 (Gold, BTC): alle Versionen v1–v16, 474 nummerierte Backtests mit Set-Dateien ",
 "pierwszy_raz": "2026-12-16",
-"readme": 3323,
+"readme": 3765,
 "rygor": false,
 "rynki": [
 "krypto",
@@ -7839,7 +8137,43 @@
 ],
 "url": "https://github.com/VrilyaSSLuxion/8EMATC-MT4-EA",
 "wynik": 2.0,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-19"
+},
+"VrilyaSSLuxion/TrendBandEA-MT5": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Trend-Band EA – Expert Advisor für MetaTrader 5 (Gold, BTC): Version 1.04, 562 nummerierte Backtests mit Set-Dateien und Berichten",
+"pierwszy_raz": "2026-12-21",
+"readme": 2364,
+"rygor": false,
+"rynki": [
+"krypto",
+"zloto"
+],
+"url": "https://github.com/VrilyaSSLuxion/TrendBandEA-MT5",
+"wynik": 1.0,
+"zmiana": "2026-12-19"
+},
+"VrilyaSSLuxion/WealthWarriors-MT4-EA": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "WealthWarriors EA – Expert Advisor für MetaTrader 4 (Gold, BTC) mit Risiko-Leiter: alle Versionen V.1–V.51, 1944 nummerierte Backtests mit S",
+"pierwszy_raz": "2026-12-21",
+"readme": 3582,
+"rygor": false,
+"rynki": [
+"krypto",
+"zloto"
+],
+"url": "https://github.com/VrilyaSSLuxion/WealthWarriors-MT4-EA",
+"wynik": 2.0,
+"zmiana": "2026-12-20"
 },
 "WHAM-FX/WHAM-FX-GOLD-AI-2026": {
 "gwiazdki": 1,
@@ -7882,7 +8216,7 @@
 "na_zywo": false,
 "opis": "Systematic trading research: strategies, validation methodology and honest results (XAUUSD, MQL5).",
 "pierwszy_raz": "2026-12-16",
-"readme": 5449,
+"readme": 5726,
 "rygor": true,
 "rynki": [
 "zloto",
@@ -7890,7 +8224,7 @@
 ],
 "url": "https://github.com/WayneTradeFr/quant-research",
 "wynik": 4.3,
-"zmiana": "2026-12-13"
+"zmiana": "2026-12-18"
 },
 "Wendy-Bay/PropFirm-Tracker-Elite": {
 "gwiazdki": 121,
@@ -7905,7 +8239,7 @@
 "rynki": [],
 "url": "https://github.com/Wendy-Bay/PropFirm-Tracker-Elite",
 "wynik": 4.09,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "Windowsfreak/sonic": {
 "gwiazdki": 0,
@@ -7945,14 +8279,14 @@
 "na_zywo": false,
 "opis": "Trading signal bot built with Python and MetaTrader 5. Multi-timeframe strategy with ATR risk management, Telegram alerts and multi-pair bac",
 "pierwszy_raz": "2026-12-16",
-"readme": 23660,
+"readme": 25750,
 "rygor": true,
 "rynki": [
 "forex"
 ],
 "url": "https://github.com/XavierTacuri/Traiding-Signal-Bot",
 "wynik": 4.0,
-"zmiana": "2026-12-01"
+"zmiana": "2026-12-19"
 },
 "Xellos1010/Polymarket-Trader": {
 "gwiazdki": 1,
@@ -8230,7 +8564,7 @@
 "zmiana": "2026-10-20"
 },
 "ZAX-Mainframe/mql5-trading-engineering": {
-"gwiazdki": 0,
+"gwiazdki": 1,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -8243,8 +8577,8 @@
 "zloto"
 ],
 "url": "https://github.com/ZAX-Mainframe/mql5-trading-engineering",
-"wynik": 3.0,
-"zmiana": "2026-12-08"
+"wynik": 3.3,
+"zmiana": "2026-12-17"
 },
 "ZRSaimun/trading-strategy-lab": {
 "gwiazdki": 0,
@@ -8432,7 +8766,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/aabhimittal/QEARIS---Quantum-Enhanced-Adaptive-Research-Intelligence-System",
-"wynik": 1.0,
+"wynik": 0.0,
 "zmiana": "2026-06-18"
 },
 "aarav-wadhwani/quant-lab": {
@@ -8453,7 +8787,7 @@
 ],
 "url": "https://github.com/aarav-wadhwani/quant-lab",
 "wynik": 8.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-17"
 },
 "aaravgupta626/quant-backtesting": {
 "gwiazdki": 0,
@@ -8714,7 +9048,7 @@
 ],
 "url": "https://github.com/adeelcryptotraderct/Tracelyt",
 "wynik": 1.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-20"
 },
 "adityaanilshukla/Pairs-trading-backtester-with-mean-reversion": {
 "gwiazdki": 1,
@@ -9092,12 +9426,12 @@
 "na_zywo": false,
 "opis": "Local backtesting engine, strategy gallery and MCP server. Zero dependencies, synthetic demo data.",
 "pierwszy_raz": "2026-12-16",
-"readme": 11155,
+"readme": 11230,
 "rygor": true,
 "rynki": [],
 "url": "https://github.com/algebrainx/strategy-lab",
 "wynik": 6.0,
-"zmiana": "2026-12-04"
+"zmiana": "2026-12-20"
 },
 "algogene-fintech/strategy-lab": {
 "gwiazdki": 0,
@@ -9107,7 +9441,7 @@
 "na_zywo": true,
 "opis": "Free, backtest-verified trading strategies for the ALGOGENE cloud platform - Python tutorials with full code, settings and results, ported f",
 "pierwszy_raz": "2026-12-16",
-"readme": 3648,
+"readme": 3677,
 "rygor": false,
 "rynki": [
 "krypto",
@@ -9116,7 +9450,7 @@
 ],
 "url": "https://github.com/algogene-fintech/strategy-lab",
 "wynik": 3.0,
-"zmiana": "2026-12-13"
+"zmiana": "2026-12-21"
 },
 "algorithmcode/DataDT": {
 "gwiazdki": 7,
@@ -9196,7 +9530,7 @@
 "rynki": [],
 "url": "https://github.com/almanak-co/sdk",
 "wynik": 2.81,
-"zmiana": "2026-12-14"
+"zmiana": "2026-12-19"
 },
 "alphacharts/golden-cross-spy-backtest": {
 "gwiazdki": 0,
@@ -9216,7 +9550,7 @@
 "zmiana": "2026-12-06"
 },
 "alphanume-markets/Alphanume-Strategy-Lab": {
-"gwiazdki": 80,
+"gwiazdki": 81,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -9498,7 +9832,7 @@
 "rygor": true,
 "rynki": [],
 "url": "https://github.com/ankitpatel117/mt5-strategy-lab",
-"wynik": 3.3,
+"wynik": 2.3,
 "zmiana": "2026-06-17"
 },
 "ankuchoudhary121/quant-strategy-lab": {
@@ -9531,8 +9865,26 @@
 "surowce"
 ],
 "url": "https://github.com/antongo10/trading-terminal",
-"wynik": 4.3,
+"wynik": 3.3,
 "zmiana": "2026-06-18"
+},
+"antonispaterakis/trading": {
+"gwiazdki": 1,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Experimental crypto strategy backtester with walk-forward evaluation and a regime-classifier prototype.",
+"pierwszy_raz": "2026-12-21",
+"readme": 1991,
+"rygor": true,
+"rynki": [
+"krypto",
+"surowce"
+],
+"url": "https://github.com/antonispaterakis/trading",
+"wynik": 3.3,
+"zmiana": "2026-12-17"
 },
 "api-evangelist/kelai": {
 "gwiazdki": 0,
@@ -9574,14 +9926,14 @@
 "na_zywo": false,
 "opis": "Textbook trading setups tested on 5 years of gold (XAUUSD) 1-minute data, before and after costs. Results only. CC BY 4.0.",
 "pierwszy_raz": "2026-12-16",
-"readme": 15548,
+"readme": 18556,
 "rygor": false,
 "rynki": [
 "zloto"
 ],
 "url": "https://github.com/apurv-wicko/gold-strategy-tests",
 "wynik": -3.0,
-"zmiana": "2026-12-07"
+"zmiana": "2026-12-20"
 },
 "ar-ush/Time-Series-Momentum": {
 "gwiazdki": 0,
@@ -10334,7 +10686,7 @@
 "rynki": [],
 "url": "https://github.com/bipbopcompany-droid/Risk-Nexus-Command",
 "wynik": 4.08,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "bipin-vishwakarma/rvfx-trading-bot": {
 "gwiazdki": 1,
@@ -10530,7 +10882,7 @@
 ],
 "url": "https://github.com/burugupallyprem-coder/Gold_Research",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "bytewalking/GoldenCross": {
 "gwiazdki": 3,
@@ -10548,7 +10900,7 @@
 "zmiana": "2025-02-08"
 },
 "byttrade-org/free-crypto-trading-bot": {
-"gwiazdki": 52,
+"gwiazdki": 54,
 "koszty": true,
 "liczby": false,
 "lista": false,
@@ -10562,7 +10914,7 @@
 "surowce"
 ],
 "url": "https://github.com/byttrade-org/free-crypto-trading-bot",
-"wynik": 5.72,
+"wynik": 5.74,
 "zmiana": "2026-12-08"
 },
 "cacastudymarket/xauusd-analysis": {
@@ -10926,7 +11278,7 @@
 "zmiana": "2026-10-31"
 },
 "chrisworsey55/atlas-gic": {
-"gwiazdki": 2474,
+"gwiazdki": 2476,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -11274,7 +11626,7 @@
 ],
 "url": "https://github.com/dbgucci1017/MT5-Equity-Guardian-Trailing-Pro",
 "wynik": 3.08,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "ddgrey/trade_signals_backtest_dex": {
 "gwiazdki": 0,
@@ -11362,7 +11714,7 @@
 "na_zywo": false,
 "opis": "NIFTY 50 trading signals tuned by NSGA-II, a daily strategy lab, and a survivorship-free momentum strategy on the 200 most traded NSE stocks",
 "pierwszy_raz": "2026-12-16",
-"readme": 49279,
+"readme": 49616,
 "rygor": true,
 "rynki": [
 "indeksy",
@@ -11370,7 +11722,7 @@
 ],
 "url": "https://github.com/devanshjangid2005/Multi-Objective-Optimized-Trading-Signal-Strategy",
 "wynik": 4.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "developer-kirill-nefodov/quant-pilot-ai": {
 "gwiazdki": 4,
@@ -11389,6 +11741,23 @@
 "url": "https://github.com/developer-kirill-nefodov/quant-pilot-ai",
 "wynik": 8.7,
 "zmiana": "2026-07-28"
+},
+"devflow-c/xauusd-signal-master": {
+"gwiazdki": 2,
+"koszty": false,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Automated XAUUSD signal provider system - Sunrise Ogle strategy on MetaTrader 5 with FundingPips compliance",
+"pierwszy_raz": "2026-12-21",
+"readme": 8861,
+"rygor": true,
+"rynki": [
+"zloto"
+],
+"url": "https://github.com/devflow-c/xauusd-signal-master",
+"wynik": 4.48,
+"zmiana": "2026-06-16"
 },
 "devgiants/jeedom-trading": {
 "gwiazdki": 0,
@@ -11643,7 +12012,7 @@
 "surowce"
 ],
 "url": "https://github.com/donatov/trading-strategy-backtester",
-"wynik": 4.0,
+"wynik": 3.0,
 "zmiana": "2026-06-18"
 },
 "doninocode/AutoResearch-Timeseries": {
@@ -11761,7 +12130,7 @@
 "zmiana": "2026-07-05"
 },
 "ea-forexlab/open-source-forex-ea": {
-"gwiazdki": 0,
+"gwiazdki": 68,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -11774,7 +12143,7 @@
 "forex"
 ],
 "url": "https://github.com/ea-forexlab/open-source-forex-ea",
-"wynik": 3.0,
+"wynik": 4.84,
 "zmiana": "2026-12-16"
 },
 "eamonnkennedy93-blip/GoldEA": {
@@ -11870,7 +12239,7 @@
 "rynki": [],
 "url": "https://github.com/elijahbrookss/quant-trad",
 "wynik": 4.3,
-"zmiana": "2026-12-07"
+"zmiana": "2026-12-20"
 },
 "elik-ship-it/crypto-stat-arb": {
 "gwiazdki": 0,
@@ -12071,7 +12440,7 @@
 "rynki": [],
 "url": "https://github.com/enr1quecido/trading-tools",
 "wynik": 1.3,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "entukio/Nasdaq_trading_strategy_lab": {
 "gwiazdki": 0,
@@ -12138,7 +12507,7 @@
 "rynki": [],
 "url": "https://github.com/erickvera610/trading-strategy-lab",
 "wynik": 2.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-20"
 },
 "erikoleci/gold-xauusd-ea": {
 "gwiazdki": 2,
@@ -12266,14 +12635,14 @@
 "zmiana": "2025-12-25"
 },
 "exchange-core/exchange-core": {
-"gwiazdki": 2692,
+"gwiazdki": 2693,
 "koszty": true,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "Ultra-fast matching engine written in Java based on LMAX Disruptor, Eclipse Collections, Real Logic Agrona, OpenHFT, LZ4 Java, and Adaptive ",
 "pierwszy_raz": "2026-12-16",
-"readme": 18917,
+"readme": 19143,
 "rygor": false,
 "rynki": [
 "krypto",
@@ -12281,7 +12650,7 @@
 ],
 "url": "https://github.com/exchange-core/exchange-core",
 "wynik": 5.43,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-20"
 },
 "ezozu/NeuralEdge": {
 "gwiazdki": 26,
@@ -12350,7 +12719,7 @@
 ],
 "url": "https://github.com/f1devbin/Crypto-Research-Labs",
 "wynik": 6.48,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "fabiomigueldp/myfxbook_addon": {
 "gwiazdki": 0,
@@ -12535,7 +12904,7 @@
 "zmiana": "2026-01-14"
 },
 "foeed/FvgGold-EA": {
-"gwiazdki": 75,
+"gwiazdki": 77,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -12549,7 +12918,7 @@
 "zloto"
 ],
 "url": "https://github.com/foeed/FvgGold-EA",
-"wynik": 9.88,
+"wynik": 9.89,
 "zmiana": "2026-09-17"
 },
 "forexstrategystudio/mql5-expert-advisors": {
@@ -12733,7 +13102,7 @@
 "zmiana": "2026-08-27"
 },
 "geraked/metatrader5": {
-"gwiazdki": 728,
+"gwiazdki": 730,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -12768,6 +13137,24 @@
 "wynik": 8.0,
 "zmiana": "2026-09-29"
 },
+"gfirecsgo/GOLD-ENGINE": {
+"gwiazdki": 1,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Open XAUUSD strategy validation lab for MetaTrader 5: real-tick backtests, walk-forward, parameter sensitivity and block bootstrap. Tests cl",
+"pierwszy_raz": "2026-12-21",
+"readme": 11656,
+"rygor": true,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/gfirecsgo/GOLD-ENGINE",
+"wynik": 4.3,
+"zmiana": "2026-12-20"
+},
 "ghadirisoft/gmo-strategy-language-extension": {
 "gwiazdki": 0,
 "koszty": false,
@@ -12776,14 +13163,14 @@
 "na_zywo": false,
 "opis": "VS Code extension for GMO Strategy Language — write, highlight, and backtest gold trading strategies",
 "pierwszy_raz": "2026-12-16",
-"readme": 33692,
+"readme": 34144,
 "rygor": false,
 "rynki": [
 "zloto"
 ],
 "url": "https://github.com/ghadirisoft/gmo-strategy-language-extension",
 "wynik": 1.0,
-"zmiana": "2026-12-12"
+"zmiana": "2026-12-17"
 },
 "giahuygiahuy271105-create/Quant_Trading": {
 "gwiazdki": 0,
@@ -12936,20 +13323,21 @@
 },
 "gsonamini/london_orb_multi_tf_several_currency_pairs_backtest": {
 "gwiazdki": 0,
-"koszty": false,
-"liczby": false,
+"koszty": true,
+"liczby": true,
 "lista": false,
 "na_zywo": false,
 "opis": "Multi-timeframe Python backtest for a London Session Opening Range Breakout (ORB) forex strategy using a 1D EMA-50 trend filter, 1H ATR comp",
 "pierwszy_raz": "2026-12-16",
-"readme": 226,
-"rygor": false,
+"readme": 10838,
+"rygor": true,
 "rynki": [
-"forex"
+"forex",
+"zloto"
 ],
 "url": "https://github.com/gsonamini/london_orb_multi_tf_several_currency_pairs_backtest",
-"wynik": 1.0,
-"zmiana": "2026-12-13"
+"wynik": 6.0,
+"zmiana": "2026-12-20"
 },
 "gustavosmede/btc-vrp-backtester": {
 "gwiazdki": 1,
@@ -13036,7 +13424,7 @@
 ],
 "url": "https://github.com/haibingzhao/trading-backtest",
 "wynik": 4.48,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-17"
 },
 "hajimedayo328/fx-snd-backtest": {
 "gwiazdki": 1,
@@ -13110,6 +13498,23 @@
 "wynik": 0.3,
 "zmiana": "2026-06-07"
 },
+"haneemmagdi-sudo/strategy-lab": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": " Sealed, pre-registered, cost-aware strategy research bench (companion to Forex-Trading-System / Zone Trade)",
+"pierwszy_raz": "2026-12-21",
+"readme": 4036,
+"rygor": true,
+"rynki": [
+"forex"
+],
+"url": "https://github.com/haneemmagdi-sudo/strategy-lab",
+"wynik": 4.0,
+"zmiana": "2026-12-18"
+},
 "hanjitapatail2025-cloud/XAUUSD_MultiStrategy_Bot": {
 "gwiazdki": 0,
 "koszty": false,
@@ -13126,6 +13531,23 @@
 "url": "https://github.com/hanjitapatail2025-cloud/XAUUSD_MultiStrategy_Bot",
 "wynik": 1.0,
 "zmiana": "2026-11-29"
+},
+"haoyup4-sketch/markowitz-portfolio-optimization": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "A Python-based quantitative finance project comparing Markowitz portfolio optimization strategies with equal-weight and SPY benchmarks throu",
+"pierwszy_raz": "2026-12-21",
+"readme": 10567,
+"rygor": true,
+"rynki": [
+"indeksy"
+],
+"url": "https://github.com/haoyup4-sketch/markowitz-portfolio-optimization",
+"wynik": 6.0,
+"zmiana": "2026-12-17"
 },
 "happy-shine/deepclaude": {
 "gwiazdki": 0,
@@ -13313,7 +13735,7 @@
 "zmiana": "2026-12-05"
 },
 "henryzhangpku/autonomous-quant-researcher": {
-"gwiazdki": 10,
+"gwiazdki": 11,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -13326,7 +13748,7 @@
 "indeksy"
 ],
 "url": "https://github.com/henryzhangpku/autonomous-quant-researcher",
-"wynik": 4.04,
+"wynik": 4.08,
 "zmiana": "2026-11-28"
 },
 "henryzhongsc/half_tael_DQN": {
@@ -13385,14 +13807,14 @@
 "na_zywo": false,
 "opis": "금융자산 매매 전략을 백테스트하고 검증하는 프로젝트(backtesting, trading strategy)",
 "pierwszy_raz": "2026-12-16",
-"readme": 7455,
+"readme": 10362,
 "rygor": false,
 "rynki": [
 "indeksy"
 ],
 "url": "https://github.com/hopever0105/quant-strategy-lab",
 "wynik": 1.0,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-19"
 },
 "hossamjad305co-dot/alpha-trading-305-forexs": {
 "gwiazdki": 0,
@@ -13482,6 +13904,25 @@
 "wynik": 4.78,
 "zmiana": "2026-04-24"
 },
+"huntersenseirope/mqpopy": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Free, open-source charting app: live crypto, stocks, forex and futures on any timeframe, 100 indicators, option chains, JavaScript strategie",
+"pierwszy_raz": "2026-12-21",
+"readme": 0,
+"rygor": false,
+"rynki": [
+"krypto",
+"forex",
+"surowce"
+],
+"url": "https://github.com/huntersenseirope/mqpopy",
+"wynik": 1.0,
+"zmiana": "2026-12-19"
+},
 "iNaitik/algorithmic_trading": {
 "gwiazdki": 0,
 "koszty": true,
@@ -13500,24 +13941,22 @@
 "zmiana": "2026-11-19"
 },
 "iSteal-it/RawCharting": {
-"gwiazdki": 0,
+"gwiazdki": 1,
 "koszty": true,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "Lightweight, minimalist TradingView alternative—100% free. Includes AI chart analysis, bar/candle replay, backtesting, and all pro charting ",
 "pierwszy_raz": "2026-12-16",
-"readme": 20644,
+"readme": 25909,
 "rygor": true,
 "rynki": [
 "krypto",
-"forex",
-"zloto",
-"surowce"
+"forex"
 ],
 "url": "https://github.com/iSteal-it/RawCharting",
-"wynik": 4.0,
-"zmiana": "2026-12-14"
+"wynik": 4.3,
+"zmiana": "2026-12-17"
 },
 "iamvishalvasava/Swing-Confluence-Core": {
 "gwiazdki": 0,
@@ -13699,7 +14138,7 @@
 "rynki": [],
 "url": "https://github.com/ilasek/trading-autoresearch",
 "wynik": 3.85,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "ilkincoder/AlphaDesk-AI-Autonomous-Quant-and-Investment-Analytics-Platform": {
 "gwiazdki": 0,
@@ -13715,6 +14154,24 @@
 "url": "https://github.com/ilkincoder/AlphaDesk-AI-Autonomous-Quant-and-Investment-Analytics-Platform",
 "wynik": 6.0,
 "zmiana": "2026-10-15"
+},
+"iqbal-hashmi/aurumlab-xauusd-backtester": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": true,
+"opis": "AurumLab - XAUUSD (Gold) strategy backtester for MT5 data: EMA cross, engulfing + retracement, SMC order blocks. Reports, trade lists and eq",
+"pierwszy_raz": "2026-12-21",
+"readme": 4769,
+"rygor": false,
+"rynki": [
+"forex",
+"zloto"
+],
+"url": "https://github.com/iqbal-hashmi/aurumlab-xauusd-backtester",
+"wynik": 4.0,
+"zmiana": "2026-12-18"
 },
 "iqbalmaulana03/automation-trading-xau-breakout": {
 "gwiazdki": 0,
@@ -13785,7 +14242,7 @@
 ],
 "url": "https://github.com/ismailyahayaydm/aurix-gold",
 "wynik": 1.0,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-17"
 },
 "israelcastilloh/dynamic-hedging-ich": {
 "gwiazdki": 4,
@@ -14447,7 +14904,7 @@
 "rynki": [],
 "url": "https://github.com/jeresaf/quantedge-ai",
 "wynik": 2.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "jergusnadasky/pairs-trading-statarb": {
 "gwiazdki": 0,
@@ -14483,20 +14940,20 @@
 },
 "jerryhuang-j-y/S-P-500-Pairs-Trading-Statistical-Arbitrage-Research": {
 "gwiazdki": 0,
-"koszty": true,
+"koszty": false,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "This project investigates pairs trading among historical S&P 500 constituents using daily adjusted prices, industry grouping, and rolling co",
 "pierwszy_raz": "2026-12-16",
-"readme": 58948,
-"rygor": true,
+"readme": 0,
+"rygor": false,
 "rynki": [
 "indeksy"
 ],
 "url": "https://github.com/jerryhuang-j-y/S-P-500-Pairs-Trading-Statistical-Arbitrage-Research",
-"wynik": 4.0,
-"zmiana": "2026-12-13"
+"wynik": 1.0,
+"zmiana": "2026-12-20"
 },
 "jesowole/myfxbook_rss_feed": {
 "gwiazdki": 0,
@@ -14623,19 +15080,19 @@
 },
 "jonescharles255/jones-candle-cascade": {
 "gwiazdki": 0,
-"koszty": false,
+"koszty": true,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "Jones Candle Cascade - a deterministic multi-timeframe candlestick strategy lab and virtual trading simulator (EUR/USD).",
 "pierwszy_raz": "2026-12-16",
-"readme": 144,
+"readme": 8310,
 "rygor": false,
 "rynki": [
 "forex"
 ],
 "url": "https://github.com/jonescharles255/jones-candle-cascade",
-"wynik": 1.0,
+"wynik": 2.0,
 "zmiana": "2026-12-16"
 },
 "jorudr/JLJ": {
@@ -14771,7 +15228,7 @@
 ],
 "url": "https://github.com/jthanan68-boop/auto-trading-strategy-lab",
 "wynik": 4.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "juliennigou/Fibo": {
 "gwiazdki": 0,
@@ -14904,6 +15361,23 @@
 "wynik": 6.0,
 "zmiana": "2026-06-22"
 },
+"karolkrzos9-ctrl/karol-quant-ai": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "KAROL QUANT AI — Autonomous AI Quant Lab & Paper Trading Research Platform (Chapters 23-40)",
+"pierwszy_raz": "2026-12-21",
+"readme": 1685,
+"rygor": true,
+"rynki": [
+"krypto"
+],
+"url": "https://github.com/karolkrzos9-ctrl/karol-quant-ai",
+"wynik": 3.0,
+"zmiana": "2026-12-21"
+},
 "karpusha92/trade-strategy-lab": {
 "gwiazdki": 0,
 "koszty": false,
@@ -14972,14 +15446,14 @@
 "zmiana": "2025-08-29"
 },
 "keptaduona/wickline": {
-"gwiazdki": 509,
+"gwiazdki": 522,
 "koszty": true,
 "liczby": false,
 "lista": true,
 "na_zywo": true,
 "opis": "Free, open-source charting app: live crypto, stocks, forex and futures on any timeframe, 100 indicators, option chains, JavaScript strategie",
 "pierwszy_raz": "2026-12-16",
-"readme": 63678,
+"readme": 64049,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -14989,11 +15463,28 @@
 "surowce"
 ],
 "url": "https://github.com/keptaduona/wickline",
-"wynik": 3.71,
-"zmiana": "2026-12-12"
+"wynik": 3.72,
+"zmiana": "2026-12-18"
+},
+"keramenicolas-commits/xauusd-15m-strategy": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "",
+"pierwszy_raz": "2026-12-21",
+"readme": 8254,
+"rygor": false,
+"rynki": [
+"zloto"
+],
+"url": "https://github.com/keramenicolas-commits/xauusd-15m-strategy",
+"wynik": 2.0,
+"zmiana": "2026-12-16"
 },
 "kernc/backtesting.py": {
-"gwiazdki": 9414,
+"gwiazdki": 9447,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -15004,7 +15495,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/kernc/backtesting.py",
-"wynik": 7.97,
+"wynik": 7.98,
 "zmiana": "2026-08-05"
 },
 "kevinmeix1/quant-research-os": {
@@ -15264,15 +15755,17 @@
 "na_zywo": false,
 "opis": "ICT Fib OTE strategy on Micro Nasdaq futures: TradingView Pine indicator ported 1:1 to a stdlib Python backtest, with walk-forward, Monte Ca",
 "pierwszy_raz": "2026-12-16",
-"readme": 3176,
+"readme": 5554,
 "rygor": true,
 "rynki": [
+"zloto",
+"ropa",
 "indeksy",
 "surowce"
 ],
 "url": "https://github.com/kuba161/ote-bot",
 "wynik": 4.0,
-"zmiana": "2026-11-29"
+"zmiana": "2026-12-20"
 },
 "kunkunkun1232173/crypto-strategy-lab99": {
 "gwiazdki": 0,
@@ -15304,7 +15797,7 @@
 "rynki": [],
 "url": "https://github.com/kvv1975-create/myfxbook-relay",
 "wynik": 3.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "l-j-g/algorithmic-trading-strategy-laboratory": {
 "gwiazdki": 1,
@@ -15499,7 +15992,7 @@
 ],
 "url": "https://github.com/leonardo-mazzitelli/traderwai-charts",
 "wynik": 3.0,
-"zmiana": "2026-11-26"
+"zmiana": "2026-12-17"
 },
 "lewjonathan/cointegration-pairs-trading-research": {
 "gwiazdki": 0,
@@ -15621,7 +16114,7 @@
 "forex"
 ],
 "url": "https://github.com/logiccrafterdz/Argus",
-"wynik": 7.34,
+"wynik": 6.34,
 "zmiana": "2026-06-19"
 },
 "lolokhadim0-source/auto-agent-trading": {
@@ -15815,7 +16308,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/mahek210548/Mt5-codes-generation-",
-"wynik": 1.3,
+"wynik": 0.3,
 "zmiana": "2026-06-20"
 },
 "maker-tung/xauusd-trend-follow": {
@@ -15937,7 +16430,7 @@
 "zmiana": "2026-08-01"
 },
 "marketcalls/vectorbt-backtesting-skills": {
-"gwiazdki": 238,
+"gwiazdki": 242,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -15952,7 +16445,7 @@
 "surowce"
 ],
 "url": "https://github.com/marketcalls/vectorbt-backtesting-skills",
-"wynik": 8.38,
+"wynik": 8.39,
 "zmiana": "2026-12-15"
 },
 "markko17/strategy-generalization-analysis": {
@@ -16008,7 +16501,7 @@
 ],
 "url": "https://github.com/massive-com/client-go",
 "wynik": 3.3,
-"zmiana": "2026-12-14"
+"zmiana": "2026-12-18"
 },
 "masterffff/TradeFlow": {
 "gwiazdki": 0,
@@ -16171,7 +16664,7 @@
 "rynki": [],
 "url": "https://github.com/maxlongartist/lighter-strategy-lab",
 "wynik": 1.0,
-"zmiana": "2026-12-13"
+"zmiana": "2026-12-20"
 },
 "mblois/autoresearch-trader": {
 "gwiazdki": 0,
@@ -16221,7 +16714,7 @@
 ],
 "url": "https://github.com/megaman-chow/Market-Strategy-Lab",
 "wynik": 4.3,
-"zmiana": "2026-12-11"
+"zmiana": "2026-12-19"
 },
 "meghanahm94/xauusd-backtest-parameter-study": {
 "gwiazdki": 0,
@@ -16241,7 +16734,7 @@
 "zmiana": "2026-12-01"
 },
 "mehdi-jahani/GoldTraderEA": {
-"gwiazdki": 165,
+"gwiazdki": 166,
 "koszty": false,
 "liczby": true,
 "lista": false,
@@ -16320,7 +16813,7 @@
 "na_zywo": false,
 "opis": "Open-source multi-pane financial charting & MetaTrader 5 terminal — 90+ indicators, 75+ drawing tools, bar replay, strategy tester, and zero",
 "pierwszy_raz": "2026-12-16",
-"readme": 6291,
+"readme": 7107,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -16330,7 +16823,7 @@
 ],
 "url": "https://github.com/menogt/MenoCharts",
 "wynik": 4.3,
-"zmiana": "2026-12-09"
+"zmiana": "2026-12-21"
 },
 "mfricault/speculate-autoresearch": {
 "gwiazdki": 0,
@@ -16355,15 +16848,16 @@
 "na_zywo": false,
 "opis": "Open-source Forex backtesting platform with interactive charts, strategy optimization and risk analytics.",
 "pierwszy_raz": "2026-12-16",
-"readme": 2357,
+"readme": 4526,
 "rygor": true,
 "rynki": [
 "forex",
-"zloto"
+"zloto",
+"surowce"
 ],
 "url": "https://github.com/mh4962898-cloud/QuantFX-Pro",
 "wynik": 3.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "michaelchak6/pairs-trading-backtest": {
 "gwiazdki": 0,
@@ -16504,7 +16998,7 @@
 "zmiana": "2026-12-14"
 },
 "mirkovicdev/TSMOM": {
-"gwiazdki": 20,
+"gwiazdki": 21,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -16515,7 +17009,7 @@
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/mirkovicdev/TSMOM",
-"wynik": 1.32,
+"wynik": 1.34,
 "zmiana": "2025-12-18"
 },
 "mirzailhami/Prop-Firm-AI-Strategy-Generator": {
@@ -16570,7 +17064,7 @@
 "zmiana": "2026-03-03"
 },
 "ml4t/skills": {
-"gwiazdki": 73,
+"gwiazdki": 74,
 "koszty": true,
 "liczby": false,
 "lista": false,
@@ -16583,7 +17077,7 @@
 "surowce"
 ],
 "url": "https://github.com/ml4t/skills",
-"wynik": 5.87,
+"wynik": 5.88,
 "zmiana": "2026-12-16"
 },
 "mmclain/mti-trading-track-records": {
@@ -16700,6 +17194,23 @@
 "wynik": 1.3,
 "zmiana": "2026-07-19"
 },
+"mrdiecastcar/xauusd-trading-strategy-research": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "",
+"pierwszy_raz": "2026-12-21",
+"readme": 3891,
+"rygor": true,
+"rynki": [
+"zloto"
+],
+"url": "https://github.com/mrdiecastcar/xauusd-trading-strategy-research",
+"wynik": 6.0,
+"zmiana": "2026-12-19"
+},
 "mrlynn/strategy-lab": {
 "gwiazdki": 0,
 "koszty": true,
@@ -16708,7 +17219,7 @@
 "na_zywo": true,
 "opis": "Test trading ideas with pretend money before you risk real money. Backtests with honest fills, paper trading, local AI.",
 "pierwszy_raz": "2026-12-16",
-"readme": 34982,
+"readme": 35773,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -16718,7 +17229,7 @@
 ],
 "url": "https://github.com/mrlynn/strategy-lab",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-17"
 },
 "mrmcpaul/oandaMyfxbookLink": {
 "gwiazdki": 0,
@@ -16828,6 +17339,27 @@
 "url": "https://github.com/naaa-chrysalith/TradingStrategy-XAUUSD-1",
 "wynik": 0.3,
 "zmiana": "2026-05-11"
+},
+"nadirblazesoar/wqvzfr": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": true,
+"na_zywo": true,
+"opis": "Free, open-source charting app: live crypto, stocks, forex and futures on any timeframe, 100 indicators, option chains, JavaScript strategie",
+"pierwszy_raz": "2026-12-21",
+"readme": 64353,
+"rygor": true,
+"rynki": [
+"krypto",
+"forex",
+"zloto",
+"indeksy",
+"surowce"
+],
+"url": "https://github.com/nadirblazesoar/wqvzfr",
+"wynik": 1.0,
+"zmiana": "2026-12-19"
 },
 "nagarjungowdakn13/Autonomous-AI-Research-Experimentation-Platform-for-AI-Quantum-Computing-and-Cybersecurity": {
 "gwiazdki": 0,
@@ -17048,7 +17580,7 @@
 "surowce"
 ],
 "url": "https://github.com/nessos666/nq-strategy-builder",
-"wynik": 5.04,
+"wynik": 4.04,
 "zmiana": "2026-06-17"
 },
 "neuraaak/The-Trading-Framework": {
@@ -17066,7 +17598,7 @@
 ],
 "url": "https://github.com/neuraaak/The-Trading-Framework",
 "wynik": 4.0,
-"zmiana": "2026-12-12"
+"zmiana": "2026-12-19"
 },
 "nevmerzhitsky/headless-metatrader4": {
 "gwiazdki": 117,
@@ -17099,6 +17631,25 @@
 "url": "https://github.com/nguyenhuynh110907-ops/kaishi-market-lab",
 "wynik": 4.3,
 "zmiana": "2026-09-22"
+},
+"ngwaradkar/delta-strategy-lab": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Paper-trading research lab for BTC/ETH/XAUT/SOL on Delta Exchange India (no live orders)",
+"pierwszy_raz": "2026-12-21",
+"readme": 3077,
+"rygor": true,
+"rynki": [
+"krypto",
+"zloto",
+"surowce"
+],
+"url": "https://github.com/ngwaradkar/delta-strategy-lab",
+"wynik": 4.0,
+"zmiana": "2026-12-16"
 },
 "nhocconan/AutoResearch-based-Trading-Strategy-Generation-and-Testing": {
 "gwiazdki": 8,
@@ -17136,22 +17687,22 @@
 "zmiana": "2026-12-06"
 },
 "nieledran/backtesting-engine": {
-"gwiazdki": 22,
+"gwiazdki": 23,
 "koszty": false,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "Python backtesting engine built on NautilusTrader for end-to-end quant research: market data ingestion/validation, microstructure calibratio",
 "pierwszy_raz": "2026-12-16",
-"readme": 8135,
+"readme": 7959,
 "rygor": true,
 "rynki": [
 "forex",
 "surowce"
 ],
 "url": "https://github.com/nieledran/backtesting-engine",
-"wynik": 4.36,
-"zmiana": "2026-07-22"
+"wynik": 4.38,
+"zmiana": "2026-12-20"
 },
 "nils-kuhfuss/crypto-statistical-arbitrage": {
 "gwiazdki": 0,
@@ -17328,7 +17879,7 @@
 ],
 "url": "https://github.com/nottra-dev/nottra-quant",
 "wynik": 8.0,
-"zmiana": "2026-12-15"
+"zmiana": "2026-12-16"
 },
 "notvedantt/AMLIS": {
 "gwiazdki": 0,
@@ -17402,6 +17953,24 @@
 "wynik": 0.0,
 "zmiana": "2026-05-23"
 },
+"obey1305/ai-trading-strategy-laboratory": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Educational historical ETF analysis and trading strategy laboratory",
+"pierwszy_raz": "2026-12-21",
+"readme": 25117,
+"rygor": true,
+"rynki": [
+"zloto",
+"indeksy"
+],
+"url": "https://github.com/obey1305/ai-trading-strategy-laboratory",
+"wynik": 6.0,
+"zmiana": "2026-12-20"
+},
 "objectifACS/quiz_myfxbook_flashy": {
 "gwiazdki": 0,
 "koszty": false,
@@ -17468,7 +18037,7 @@
 ],
 "url": "https://github.com/ojeology/QUANTLAB",
 "wynik": 8.0,
-"zmiana": "2026-12-07"
+"zmiana": "2026-12-18"
 },
 "ojeology/mean-reversion-vwap-lab": {
 "gwiazdki": 0,
@@ -17636,7 +18205,7 @@
 "zloto"
 ],
 "url": "https://github.com/oranyassine/-gold-trading-strategy-",
-"wynik": 6.0,
+"wynik": 5.0,
 "zmiana": "2026-06-16"
 },
 "owenheidenreich/autoresearch-trading": {
@@ -17690,7 +18259,7 @@
 "indeksy"
 ],
 "url": "https://github.com/paappraiser/Quantloopp-Top-stratagies",
-"wynik": 6.48,
+"wynik": 5.48,
 "zmiana": "2026-06-16"
 },
 "paduel/fhub": {
@@ -17775,21 +18344,22 @@
 "zmiana": "2025-04-15"
 },
 "pandich93/pandich-lab": {
-"gwiazdki": 3,
+"gwiazdki": 4,
 "koszty": true,
 "liczby": false,
 "lista": false,
 "na_zywo": false,
 "opis": "AI lab for traders: describe a strategy in plain words — the AI writes Pine Script v6, draws it on a live chart, and an honest validator (wa",
 "pierwszy_raz": "2026-12-16",
-"readme": 14896,
+"readme": 17019,
 "rygor": true,
 "rynki": [
-"krypto"
+"krypto",
+"zloto"
 ],
 "url": "https://github.com/pandich93/pandich-lab",
-"wynik": 4.6,
-"zmiana": "2026-12-15"
+"wynik": 4.7,
+"zmiana": "2026-12-20"
 },
 "patiltn/statistical-arbitrage-mean-reversion": {
 "gwiazdki": 0,
@@ -17876,7 +18446,7 @@
 ],
 "url": "https://github.com/peridotfoundation/MT5-Directional-Flow-Dashboard",
 "wynik": 5.09,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "pieterbesterza/backtest-lab": {
 "gwiazdki": 0,
@@ -17896,7 +18466,7 @@
 "zmiana": "2026-12-11"
 },
 "pipbolt/experts": {
-"gwiazdki": 63,
+"gwiazdki": 62,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -17909,7 +18479,7 @@
 "forex"
 ],
 "url": "https://github.com/pipbolt/experts",
-"wynik": 1.81,
+"wynik": 1.8,
 "zmiana": "2019-11-26"
 },
 "piyushverse001/quantconnect-lean-selvon-research": {
@@ -17927,7 +18497,7 @@
 ],
 "url": "https://github.com/piyushverse001/quantconnect-lean-selvon-research",
 "wynik": 5.62,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "pointmekin/autoresearch-orb": {
 "gwiazdki": 0,
@@ -18171,7 +18741,7 @@
 "na_zywo": true,
 "opis": "Autonomous US-market research agent: researches, debates, predicts, verifies. Every prediction is hash-chained and scored deterministically ",
 "pierwszy_raz": "2026-12-16",
-"readme": 9125,
+"readme": 9121,
 "rygor": true,
 "rynki": [
 "krypto",
@@ -18182,7 +18752,7 @@
 ],
 "url": "https://github.com/qiurui2001/daily-market-review-agent",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "quantfreedom/QuantFreedom": {
 "gwiazdki": 69,
@@ -18552,6 +19122,27 @@
 "wynik": 3.0,
 "zmiana": "2025-09-24"
 },
+"rhythmanbusnips/eghonj": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": true,
+"na_zywo": true,
+"opis": "Free, open-source charting app: live crypto, stocks, forex and futures on any timeframe, 100 indicators, option chains, JavaScript strategie",
+"pierwszy_raz": "2026-12-21",
+"readme": 64339,
+"rygor": true,
+"rynki": [
+"krypto",
+"forex",
+"zloto",
+"indeksy",
+"surowce"
+],
+"url": "https://github.com/rhythmanbusnips/eghonj",
+"wynik": 1.0,
+"zmiana": "2026-12-20"
+},
 "rianhenrique1/tradepulse-ai": {
 "gwiazdki": 1,
 "koszty": false,
@@ -18717,7 +19308,7 @@
 ],
 "url": "https://github.com/rolling-panda-san/notebooks",
 "wynik": 4.9,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "rollinirenic365/dexter-jp": {
 "gwiazdki": 1,
@@ -18887,6 +19478,25 @@
 "url": "https://github.com/ryu878/MT5-python-bot",
 "wynik": 5.72,
 "zmiana": "2026-06-25"
+},
+"rzalvaero/Free-EA-MT5": {
+"gwiazdki": 6,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "Free MT5 Expert Advisors for XAUUSD (Gold) & BTCUSD by ReyFX — Unlimited Strategy Tester & Demo, 1-Year Live License via mt5.web.id & @mt5we",
+"pierwszy_raz": "2026-12-21",
+"readme": 12486,
+"rygor": true,
+"rynki": [
+"krypto",
+"forex",
+"zloto"
+],
+"url": "https://github.com/rzalvaero/Free-EA-MT5",
+"wynik": 6.85,
+"zmiana": "2026-12-20"
 },
 "saad-ai-dev/crypto": {
 "gwiazdki": 0,
@@ -19143,6 +19753,21 @@
 "wynik": 1.0,
 "zmiana": "2026-08-02"
 },
+"sanjanganesan-007/ou-cir-mean-reversion-trading": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": true,
+"lista": false,
+"na_zywo": false,
+"opis": "OU pairs trading and CIR yield-curve strategies, with MLE calibration and walk-forward backtests",
+"pierwszy_raz": "2026-12-21",
+"readme": 6716,
+"rygor": true,
+"rynki": [],
+"url": "https://github.com/sanjanganesan-007/ou-cir-mean-reversion-trading",
+"wynik": 6.0,
+"zmiana": "2026-12-17"
+},
 "sankalpbhambri27/USD_EUR_AUTO_TRADING_STRATEGY": {
 "gwiazdki": 2,
 "koszty": false,
@@ -19239,7 +19864,7 @@
 ],
 "url": "https://github.com/schulza/gold-lab-status",
 "wynik": 1.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "scibrokes/real-time-fxcm": {
 "gwiazdki": 50,
@@ -19322,7 +19947,7 @@
 ],
 "url": "https://github.com/sekkei-chiro/public-bias",
 "wynik": 3.3,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "sensesVoid/XAUUSD-AI-Agent": {
 "gwiazdki": 4,
@@ -19376,7 +20001,7 @@
 "zmiana": "2026-11-03"
 },
 "shahmeetk/grid-scalper-ea": {
-"gwiazdki": 17,
+"gwiazdki": 18,
 "koszty": false,
 "liczby": false,
 "lista": false,
@@ -19390,7 +20015,7 @@
 "zloto"
 ],
 "url": "https://github.com/shahmeetk/grid-scalper-ea",
-"wynik": 2.26,
+"wynik": 2.28,
 "zmiana": "2026-10-09"
 },
 "shaikh-aaqib-cmd/forex-strategy-analysis": {
@@ -19456,12 +20081,12 @@
 "na_zywo": false,
 "opis": "Pairs-trading statistical arbitrage in Python: finds cointegrated US bank pairs, backtests a z-score mean-reversion strategy out of sample w",
 "pierwszy_raz": "2026-12-16",
-"readme": 4806,
+"readme": 5576,
 "rygor": true,
 "rynki": [],
 "url": "https://github.com/shayanponnannamalchira/pairs_trading_statistical_arbitrage",
 "wynik": 6.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "shinseokpyo/tradingst-io": {
 "gwiazdki": 0,
@@ -19544,7 +20169,7 @@
 ],
 "url": "https://github.com/shoemoney/shoemoneyx",
 "wynik": 7.45,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "shreyescodes/vol-regime-backtester": {
 "gwiazdki": 1,
@@ -19587,16 +20212,17 @@
 "na_zywo": false,
 "opis": "Institutional 24/7 autonomous Forex algorithmic trading bot, execution gateway, and Telegram mobile cockpit",
 "pierwszy_raz": "2026-12-16",
-"readme": 14791,
+"readme": 5282,
 "rygor": true,
 "rynki": [
+"krypto",
 "forex",
 "zloto",
-"surowce"
+"indeksy"
 ],
 "url": "https://github.com/siddiqx/Trading-Bot",
 "wynik": 4.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "siebengestirn/quant": {
 "gwiazdki": 0,
@@ -19604,14 +20230,14 @@
 "liczby": false,
 "lista": false,
 "na_zywo": false,
-"opis": "Autonomous quantitative research and systematic-trading platform for Indian Markets.",
+"opis": "Autonomous quantitative research and systematic-trading platform for Indian & International Markets.",
 "pierwszy_raz": "2026-12-16",
 "readme": 0,
 "rygor": false,
 "rynki": [],
 "url": "https://github.com/siebengestirn/quant",
 "wynik": 1.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "sikienzl/TradingBot": {
 "gwiazdki": 1,
@@ -19621,14 +20247,14 @@
 "na_zywo": false,
 "opis": "A modular algorithmic crypto trading pipeline for data collection, feature engineering, CatBoost/LLM ensemble inference, and live or paper t",
 "pierwszy_raz": "2026-12-16",
-"readme": 5511,
+"readme": 6812,
 "rygor": true,
 "rynki": [
 "krypto"
 ],
 "url": "https://github.com/sikienzl/TradingBot",
 "wynik": 4.3,
-"zmiana": "2026-12-14"
+"zmiana": "2026-12-20"
 },
 "simonsedge/NexQuant": {
 "gwiazdki": 0,
@@ -19781,7 +20407,7 @@
 ],
 "url": "https://github.com/sleousis/Stonks",
 "wynik": 5.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-19"
 },
 "smizxe/agent-trading-journal": {
 "gwiazdki": 1,
@@ -20053,16 +20679,17 @@
 "na_zywo": false,
 "opis": "",
 "pierwszy_raz": "2026-12-16",
-"readme": 22396,
+"readme": 25913,
 "rygor": true,
 "rynki": [
 "krypto",
+"forex",
 "indeksy",
 "surowce"
 ],
 "url": "https://github.com/stunnaworst/ai-trading-strategy-lab",
 "wynik": 4.0,
-"zmiana": "2026-12-07"
+"zmiana": "2026-12-20"
 },
 "subramanya1997/autoresearch-trading": {
 "gwiazdki": 2,
@@ -20635,7 +21262,7 @@
 "zmiana": "2026-04-04"
 },
 "trader-larry/strategy-lab": {
-"gwiazdki": 2,
+"gwiazdki": 3,
 "koszty": true,
 "liczby": false,
 "lista": false,
@@ -20648,7 +21275,7 @@
 "indeksy"
 ],
 "url": "https://github.com/trader-larry/strategy-lab",
-"wynik": 4.48,
+"wynik": 4.6,
 "zmiana": "2026-12-12"
 },
 "trader-wai/traderwai-charts": {
@@ -20685,7 +21312,7 @@
 "rynki": [],
 "url": "https://github.com/tradertools0/yvorbit",
 "wynik": 1.0,
-"zmiana": "2026-12-12"
+"zmiana": "2026-12-17"
 },
 "tradingCactus/gold_trading_strategy_inspired": {
 "gwiazdki": 1,
@@ -20877,7 +21504,7 @@
 ],
 "url": "https://github.com/usmanxjavaid/QuantForgeAI",
 "wynik": 3.3,
-"zmiana": "2026-12-12"
+"zmiana": "2026-12-20"
 },
 "utkuatasoy/Quantitative-Arbitrage": {
 "gwiazdki": 3,
@@ -21133,14 +21760,14 @@
 "na_zywo": false,
 "opis": "🤖📈 An autonomous AI research agent (Claude + quant screen) that publishes one well-reasoned stock pick every trading day and tracks itself a",
 "pierwszy_raz": "2026-12-16",
-"readme": 8613,
+"readme": 8624,
 "rygor": true,
 "rynki": [
 "indeksy"
 ],
 "url": "https://github.com/vijayrkn/pickwise",
 "wynik": 3.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-18"
 },
 "virtualpeer/polytrader": {
 "gwiazdki": 0,
@@ -21228,7 +21855,7 @@
 ],
 "url": "https://github.com/wcx0209/xauusd-regime-research-v3r",
 "wynik": 1.0,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "webclinic017/DaxAlgo-Terminal": {
 "gwiazdki": 1,
@@ -21457,6 +22084,21 @@
 "wynik": 1.0,
 "zmiana": "2026-10-14"
 },
+"xiawenfeng123-boop/mql4-ea-samples": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": true,
+"opis": "Readable MQL4 expert advisor samples with documented backtest conventions.",
+"pierwszy_raz": "2026-12-21",
+"readme": 1268,
+"rygor": true,
+"rynki": [],
+"url": "https://github.com/xiawenfeng123-boop/mql4-ea-samples",
+"wynik": 6.0,
+"zmiana": "2026-12-18"
+},
 "xxArigatoxxx/mt5-optuna-xauusd-optimizer": {
 "gwiazdki": 0,
 "koszty": true,
@@ -21494,7 +22136,7 @@
 "zmiana": "2026-02-13"
 },
 "yanstd888/institutional-smc-scalper-mt5": {
-"gwiazdki": 98,
+"gwiazdki": 100,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -21564,7 +22206,7 @@
 "zmiana": "2026-12-13"
 },
 "yllvar/Quant-Autoresearch": {
-"gwiazdki": 15,
+"gwiazdki": 16,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -21578,8 +22220,25 @@
 "indeksy"
 ],
 "url": "https://github.com/yllvar/Quant-Autoresearch",
-"wynik": 6.2,
+"wynik": 6.23,
 "zmiana": "2026-03-18"
+},
+"yogeshakse27-del/forex-research-lab": {
+"gwiazdki": 0,
+"koszty": true,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": " An educational FX research dashboard for historical currency data, CSV cleaning, strategy backtesting with spread and slippage assumptions,",
+"pierwszy_raz": "2026-12-21",
+"readme": 4720,
+"rygor": true,
+"rynki": [
+"forex"
+],
+"url": "https://github.com/yogeshakse27-del/forex-research-lab",
+"wynik": 4.0,
+"zmiana": "2026-12-16"
 },
 "youcefbibo53/PropGuard-Trailing-Equity-Armor": {
 "gwiazdki": 124,
@@ -21598,7 +22257,7 @@
 ],
 "url": "https://github.com/youcefbibo53/PropGuard-Trailing-Equity-Armor",
 "wynik": 4.1,
-"zmiana": "2026-12-16"
+"zmiana": "2026-12-21"
 },
 "youcisla/Zero-Trust-Trader": {
 "gwiazdki": 1,
@@ -21675,7 +22334,7 @@
 "zmiana": "2026-12-01"
 },
 "zero-was-here/tradingbot": {
-"gwiazdki": 243,
+"gwiazdki": 246,
 "koszty": true,
 "liczby": true,
 "lista": false,
@@ -21778,6 +22437,21 @@
 "url": "https://github.com/zhouxuhann/autoresearch-qqq",
 "wynik": 2.3,
 "zmiana": "2026-04-13"
+},
+"ziqianz360/imc-prosperity-4-strategy-lab": {
+"gwiazdki": 0,
+"koszty": false,
+"liczby": false,
+"lista": false,
+"na_zywo": false,
+"opis": "Python trading strategies for IMC Prosperity 4, with a backtester, options pricing experiments and inventory controls.",
+"pierwszy_raz": "2026-12-21",
+"readme": 3591,
+"rygor": false,
+"rynki": [],
+"url": "https://github.com/ziqianz360/imc-prosperity-4-strategy-lab",
+"wynik": 1.0,
+"zmiana": "2026-12-17"
 },
 "ziyanumer/Aurion": {
 "gwiazdki": 0,
