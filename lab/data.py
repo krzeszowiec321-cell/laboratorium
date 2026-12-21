@@ -5,7 +5,7 @@ Format pliku: tablica float64 (n, 6): ts (ms UTC, otwarcie baru), open, high, lo
 Źródła (wszystkie publiczne, bez kluczy):
 - krypto: Binance (data.binance.vision, miesięczne i dzienne archiwa 5m), zapasowo Coinbase Exchange API (świece 5m)
 - złoto, srebro, indeksy: Dukascopy (pliki bi5 ze świecami 1m, agregowane do 5m, bez świec bez ticków)
-- funding BTC/ETH (opcjonalnie): Binance USD-M fundingRate -> data/<SYM>_funding.npy (ts, stawka)
+- funding rynków USDT (opcjonalnie): Binance USD-M fundingRate -> data/<SYM>_funding.npy (ts, stawka)
 
 Użycie:
   python -m lab.data update                 # wszystkie rynki, przyrostowo (pierwszy raz: cała historia)
@@ -684,11 +684,13 @@ def update(sym, log=print):
     a = merge_save(sym, old, new) if len(new) else old
     log(f"  {sym}: +{len(new)} barów ({used}), razem {len(a)}, do {pd.Timestamp(a[-1, 0], unit='ms') if len(a) else '-'}"
         f" [{time.time() - t0:.0f} s]")
-    if src == "binance" and sym in ("BTCUSDT", "ETHUSDT"):
+    if src == "binance" and sym.endswith("USDT"):   # funding dla każdego rynku USDT z kontraktem wieczystym (filtr funding_filter)
         try:
             fp = os.path.join(C.DATA, f"{sym}_funding.npy")
             f_old = np.load(fp) if os.path.exists(fp) else np.zeros((0, 2))
-            f_start = int(f_old[-1, 0]) - 40 * C.DAY if len(f_old) else start_ms
+            # nowy plik: cała historia od startu rynku (start_ms przy aktualizacji to tylko ostatnie 2 dni)
+            f_start = (int(f_old[-1, 0]) - 40 * C.DAY if len(f_old)
+                       else pd.Timestamp(cfg["start"]).value // 10**6)
             f_new = fetch_binance_funding(sym, f_start)
             if len(f_new):
                 f = np.vstack([f_old, f_new]) if len(f_old) else f_new

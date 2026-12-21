@@ -182,6 +182,8 @@ def transfer_spec(lg, rng):
         return None
     s = _raw_from(s0)
     mk = [m for m in C.MAIN if E.available(m) and m != base["market"]]   # SOL/srebro/GER40 to rynki kontrolne
+    if "funding" in json.dumps(s, ensure_ascii=False):   # filtr fundingu działa tylko tam, gdzie są dane o fundingu
+        mk = [m for m in mk if os.path.exists(os.path.join(C.DATA, f"{m}_funding.npy"))]
     if not mk:
         return None
     sym = mk[int(rng.integers(len(mk)))]
