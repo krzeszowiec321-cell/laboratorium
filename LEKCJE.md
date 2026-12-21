@@ -52,3 +52,23 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
 - Bez kosztów wynik jest wokół zera (losowe wejścia nawet lepiej niż wstęga). Hedge nie tworzy przewagi, tylko zamienia wiele małych strat na rzadkie duże i mnoży obroty, czyli koszty.
 - Samo wejście na wstędze ze zwykłym SL/TP 20/20: PF 0,92 i 0,96 przy losowych 0,90 i 0,92. Lekko lepsze od losowego, ale nie pokrywa kosztów.
 - Wniosek: nie testujemy kolejnych martyngałów ani siatek. Pasuje do jego myfxbook: 74% trafień, PF 1,07.
+
+## 2026-12-21 — bot HTS (drugi film): wstęgi 33/144, siatka na AUDCAD, luki na DAX
+- Wstęgi HTS to SMMA 33 i 144 liczone z high i z low (szybka i wolna wstęga). W laboratorium to blok smma_bands: GER40 odrzucone, US100 i złoto na 4h słabe (nie biją losowych wejść ani rynku kontrolnego), BTC/ETH/XRP 1h jako kandydaci (brakuje tylko c11).
+- Odtworzone reguły bota:
+  - rynki i świece: GER40, US100, EUR/USD na 5m, 15m i 1h;
+  - wejście przy dotknięciu wstęgi albo na przecięciu wstęg;
+  - wyjście za szybką lub wolną wstęgą, stały SL/TP w ATR albo przeciwny sygnał;
+  - wersje z filtrem wyższego interwału i bez; koszty laboratorium; okresy 2013/14–2020 i 2021–2024.
+- Wynik: 180 wariantów, 12 na plusie w obu okresach, żaden istotnie lepszy od losowych wejść w kierunku trendu (najwyższe t = 1,44). Przed kosztami średnio około zera, a na 5 i 15 min koszt 1,2–2,4 bp na transakcję zjada wszystko.
+- Siatka z jego setu na AUDCAD:
+  - reguły: MACD, tylko short, dokładka co 10 pipsów ×1,8, cel 18 $, bez SL;
+  - test: start 0,1 lota, koszt 1,5 pipsa na lot, świece 1 min 2013–2024;
+  - wynik: 100% zamkniętych koszyków na plusie, razem +34 do +135 tys. $, ale obsunięcie 17–128 tys. $, a koszyki wiszą do 757 dni;
+  - konto 1000 $ zerowało się w pierwszych tygodniach (w wariancie 1h/10 zleceń w 2015). Nawet przy 0,01 lota obsunięcie przekracza 1000 $ w każdym wariancie;
+  - lustrzany long z 5 zleceniami traci 6–23 tys. $. Zysk shorta to w dużej części spadek AUDCAD z 1,03 do 0,89.
+- Luka na DAX w wersji bota: wejście 9:00 w stronę zamknięcia luki, cel to zamknięcie poprzedniej sesji o 17:30, wyjście najpóźniej o 17:30.
+  - 2014–2020: wszystkie 15 wariantów na minusie (PF 0,78–0,86).
+  - 2021–2024: plus tylko dla luk ≥1% (82 transakcje, t ≤ 1,14).
+  - Zgodne z odrzuconą wcześniej luka_otwarcia.
+- Wniosek: żadna mechanika z obu filmów (hedge, siatka, wstęgi, luki) nie ma przewagi w danych. Do tego tradera wracamy tylko wtedy, gdy poda dokładne reguły wejść.
