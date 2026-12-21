@@ -1,0 +1,41 @@
+# Hipotezy agenta południowego, 21 grudnia 2026. Strategia bota K1 (Trap DTR) rozbita na pory doby UTC — tylko opis.
+- id: a20261221p_bot_k1_azja
+  title: Bot K1 (Trap DTR, 40 min, 44 dni, 3R) — tylko transakcje z sygnałem w sesji azjatyckiej 02–08 UTC, 30 min
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 6; u04_bot_dtr_trap_k1"
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, ADAUSDT, LINKUSDT, DOGEUSDT, AAVEUSDT, INJUSDT, OPUSDT]
+  tfs: [30]
+  side: both
+  custom: {module: dtr_trap_sesje, params: {okno: [1], trap_min: [40], fib_days: [44], rr: [3.0]}}
+  notes: >-
+    Opis, a nie nowa strategia: dokładne ustawienia bota, bez siatki, okna ustalone z góry. Pyta, czy któraś pora doby
+    niesie wynik bota. Cały bot traci (−0,07 R po kosztach MEXC, LEKCJE 15.12), więc plus w jednym oknie liczy się tylko
+    wtedy, gdy wyjdzie na większości monet i w TRAIN, i w VALID. Trzy okna to trzy próby; jedno dodatnie na jedną
+    monetę to dopasowanie do kalendarza. Bota nie zmieniamy na podstawie tego wyniku.
+
+- id: a20261221p_bot_k1_europa
+  title: Bot K1 (Trap DTR, 40 min, 44 dni, 3R) — tylko transakcje z sygnałem w sesji europejskiej 08–13 UTC, 30 min
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 6; u04_bot_dtr_trap_k1"
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, ADAUSDT, LINKUSDT, DOGEUSDT, AAVEUSDT, INJUSDT, OPUSDT]
+  tfs: [30]
+  side: both
+  custom: {module: dtr_trap_sesje, params: {okno: [2], trap_min: [40], fib_days: [44], rr: [3.0]}}
+  notes: >-
+    Druga z trzech części tego samego opisu (okno Europy przed otwarciem USA). Te same zastrzeżenia: ustawienia bota bez
+    zmian, wynik czytamy razem z pozostałymi oknami, a nie osobno.
+
+- id: a20261221p_bot_k1_usa
+  title: Bot K1 (Trap DTR, 40 min, 44 dni, 3R) — tylko transakcje z sygnałem w sesji USA i wieczorem 13–24 UTC, 30 min
+  author: agent-inzynier
+  source: "backlog, Do zbudowania nr 6; u04_bot_dtr_trap_k1"
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, ADAUSDT, LINKUSDT, DOGEUSDT, AAVEUSDT, INJUSDT, OPUSDT]
+  tfs: [30]
+  side: both
+  custom: {module: dtr_trap_sesje, params: {okno: [3], trap_min: [40], fib_days: [44], rr: [3.0]}}
+  notes: >-
+    Trzecia część opisu (otwarcie giełd w USA i wieczór). Suma transakcji trzech okien powinna być równa liczbie
+    transakcji całego bota (u04_bot_dtr_trap_k1 przy tych ustawieniach) — to sprawdza, że podział niczego nie gubi.
