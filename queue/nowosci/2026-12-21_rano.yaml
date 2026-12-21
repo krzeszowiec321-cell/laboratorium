@@ -1,0 +1,54 @@
+# Dział nowości, 21 grudnia 2026 (rano). Dwa nowe rynki: peso meksykańskie (USDMXN) i rand południowoafrykański (USDZAR).
+# Mechanizm: wymuszone zamykanie pozycji „carry” przy ucieczce od ryzyka wypycha dolara za daleko, potem kurs wraca.
+# Reguły i siatki ustalone bez oglądania wyników R, z gotowych klocków. Interwały 4h i 1D, bo HistData ma latem przesunięcie
+# o +1 h. Hipotezy czekają na pierwsze pobranie danych obu rynków (workflow „Dane”).
+- id: n20261221r_em_fx_skok_short
+  title: Peso i rand — powrót po skoku dolara ponad wstęgę Bollingera (4h i 1D, tylko short USD)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Brunnermeier, Nagel, Pedersen, Carry Trades and Currency Crashes (NBER Macro Annual 2008), https://www.nber.org/papers/w14473; Mitchell, Pedersen, Pulvino, Slow Moving Capital (AER 2007)"
+  priority: 2
+  markets: [USDMXN, USDZAR]
+  tfs: [240, D]
+  side: short
+  entry: {block: bb_revert, params: {n: [20, 50], k: [2.0, 2.5, 3.0]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0, 1.5], trail_atr: [0], hold: [5, 10], signal: {block: ma_exit, params: {n: [20]}}}
+  notes: >-
+    Mechanizm: waluty z wysokimi stopami (MXN, ZAR) kupują fundusze „carry” za pożyczone dolary. Przy nagłej ucieczce od ryzyka
+    wszyscy zamykają te pozycje naraz, często na stopach i wezwaniach do dopłat, więc dolar skacze ponad wartość (praca NBER:
+    krachy carry są nagłe i częściowo wracają). Płacą ci, którzy muszą sprzedać w pośpiechu; zarabia ten, kto daje im płynność
+    i sprzedaje dolara na szczycie skoku. Nie jest to kopia: laboratorium nie miało dotąd walut rynków wschodzących, a mechanizm
+    to rewersja po wymuszonej sprzedaży, nie trend. Wymóg: dodatni wynik na obu walutach, plus próba kontrolna niżej.
+
+- id: n20261221r_em_fx_skok_long_kontrola
+  title: Próba kontrolna — ta sama reguła po spadku dolara pod wstęgę (peso i rand, 4h i 1D, tylko long USD)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261221r_em_fx_skok_short"
+  priority: 3
+  markets: [USDMXN, USDZAR]
+  tfs: [240, D]
+  side: long
+  entry: {block: bb_revert, params: {n: [20, 50], k: [2.0, 2.5, 3.0]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0, 1.5], trail_atr: [0], hold: [5, 10], signal: {block: ma_exit, params: {n: [20]}}}
+  notes: >-
+    Kontrola: mechanizm jest jednostronny. Szybkie umocnienie peso czy randa nie wynika z wymuszonej sprzedaży, tylko z napływu
+    kapitału, więc powrót po nim nie powinien zarabiać (a long USD płaci wysokie finansowanie). Jeśli ta strona wypadnie tak samo
+    dobrze jak short, zysk to zwykły powrót do średniej albo przypadek, a nie zapłata za płynność przy krachu carry.
+
+- id: n20261221r_em_fx_rsi2_short
+  title: Peso i rand — krótkie wykupienie dolara RSI(2) i powrót (1D, tylko short USD)
+  author: agent-odkrywca
+  track: nowosci
+  source: "druga reguła na ten sam mechanizm co n20261221r_em_fx_skok_short; Connors, Alvarez (2008) jako szablon reguły"
+  priority: 3
+  markets: [USDMXN, USDZAR]
+  tfs: [D]
+  side: short
+  entry: {block: rsi_revert, params: {n: [2], lo: [5, 10, 15]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [0], hold: [3, 5, 10], signal: {block: rsi_exit, params: {n: [2], th: [60, 70]}}}
+  notes: >-
+    Mechanizm ten sam: kilka dni gwałtownego wzrostu dolara wobec waluty z wysokimi stopami to zwykle przymusowe zamykanie carry,
+    a po nim kurs częściowo wraca. Druga, niezależna reguła sprawdza, czy zjawisko nie jest artefaktem jednej (wstęga Bollingera
+    mierzy odchylenie od średniej, RSI(2) serię dni). Nie jest to kopia: reguła RSI(2) była sprawdzana tylko na indeksach i
+    tylko long, a tu działa na walutach i po stronie short. Ryzyko: kilkanaście transakcji rocznie na rynek.

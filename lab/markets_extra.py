@@ -59,4 +59,13 @@ EXTRA = {
                   group="index", day="de_cash", controls=["GER40"], source="dukascopy", histdata="ukxgbp", duka="gbridxgbp"),
     "JPN225": dict(start="2011-10-03", spread=("pts", 10.0), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.00015, fin_s=0.00005,
                    group="index", day="fx", controls=["US500"], source="dukascopy", histdata="jpxjpy", duka="jpnidxjpy"),
+    # 2026-12-21 rano. Waluty rynków wschodzących: peso meksykańskie i rand południowoafrykański (rynek bez kandydatów). Przy
+    # nagłej ucieczce od ryzyka fundusze zamykają pozycje „carry” (pożyczka w USD, lokata w MXN/ZAR) i dolar skacze ponad
+    # wartość, potem kurs wraca. Spready ostrożne, jak u brokera detalicznego (MXN ok. 4 pb, ZAR ok. 7 pb). Finansowanie:
+    # long USD drogi (różnica stóp ok. 5–8 pkt proc. rocznie), short USD liczony na minus, bez dodatniego punktu swap.
+    # Historia z HistData od 2010-11 (latem przesunięcie o +1 h, więc tylko interwały 4h/1D bez pory dnia).
+    "USDMXN": dict(start="2011-01-03", spread=("bp", 4.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0003, fin_s=0.00005,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="usdmxn", duka="usdmxn"),
+    "USDZAR": dict(start="2011-01-03", spread=("bp", 7.0), comm=0.0, comm_tp=0.0, slip=0.00008, fin_l=0.00025, fin_s=0.00005,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="usdzar", duka="usdzar"),
 }
