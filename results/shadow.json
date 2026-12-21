@@ -7,13 +7,20 @@
   "market": "BTCUSDT",
   "tf": "1h",
   "since": "2026-12-14T20:39:02Z",
-  "n": 0,
-  "sumR": 0.0,
-  "Rtr": null,
+  "n": 1,
+  "sumR": -1.044255,
+  "Rtr": -1.044255,
   "expected_Rtr": 0.263692,
-  "trades": [],
+  "trades": [
+   {
+    "ets": "2026-12-20T04:00:00Z",
+    "xts": "2026-12-20T22:45:00Z",
+    "side": 1,
+    "R": -1.044
+   }
+  ],
   "open": null,
-  "updated": "2026-12-21T03:08:23Z"
+  "updated": "2026-12-21T09:03:55Z"
  },
  {
   "strategy_hash": "4ca2802612d9",
@@ -23,13 +30,20 @@
   "market": "BTCUSDT",
   "tf": "1h",
   "since": "2026-12-14T16:54:48Z",
-  "n": 0,
-  "sumR": 0.0,
-  "Rtr": null,
+  "n": 1,
+  "sumR": -1.044255,
+  "Rtr": -1.044255,
   "expected_Rtr": 0.224579,
-  "trades": [],
+  "trades": [
+   {
+    "ets": "2026-12-20T04:00:00Z",
+    "xts": "2026-12-20T22:45:00Z",
+    "side": 1,
+    "R": -1.044
+   }
+  ],
   "open": null,
-  "updated": "2026-12-21T03:08:23Z"
+  "updated": "2026-12-21T09:03:55Z"
  },
  {
   "strategy_hash": "821aa95d6f42",
@@ -52,6 +66,6 @@
    }
   ],
   "open": null,
-  "updated": "2026-12-21T03:08:23Z"
+  "updated": "2026-12-21T09:03:56Z"
  }
 ]
