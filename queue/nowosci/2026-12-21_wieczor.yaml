@@ -1,0 +1,58 @@
+# Dział nowości, 21 grudnia 2026 (wieczór). Bez nowych rynków (dzienny limit 2 wykorzystany rano: USDMXN i USDZAR).
+# Wniosek z rana: short dolara po skoku wobec peso i randa nie zarabia (od −0,04 do 0,00 R po kosztach), kontrola też nie.
+# Kierunek „krach carry” w pojedynczej walucie zamknięty. Wieczorem zostają te same dwa rynki, ale inna gra: jedna waluta
+# względem drugiej, czyli bez zakładu na kierunek dolara. Do tego sprawdzian, czy najlepszy wynik działu (wybicie ze
+# ściśnięcia na parach krypto) działa na zwykłych walutach. Siatki ustalone bez oglądania wyników R.
+- id: n20261221w_em_fx_reszta
+  title: Peso względem randa — powrót odchylenia jednej waluty od drugiej (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Gatev, Goetzmann, Rouwenhorst, Pairs Trading (RFS 2006), https://doi.org/10.1093/rfs/hhj020; Lustig, Roussanov, Verdelhan, Common Risk Factors in Currency Markets (RFS 2011); reguła jak n20261216r_srebro_zloto_reszta"
+  priority: 2
+  markets: [USDMXN, USDZAR]
+  tfs: [D, 240]
+  side: both
+  custom: {module: fx_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: peso i rand to dwie waluty „carry” o tym samym czynniku ryzyka (praca RFS 2011: wspólny czynnik tłumaczy
+    większość ich ruchu). Gdy jedna odjeżdża od drugiej bez zmiany tego czynnika, zwykle stoi za tym lokalny, jednorazowy
+    przepływ (duża transakcja, wymuszone zamknięcie w jednym kraju). Płaci ten, kto musi kupić lub sprzedać od razu w płytkim
+    rynku; zarabia ten, kto daje mu płynność i czeka, aż reszta wróci do zera. Nie jest to kopia: poranne hipotezy grały na
+    kierunek dolara i przegrały, a tu sygnał jest liczony z dwóch rynków i nie zależy od tego, czy dolar rośnie. Jedyny
+    podobny test to srebro względem złota (inna klasa aktywów). Wymóg: dodatni wynik na obu walutach, a próba kontrolna
+    (n20261221w_em_fx_reszta_kontrola) słabsza. Ryzyko: wysokie finansowanie przy long USD i pozycja tylko na jednej nodze.
+
+- id: n20261221w_em_fx_reszta_kontrola
+  title: Próba kontrolna — ta sama reguła z partnerem bez wspólnego ryzyka (peso i rand względem EUR/GBP, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261221w_em_fx_reszta"
+  priority: 3
+  markets: [USDMXN, USDZAR]
+  tfs: [D, 240]
+  side: both
+  custom: {module: fx_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: EUR/GBP nie ma wspólnego czynnika z peso ani randem, więc „reszta” to prawie cały ruch kursu, a reguła staje się
+    zwykłym powrotem do średniej. Rano zwykły powrót po skoku nie zarabiał. Jeśli kontrola wypadnie tak samo dobrze jak
+    hipoteza główna, zysk nie pochodzi z drugiego rynku, tylko z samego kształtu reguły albo z przypadku.
+
+- id: n20261221w_squeeze_htf_fx
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — przeniesienie bez zmian na EUR/USD, USD/JPY, AUD/NZD i EUR/GBP (1h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "n20261217r_para_squeeze_htf (BNB/BTC 1h, kandydat w dziale), n20261216r_wti_squeeze_htf (WTI), a20261215_squeeze_trend_htf (US100)"
+  priority: 3
+  markets: [EURUSD, USDJPY, AUDNZD, EURGBP]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Mechanizm: w ciszy po obu stronach ceny zbierają się zlecenia obronne, a po wybiciu tracą ci, którzy muszą zamykać pozycje
+    przeciw ruchowi. Siatka identyczna jak na BNB/BTC, ETH/BTC, ropie i indeksach, bez dobierania. Nie jest to nowy mechanizm,
+    tylko sprawdzian najlepszego wyniku działu na czterech zwykłych walutach, których nie ciągnie żadna hossa, w tym dwóch
+    parach (AUD/NZD, EUR/GBP) z małym trendem. Wynik na większości z nich wzmocni wiarygodność BNB/BTC; zero na wszystkich
+    powie, że tamten wynik to raczej cecha rynku krypto. Ryzyko: wąski stop na 1h i spread zjadają dużą część zysku.
