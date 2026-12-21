@@ -72,3 +72,12 @@ Krótkie wnioski z wyników, które mają zmieniać to, co testujemy. Agenci czy
   - 2021–2024: plus tylko dla luk ≥1% (82 transakcje, t ≤ 1,14).
   - Zgodne z odrzuconą wcześniej luka_otwarcia.
 - Wniosek: żadna mechanika z obu filmów (hedge, siatka, wstęgi, luki) nie ma przewagi w danych. Do tego tradera wracamy tylko wtedy, gdy poda dokładne reguły wejść.
+
+## 2026-12-21 (popołudnie) — wstęgi HTS z regułami bota na kryptowalutach i metalach
+- **Zakres:**
+  - rynki: BTC, ETH, BNB, XRP, ADA, LINK, DOGE i SOL jako rynek kontrolny; złoto oraz srebro jako jego kontrola;
+  - świece 1h, 4h i dzienne; te same wejścia, wyjścia i filtr wyższego interwału co w teście porannym;
+  - koszty: MEXC dla krypto, dla metali koszty rynku ×2; okresy do 2020 i 2021–2024.
+- **Wynik pojedynczo:** 600 wariantów, 181 na plusie w obu okresach. Żaden nie jest istotnie lepszy od losowych wejść w kierunku trendu: t > 2 w obu okresach nie ma żaden, t > 1,5 tylko jeden.
+- **Wynik łącznie** (7 rynków krypto bez SOL, 40 wariantów 1h/4h): najwyższe łączne z względem losowych wejść to 1,58 i 1,14, a żaden wariant nie ma z > 1,5 w obu okresach. Na SOL najlepsze warianty wypadają gorzej od losowych.
+- **Wniosek:** na krypto zarabia sam trend (wstęgi rozjechane), a nie moment wejścia na wstędze. Świece dzienne dają po kilka transakcji, za mało do oceny. Złoto i srebro bez przewagi.
