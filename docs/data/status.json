@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-22T02:35:48Z",
+ "updated": "2026-12-22T03:09:36Z",
  "next_cycle": "2026-12-22T03:17:00Z",
  "last_cycle": {
-  "finished": "2026-12-22T01:51:12Z",
+  "finished": "2026-12-22T03:09:35Z",
   "hypotheses": 12,
   "budget_min": 10.0
  },
  "counters": {
-  "hypotheses": 1458,
-  "runs": 2099,
-  "configs": 141848,
+  "hypotheses": 1466,
+  "runs": 2111,
+  "configs": 142617,
   "queue": 0,
-  "candidates": 141,
+  "candidates": 142,
   "strong": 4,
-  "promising": 393,
+  "promising": 397,
   "verdicts": {
-   "odrzucona": 659,
-   "obiecująca": 393,
-   "słaba": 309,
+   "odrzucona": 663,
+   "obiecująca": 397,
+   "słaba": 312,
    "mocny kandydat": 4,
-   "kandydat": 137,
+   "kandydat": 138,
    "błąd": 2
   },
   "holdout_used": 1,
