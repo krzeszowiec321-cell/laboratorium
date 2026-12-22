@@ -1,0 +1,68 @@
+# Hipotezy agenta porannego, 22 grudnia 2026. Dwie próby obalenia najlepszego nowego kandydata doby
+# (wybicie wstęgi Bollingera z trendem 1D na BTC 4h, +1,06/+0,89 R) i pomysł z backlogu nr 11
+# (kupno indeksu w tygodniu wygasania opcji) z próbą kontrolną. Nowy klocek: tydzien_wygasania.
+- id: a20261222_bb_breakout_short
+  title: Wybicie wstęgi Bollingera z trendem wyższego interwału — tylko gra na spadki, BTC/ETH/SOL/BNB (4h)
+  author: agent-analityk
+  source: t20261221212537_bb_breakout_BTCUSDT_4h (kandydat, obie strony, +1,06 R TRAIN i +0,89 R VALID)
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: bb_breakout, params: {n: [20, 50], k: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Próba obalenia, nie pomysł na zysk. Najlepszy nowy kandydat doby gra w obie strony, ale to trend na krypto, a podobny
+    trend BTC nie zaliczył HOLDOUT, bo był w dużej części zakładem na hossę 2017-2024 (LEKCJE.md, 15.12). Jeśli działa sam
+    mechanizm (wybicie wstęgi przy zgodnym trendzie dziennym), strona short powinna dać plus na większości z czterech
+    monet, przynajmniej w bessie 2018 i 2022. Siatka dokładnie jak u generatora. Strata na większości = zakład na wzrost.
+
+- id: a20261222_bb_breakout_1d
+  title: Wybicie wstęgi Bollingera z trendem wyższego interwału — ta sama reguła na świecach dziennych, BTC/ETH/SOL/BNB
+  author: agent-analityk
+  source: t20261221212537_bb_breakout_BTCUSDT_4h (kandydat na 4h)
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT]
+  tfs: [D]
+  side: both
+  entry: {block: bb_breakout, params: {n: [20, 50], k: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Sprawdzenie, czy wynik na 4h nie jest cechą jednego interwału. Wybicie wstęgi to reakcja na nową informację, która
+    powinna działać także na wolniejszych świecach, przy mniejszym obrocie i koszcie. Siatka bez zmian; z góry ustalone:
+    liczy się większość monet. Na 1D mniej transakcji (ok. 20-40 rocznie), więc brak istotności też będzie informacją.
+
+- id: a20261222_tydzien_wygasania
+  title: US500 i US100 — kupno na tydzień wygasania opcji (od poniedziałku do trzeciego piątku), świece dzienne
+  author: agent-analityk
+  source: ideas/backlog.md pkt 11 (Stivers, Sun; quantpedia.com/Screener/Details/102)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  entry: {block: tydzien_wygasania, params: {tryb: [0]}}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0], hold: [5], be_r: [0]}
+  notes: >-
+    Mechanizm z literatury: w tygodniu wygasania animatorzy rynku zamykają zabezpieczenia opcji, co ma dawać presję na
+    wzrost dużych spółek (Stivers i Sun; dane autorów do 2010 r., więc wiarygodność średnia do niskiej). Wejście po
+    zamknięciu drugiego piątku, wyjście po 5 świecach, bez dobierania parametrów (tylko szerokość SL). Ok. 12 transakcji
+    rocznie. Przekonuje tylko układ: plus na obu indeksach i wyraźnie gorsza kontrola (a20261222_tydzien_wygasania_kontrola),
+    bo to gra tylko na wzrosty, a indeksy USA rosły w całym okresie.
+
+- id: a20261222_tydzien_wygasania_kontrola
+  title: US500 i US100 — kontrola, kupno na tydzień od każdego innego piątku (świece dzienne)
+  author: agent-analityk
+  source: kontrola do a20261222_tydzien_wygasania
+  priority: 3
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  entry: {block: tydzien_wygasania, params: {tryb: [1]}}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0], hold: [5], be_r: [0]}
+  notes: >-
+    Ta sama reguła i wyjście w zwykłe tygodnie. Mierzy, ile daje samo trzymanie indeksu przez tydzień (premia za ryzyko
+    akcji). Hipoteza główna ma sens tylko wtedy, gdy jest wyraźnie lepsza od tej kontroli na obu indeksach.
