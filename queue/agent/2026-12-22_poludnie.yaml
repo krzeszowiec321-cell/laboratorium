@@ -1,0 +1,28 @@
+# Hipotezy agenta południowego, 22 grudnia 2026. Perełka z GitHuba nr 1: BTC, EMA z 600 h z filtrem fundingu (moduł ema_funding).
+- id: a20261222p_ema_funding
+  title: Przebicie długiej EMA w górę, wyjście 1–3% pod nią, bez wejść przy fundingu w górnych 45% zakresu z 180 dni, 1h, tylko long
+  author: agent-inzynier
+  source: "ideas/github_perelki.md nr 1 (Chshjohnnyhappy119/btc-strategy-lab)"
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT]
+  tfs: [60]
+  side: long
+  custom: {module: ema_funding, params: {n: [300, 600, 900], spad: [0.01, 0.02, 0.03], gora: [0.55], fund: [1], brak: [1]}}
+  notes: >-
+    Reguła autora (EMA 600 h, wyjście 2% pod EMA, filtr fundingu) z małą siatką wokół niej. ETH jako rynek kontrolny.
+    Funding Binance jest dopiero od 2020, więc w TRAIN filtr działa tylko w 2020 (wcześniej brak=1 przepuszcza wejścia);
+    o filtrze mówi głównie VALID. Autor ma 96 transakcji w 8 lat, więc może zabraknąć transakcji w TRAIN.
+    To znowu trend na krypto: nowością jest tylko filtr, dlatego wynik czytamy razem z kontrolą bez filtru.
+
+- id: a20261222p_ema_funding_kontrola
+  title: Ta sama reguła długiej EMA bez filtru fundingu (próba kontrolna), 1h, tylko long
+  author: agent-inzynier
+  source: "ideas/github_perelki.md nr 1, kontrola"
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT]
+  tfs: [60]
+  side: long
+  custom: {module: ema_funding, params: {n: [300, 600, 900], spad: [0.01, 0.02, 0.03], gora: [0.55], fund: [0], brak: [1]}}
+  notes: >-
+    Te same ustawienia bez filtru. Filtr fundingu coś daje tylko wtedy, gdy główna hipoteza jest wyraźnie lepsza od
+    kontroli w VALID na obu rynkach (średni R, mniejsze obsunięcie). Jeśli wyniki są podobne, przewagę niesie sam trend.
