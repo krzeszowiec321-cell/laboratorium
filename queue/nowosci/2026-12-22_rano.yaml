@@ -1,0 +1,74 @@
+# Dział nowości, 22 grudnia 2026 (rano). Dwa nowe rynki: Brent (BCOUSD) i Euro Stoxx 50 (ETXEUR). Wczoraj gra „waluta
+# względem waluty” (peso/rand) nie zarabiała, ale te dwie waluty łączy tylko luźny czynnik ryzyka. Dziś ta sama idea na parach,
+# które są prawie tym samym towarem lub koszykiem: Brent i WTI, Euro Stoxx 50 i DAX. Każda z próbą kontrolną. Siatki identyczne
+# jak w fx_reszta i metal_reszta, ustalone bez oglądania wyników R. Hipotezy na Brencie i Euro Stoxx ruszą po pobraniu danych.
+- id: n20261222r_ropa_brent_wti_reszta
+  title: Brent względem WTI — powrót odchylenia jednej ropy od drugiej (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog „Nowe kierunki” nr 13; Gatev, Goetzmann, Rouwenhorst, Pairs Trading (RFS 2006), https://doi.org/10.1093/rfs/hhj020; reguła jak n20261216r_srebro_zloto_reszta"
+  priority: 2
+  markets: [BCOUSD, WTIUSD]
+  tfs: [D, 240]
+  side: both
+  custom: {module: blizniak_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: Brent i WTI to ta sama ropa, różni je miejsce dostawy (Morze Północne, magazyny w Cushing). Gdy jedna odjeżdża
+    od drugiej, zwykle stoi za tym chwilowy, lokalny przepływ: pełne lub puste magazyny w Cushing, wymuszone zamknięcia
+    pozycji przy wygasaniu jednego kontraktu, fundusze indeksowe przesuwające serie w swoje dni. Płaci ten, kto musi
+    przenieść pozycję w konkretny dzień; zarabia ten, kto przejmuje ryzyko i czeka na powrót różnicy (arbitraż transportu).
+    Nie jest to kopia: dotychczasowe testy ropy grały na kierunek (raport EIA, ściśnięcie), a tu sygnał liczy się z dwóch
+    rynków i nie zależy od tego, czy ropa rośnie. Peso/rand nie zarabiało, ale tamte waluty łączy luźny czynnik, a tu prawie
+    ten sam towar. Wymóg: plus na obu rynkach i słabsza kontrola (n20261222r_ropa_reszta_kontrola). Ryzyko: CFD na kontrakty
+    zmieniają serie w różne dni (Dukascopy robi comiesięczną korektę ceny), co może dawać sztuczne skoki reszty i fałszywe
+    sygnały; 2020 (ujemna cena WTI) może zniekształcić wynik.
+
+- id: n20261222r_ropa_reszta_kontrola
+  title: Próba kontrolna — ta sama reguła z partnerem bez wspólnego czynnika (Brent i WTI względem EUR/GBP, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261222r_ropa_brent_wti_reszta"
+  priority: 3
+  markets: [BCOUSD, WTIUSD]
+  tfs: [D, 240]
+  side: both
+  custom: {module: blizniak_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: EUR/GBP nie ma nic wspólnego z ropą, więc „reszta” to prawie cały ruch ceny, a reguła staje się zwykłym powrotem
+    do średniej na ropie. Jeśli kontrola wypadnie tak samo dobrze jak hipoteza główna, zysk nie pochodzi z bliźniaka, tylko
+    z kształtu reguły albo z przypadku.
+
+- id: n20261222r_europa_stoxx_dax_reszta
+  title: Euro Stoxx 50 względem DAX — powrót odchylenia jednego indeksu od drugiego (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog „Nowe kierunki” nr 3 (Euro Stoxx 50); Gatev, Goetzmann, Rouwenhorst (RFS 2006); reguła jak n20261216r_srebro_zloto_reszta"
+  priority: 2
+  markets: [ETXEUR, GER40]
+  tfs: [D, 240]
+  side: both
+  custom: {module: blizniak_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: Euro Stoxx 50 i DAX zawierają w dużej części te same spółki i reagują na te same wiadomości z EBC. Odjazd
+    jednego od drugiego to zwykle jednorazowy przepływ: wynik jednej dużej spółki (SAP, Siemens w DAX; LVMH, TotalEnergies w
+    Stoxx), przebudowa składu indeksu albo duże zlecenie na kontraktach jednego z nich. Płaci ten, kto musi kupić lub
+    sprzedać konkretny koszyk teraz; zarabia ten, kto daje płynność i czeka, aż różnica wróci. Nie jest to kopia: dotychczas
+    na indeksach testowano kierunek (dip-buying, przełom miesiąca, luki, trend), a nigdy jeden indeks względem drugiego.
+    Wymóg: plus na obu indeksach i słabsza kontrola (n20261222r_europa_reszta_kontrola). Ryzyko: GER40 to indeks z
+    dywidendami, Euro Stoxx 50 bez nich, więc w sezonie dywidend (kwiecień–maj) reszta dryfuje; mała zmienność reszty
+    może oznaczać, że koszty zjedzą zysk.
+
+- id: n20261222r_europa_reszta_kontrola
+  title: Próba kontrolna — ta sama reguła z partnerem bez wspólnego czynnika (Euro Stoxx 50 i DAX względem EUR/GBP, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261222r_europa_stoxx_dax_reszta"
+  priority: 3
+  markets: [ETXEUR, GER40]
+  tfs: [D, 240]
+  side: both
+  custom: {module: blizniak_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: EUR/GBP nie tłumaczy ruchu akcji, więc reguła staje się zwykłym powrotem do średniej na indeksie. Jeśli wypadnie
+    tak samo jak hipoteza główna, zysk nie pochodzi z drugiego indeksu. Przekonuje tylko układ: plus na obu indeksach w
+    hipotezie głównej, kontrola wyraźnie słabsza.

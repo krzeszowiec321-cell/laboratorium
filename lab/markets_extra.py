@@ -68,4 +68,13 @@ EXTRA = {
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="usdmxn", duka="usdmxn"),
     "USDZAR": dict(start="2011-01-03", spread=("bp", 7.0), comm=0.0, comm_tp=0.0, slip=0.00008, fin_l=0.00025, fin_s=0.00005,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="usdzar", duka="usdzar"),
+    # 2026-12-22 rano. Druga ropa i drugi indeks strefy euro, oba jako partnerzy do gry „jeden rynek względem bliźniaka”
+    # (backlog „Nowe kierunki” nr 13 i nr 3). Brent: kod Dukascopy BRENT.CMD/USD (jak lightcmdusd dla WTI); Dukascopy robi
+    # comiesięczną korektę przy zmianie serii, więc możliwe pojedyncze skoki ceny. Koszty jak na WTI. Rynki kontrolne puste,
+    # bo WTI byłby prawie kopią. Euro Stoxx 50: kod EUS.IDX/EUR, spread ostrożny ok. 2 pkt przy ~4500-5000, finansowanie jak
+    # na GER40; sesja Eurex jak DAX, więc „de_cash”. Uwaga: GER40 to indeks z dywidendami, Euro Stoxx 50 bez nich.
+    "BCOUSD": dict(start="2011-01-03", spread=("pts", 0.04), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0002, fin_s=0.0002,
+                   group="energy", day="fx", controls=[], source="dukascopy", histdata="bcousd", duka="brentcmdusd"),
+    "ETXEUR": dict(start="2011-10-03", spread=("pts", 2.0), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00015, fin_s=0.00005,
+                   group="index", day="de_cash", controls=["GER40"], source="dukascopy", histdata="etxeur", duka="eusidxeur"),
 }
