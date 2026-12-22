@@ -1,0 +1,58 @@
+# Dział nowości, 22 grudnia 2026 (wieczór). Rano: Euro Stoxx 50 względem DAX nie dał się ocenić (dane Euro Stoxx kończą się
+# w 2019 r., więc w VALID nie ma żadnej transakcji), Brent czeka na cykl (dane już są). Teraz nowy mechanizm kalendarzowy z mocną
+# literaturą, którego laboratorium jeszcze nie miało: sesja przed świętem giełdowym. Dwa niezależne kalendarze (USA i Europa,
+# inne święta: Wielkanocny Poniedziałek, 1 maja, brytyjskie bank holidays) i próba kontrolna. Siatka mała (12 zestawów),
+# ustalona bez oglądania wyników R. Nowy moduł: lab/custom/przed_swietem.py.
+- id: n20261222w_indeksy_przed_swietem_usa
+  title: Indeksy USA przed świętem giełdowym — long w ostatniej sesji (lub ostatnich 2–3) przed dniem bez handlu (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Ariel, High Stock Returns before Holidays (JF 1990), https://doi.org/10.1111/j.1540-6261.1990.tb05110.x; Kim, Park (JFQA 1994); Meneu, Pardo (2004)"
+  priority: 2
+  markets: [US500, US100]
+  tfs: [D]
+  side: long
+  custom: {module: przed_swietem, params: {k: [1, 2, 3], sl_atr: [2.0, 4.0], tom: [0, 1], przes: [0]}}
+  notes: >-
+    Mechanizm: przed dniem, w którym giełda jest zamknięta, ci, którzy mają krótkie pozycje albo zabezpieczenia, nie chcą
+    trzymać ich przez przerwę, w której nie mogą zareagować, więc je odkupują; nowe krótkie pozycje odkładają na po święcie.
+    Płaci ten, kto chce być „płaski” przez przerwę; zarabia ten, kto bierze ryzyko zamknięcia. W literaturze sesja przed
+    świętem daje kilka razy więcej niż zwykły dzień (USA, Wielka Brytania, Japonia), choć część prac widzi słabnięcie po
+    latach 90. Nie jest to kopia: dotąd w kalendarzu testowano przełom miesiąca, wygasanie opcji, dryf przed FOMC i
+    rebalans; dni przed świętem to inne daty (~9 w roku). Część świąt wypada blisko przełomu miesiąca (Nowy Rok, Memorial
+    Day, Labor Day), dlatego tom=1 je pomija — przekonuje tylko wynik, który trzyma się także przy tom=1. Wymóg: plus na obu
+    indeksach, na kalendarzu europejskim (n20261222w_indeksy_przed_swietem_europa) i słabsza kontrola
+    (n20261222w_przed_swietem_kontrola). Ryzyko: mało transakcji (ok. 8 w roku, w VALID ok. 30), więc c8 będzie trudne;
+    Wigilia i 3 lipca to sesje skrócone, więc są pominięte.
+
+- id: n20261222w_indeksy_przed_swietem_europa
+  title: DAX i FTSE 100 przed świętem giełdowym — ta sama reguła na kalendarzach Xetra i Londynu (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Kim, Park, Holiday Effects and Stock Returns: Further Evidence (JFQA 1994); niezależne sprawdzenie n20261222w_indeksy_przed_swietem_usa"
+  priority: 2
+  markets: [GER40, UK100]
+  tfs: [D]
+  side: long
+  custom: {module: przed_swietem, params: {k: [1, 2, 3], sl_atr: [2.0, 4.0], tom: [0, 1], przes: [0]}}
+  notes: >-
+    Ten sam mechanizm (odkupowanie krótkich pozycji przed przerwą), ale inne daty: Wielki Piątek i Poniedziałek Wielkanocny,
+    1 maja i Sylwester na Xetra, trzy bank holidays w Londynie. Święta USA tu nie grają, więc wynik nie powtarza tych samych
+    dni co hipoteza USA. Jeśli zarabia tylko USA, to raczej przypadek albo coś specyficznego dla amerykańskich dni, a nie
+    ogólny efekt. Ryzyko: Xetra ma w kalendarzu tylko ~5 sesji przed świętem w roku (Wigilia i Sylwester blisko siebie),
+    więc transakcji może zabraknąć; FTSE z HistData ma latem przesunięcie godzin o +1 h, co na świecy dziennej daje mały błąd.
+
+- id: n20261222w_przed_swietem_kontrola
+  title: Próba kontrolna — ta sama reguła 7 dni roboczych przed świętem, czyli w zwykłe dni (US500, US100, GER40, UK100, 1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261222w_indeksy_przed_swietem_usa i n20261222w_indeksy_przed_swietem_europa"
+  priority: 3
+  markets: [US500, US100, GER40, UK100]
+  tfs: [D]
+  side: long
+  custom: {module: przed_swietem, params: {k: [1, 2, 3], sl_atr: [2.0, 4.0], tom: [0, 1], przes: [7]}}
+  notes: >-
+    Kontrola: identyczne okno, ale przesunięte o 7 dni roboczych wcześniej, gdzie nie ma żadnego przerwania handlu. Indeksy
+    i tak rosną w długim terminie, więc kontrola też może wyjść lekko na plus. Przekonuje tylko układ: hipotezy główne
+    wyraźnie lepsze od kontroli na tych samych rynkach.
