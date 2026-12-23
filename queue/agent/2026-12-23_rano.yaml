@@ -1,0 +1,57 @@
+# Hipotezy agenta porannego, 23 grudnia 2026. Próba obalenia rodziny pivot_breakout na BTC 4h (wiele kandydatów
+# z generatora, tylko long), sprawdzenie mechanizmu finalisty (wybicie wstęgi Bollingera) poza krypto oraz wersja
+# o mniejszym obrocie strategii odrzuconej przez koszty na US500 1h.
+- id: a20261223_pivot_breakout_short
+  title: Wybicie szczytu/dołka (pivot) z filtrem SMA — tylko gra na spadki, BTC/ETH/SOL/BNB (4h)
+  author: agent-analityk
+  source: m20261223014901_pivot_breakout_BTCUSDT_4h, m20261222083902_pivot_breakout_BTCUSDT_4h (kandydaci, tylko long)
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: pivot_breakout, params: {r: [2, 3, 5]}}
+  filters:
+    - {block: trend_sma, params: {n: [50, 100, 200]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Próba obalenia, nie pomysł na zysk. Generator daje co dzień nowe warianty pivot_breakout na BTC 4h jako kandydatów,
+    ale wszystkie grają tylko w górę, a wieczorny przegląd (22.12) uznał je za kopię trendu BTC (rok 2022 na minusie,
+    korelacja 0,57 z Donchianem). Jeśli działa sam mechanizm (przebicie lokalnego ekstremum przy zgodnym trendzie),
+    strona short powinna dać plus na większości z czterech monet. Strata na większości = zakład na hossę, jak di_cross.
+    Siatka dokładnie jak u generatora. Wczoraj ta sama próba dla wstęgi Bollingera nie obaliła.
+
+- id: a20261223_bb_breakout_poza_krypto
+  title: Wybicie wstęgi Bollingera z trendem wyższego interwału — złoto, US500, US100, DAX (4h), obie strony
+  author: agent-analityk
+  source: t20261221212537_bb_breakout_BTCUSDT_4h (finalista czekający na HOLDOUT)
+  priority: 3
+  markets: [XAUUSD, US500, US100, GER40]
+  tfs: [240]
+  side: both
+  entry: {block: bb_breakout, params: {n: [20, 50], k: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Sprawdzenie, czy mechanizm finalisty jest ogólny, czy jest cechą krypto. Finalista zarabia na 6 z 7 monet, ale monety
+    są ze sobą silnie powiązane, więc to słaba niezależność. Złoto i indeksy to inne rynki o długich trendach. Z góry
+    ustalone: plus na co najmniej 2 z 4 rynków wzmacnia tezę o mechanizmie; strata wszędzie znaczy, że finalista to
+    zjawisko krypto (wtedy HOLDOUT ocenia głównie reżim krypto 2025-2026). Siatka bez zmian, nic nie dopasowujemy.
+
+- id: a20261223_donchian_ens_indeksy_4h
+  title: Zespół kanałów Donchiana blisko szczytu — US500 i US100 na świecach 4h (mniejszy obrót niż 1h)
+  author: agent-analityk
+  source: t20261222060509_donchian_ens_US500_1h (słaba, odpadła na kosztach ×2 w TRAIN)
+  priority: 3
+  markets: [US500, US100]
+  tfs: [240]
+  side: long
+  entry: {block: donchian_ens, params: {m: [2, 3, 4]}}
+  filters:
+    - {block: near_high, params: {n: [100, 250], pct: [0.05, 0.1, 0.2]}}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0, 4], hold: [0], be_r: [0]}
+  notes: >-
+    Na US500 1h reguła miała +0,15 R w TRAIN i +0,49 R w VALID, 10 z 12 lat na plusie, ale przy podwójnych kosztach TRAIN
+    spadał do −0,05 R. Na 4h kanały są dłuższe, transakcji mniej, a koszt jest mniejszą częścią ryzyka (SL w ATR 4h).
+    US100 jako drugi indeks USA. Ryzyko: to gra tylko na wzrosty na rosnących indeksach, więc musi pobić losowe wejścia
+    i rynek kontrolny, a nie tylko wyjść na plus.
