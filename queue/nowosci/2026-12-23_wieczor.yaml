@@ -1,0 +1,72 @@
+# Dział nowości, 23 grudnia 2026 (wieczór). Jeden nowy rynek: EUR/SEK (korona szwedzka, bliźniak EUR/NOK).
+# Dwa mechanizmy spoza trendu na krypto: (1) korona szwedzka względem norweskiej (moduł nordyk_reszta, reguła jak
+# ce_reszta), (2) long USD/JPY po wymuszonym zamykaniu pozycji carry przy spadkach US500 (moduł jen_panika).
+# Każdy z próbą kontrolną. Siatki ustalone z góry, bez oglądania wyników R.
+# Hipotezy na EUR/SEK ruszą po pobraniu danych przez workflow „Dane”.
+- id: n20261223w_nordyk_sek_nok_reszta
+  title: Korona szwedzka względem norweskiej — powrót odchylenia EUR/SEK od EUR/NOK i odwrotnie (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Gatev, Goetzmann, Rouwenhorst, Pairs Trading (RFS 2006), https://doi.org/10.1093/rfs/hhj020; reguła jak n20261223r_ce_pln_huf_reszta"
+  priority: 3
+  markets: [EURSEK, EURNOK]
+  tfs: [D, 240]
+  side: both
+  custom: {module: nordyk_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: banki i fundusze makro handlują koroną szwedzką i norweską jako jednym koszykiem „Scandies”, więc oba kursy
+    wobec euro w dużej części chodzą razem. Odjazd jednej korony od drugiej to zwykle jednorazowy przepływ: zakupy walut
+    przez Norges Bank dla funduszu naftowego, zabezpieczenia walutowe szwedzkich funduszy emerytalnych na koniec kwartału,
+    wypowiedź jednego banku centralnego. Traci ten, kto musi wymienić dużą kwotę w danym dniu; zarabia ten, kto przejmuje
+    zlecenie i czeka na wyrównanie. Nie jest to kopia: EUR/NOK testowano tylko względem ropy (wynik zero), korony szwedzkiej
+    laboratorium nie ma wcale, a sygnał nie zależy od kierunku euro ani krypto. To niezależne sprawdzenie tej samej gry co
+    złoty/forint, ale w innym regionie. Wymóg: plus na obu koronach i słabsza kontrola (n20261223w_nordyk_sek_nok_kontrola).
+    Ryzyko: część różnicy to ropa (NOK), której beta nie łapie w całości; spread 4–6 pb zjada część zysku na 4h.
+
+- id: n20261223w_nordyk_sek_nok_kontrola
+  title: Próba kontrolna — ta sama reguła z partnerem bez wspólnego czynnika (EUR/SEK i EUR/NOK względem USD/JPY, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261223w_nordyk_sek_nok_reszta"
+  priority: 4
+  markets: [EURSEK, EURNOK]
+  tfs: [D, 240]
+  side: both
+  custom: {module: nordyk_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: USD/JPY nie ma wspólnego czynnika z koronami, więc „reszta” to prawie cały ruch kursu, a reguła staje się
+    zwykłym powrotem do średniej. Przekonuje tylko układ: plus na obu koronach w hipotezie głównej i wyraźnie słabsza kontrola.
+
+- id: n20261223w_jen_po_panice
+  title: Long USD/JPY po gwałtownym umocnieniu jena w czasie spadków US500 (zamykanie pozycji carry, 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Brunnermeier, Nagel, Pedersen, Carry Trades and Currency Crashes (NBER Macro Annual 2008), https://doi.org/10.1086/593088"
+  priority: 3
+  markets: [USDJPY]
+  tfs: [240]
+  side: long
+  custom: {module: jen_panika, params: {n: [2, 3, 5], z0: [1.5, 2.0], q: [0.5, 1.0], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: przy nerwowości na giełdach w USA fundusze i japońscy inwestorzy indywidualni muszą zamykać pozycje carry
+    (pożyczony jen zamieniony na dolary). To sprzedaż wymuszona stop-lossami i wezwaniami do dopłaty, więc jen umacnia się
+    mocniej, niż uzasadnia wiadomość (Brunnermeier i in.: krachy carry to brak płynności, po których kurs częściowo wraca).
+    Traci ten, kto musiał zamknąć pozycję na dnie; zarabia ten, kto daje płynność i czeka. Nie jest to kopia: na USD/JPY
+    testowano dotąd tylko kalendarz (gotobi, fixing, koniec miesiąca), a gra na peso i randzie była zakładem na kierunek
+    dolara bez warunku na akcje (wynik zero). Tu sygnał wymaga jednoczesnego spadku US500, czyli przymusu, nie wiadomości.
+    Wymóg: wyraźnie lepiej niż kontrola bez warunku na akcje (n20261223w_jen_po_panice_kontrola). Ryzyko: mało zdarzeń
+    (tylko 4h, bo na 1D próbne zestawy dały 22–62 transakcje), a prawdziwe zmiany polityki Banku Japonii (2022–2024) dają trwałe ruchy jena.
+
+- id: n20261223w_jen_po_panice_kontrola
+  title: Próba kontrolna — long USD/JPY po gwałtownym umocnieniu jena bez warunku na akcje (4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261223w_jen_po_panice"
+  priority: 4
+  markets: [USDJPY]
+  tfs: [240]
+  side: long
+  custom: {module: jen_panika, params: {n: [2, 3, 5], z0: [1.5, 2.0], q: [0.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: ta sama reguła bez warunku na US500, czyli zwykły powrót po mocnym jenie. Jeśli wypadnie tak samo jak hipoteza
+    główna, warunek na akcje niczego nie dodaje i mechanizm „wymuszonego zamykania carry” nie jest potwierdzony.

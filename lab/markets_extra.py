@@ -88,4 +88,9 @@ EXTRA = {
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="eurpln", duka="eurpln"),
     "EURHUF": dict(start="2011-01-03", spread=("bp", 8.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0002, fin_s=0.00005,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="eurhuf", duka="eurhuf"),
+    # 2026-12-23 wieczór. Korona szwedzka jako bliźniak korony norweskiej (EUR/NOK już jest): dwie małe waluty skandynawskie,
+    # które fundusze makro handlują jednym koszykiem („Scandies”). Spread ostrożny jak u brokera detalicznego (ok. 4 pb przy
+    # kursie ok. 10–11). Finansowanie na minus z obu stron, takie samo: stopy w Szwecji i strefie euro były zbliżone.
+    "EURSEK": dict(start="2010-01-04", spread=("bp", 4.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0001, fin_s=0.0001,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="eursek", duka="eursek"),
 }
