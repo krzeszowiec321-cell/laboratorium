@@ -1,0 +1,73 @@
+# Dział nowości, 23 grudnia 2026 (rano). Dwa nowe rynki: EUR/PLN i EUR/HUF (waluty Europy Środkowej, dotąd bez żadnego
+# kandydata). Mechanizm „jeden rynek względem bliźniaka” (moduł ce_reszta, ta sama reguła co blizniak_reszta) na dwóch
+# nowych parach: złoty względem forinta oraz DAX względem FTSE 100 (dane już są). Każda z próbą kontrolną (partner USD/JPY,
+# bez wspólnego czynnika regionalnego). Siatki identyczne jak w blizniak_reszta, ustalone bez oglądania wyników R.
+# Hipotezy na EUR/PLN i EUR/HUF ruszą po pobraniu danych przez workflow „Dane”.
+- id: n20261223r_ce_pln_huf_reszta
+  title: Złoty względem forinta — powrót odchylenia EUR/PLN od EUR/HUF i odwrotnie (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Gatev, Goetzmann, Rouwenhorst, Pairs Trading (RFS 2006), https://doi.org/10.1093/rfs/hhj020; reguła jak n20261222r_ropa_brent_wti_reszta"
+  priority: 2
+  markets: [EURPLN, EURHUF]
+  tfs: [D, 240]
+  side: both
+  custom: {module: ce_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: zagraniczne fundusze kupują i sprzedają złotego i forinta razem, jako jeden koszyk „Europa Środkowa”, więc oba
+    kursy wobec euro chodzą w dużej części wspólnie. Gdy jeden odjedzie od drugiego, zwykle stoi za tym lokalny, jednorazowy
+    przepływ: aukcja obligacji, wymiana funduszy unijnych, duże zlecenie eksportera albo wypowiedź jednego banku centralnego.
+    Traci ten, kto musi wymienić walutę w danym dniu bez względu na kurs; zarabia ten, kto przejmuje to zlecenie i czeka, aż
+    koszyk się wyrówna (banki centralne obu krajów dodatkowo wygładzają skoki). Nie jest to kopia: na walutach Europy
+    Środkowej laboratorium nie ma żadnego wyniku, a sygnał nie zależy od kierunku euro ani od ryzyka globalnego. Peso/rand
+    nie zarabiało, ale tamte waluty łączy luźny czynnik z dwóch kontynentów, a tu jeden region i ci sami inwestorzy.
+    Wymóg: plus na obu walutach i słabsza kontrola (n20261223r_ce_pln_huf_kontrola). Ryzyko: odjazdy z powodów politycznych
+    (Węgry 2022: spór z UE o fundusze, skok stóp do 13%) mogą trwać miesiącami; spread 8 pb zjada część zysku na 4h.
+
+- id: n20261223r_ce_pln_huf_kontrola
+  title: Próba kontrolna — ta sama reguła z partnerem bez wspólnego czynnika (EUR/PLN i EUR/HUF względem USD/JPY, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261223r_ce_pln_huf_reszta"
+  priority: 3
+  markets: [EURPLN, EURHUF]
+  tfs: [D, 240]
+  side: both
+  custom: {module: ce_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: USD/JPY nie ma wspólnego czynnika z walutami Europy Środkowej, więc „reszta” to prawie cały ruch kursu, a reguła
+    staje się zwykłym powrotem do średniej na EUR/PLN i EUR/HUF. Jeśli kontrola wypadnie tak samo jak hipoteza główna, zysk
+    pochodzi z wygładzania kursu przez banki centralne, a nie z drugiej waluty; to też byłaby informacja.
+
+- id: n20261223r_europa_dax_ftse_reszta
+  title: DAX względem FTSE 100 — powrót odchylenia jednego indeksu od drugiego (1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "backlog „Nowe kierunki” nr 3; Gatev, Goetzmann, Rouwenhorst (RFS 2006); zastępstwo za Euro Stoxx 50, którego dane kończą się w 2019 (digest 2026-12-22)"
+  priority: 3
+  markets: [GER40, UK100]
+  tfs: [D, 240]
+  side: both
+  custom: {module: ce_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [0]}}
+  notes: >-
+    Mechanizm: dwa największe indeksy Europy reagują na te same wiadomości ze świata i mają podobne godziny handlu. Odjazd
+    jednego od drugiego to zwykle przepływ w jednym sektorze (surowce i banki w FTSE, przemysł i motoryzacja w DAX), kurs funta
+    albo duże zlecenie na kontraktach jednego indeksu. Zarabia ten, kto daje płynność i czeka na powrót różnicy. Nie jest to
+    kopia: na indeksach testowano dotąd kierunek (dip-buying, przełom miesiąca, luki, przed świętem), a para Euro Stoxx/DAX
+    była nie do oceny z powodu braku danych w VALID. Wymóg: plus na obu indeksach i słabsza kontrola
+    (n20261223r_europa_dax_ftse_kontrola). Ryzyko: związek luźniejszy niż Brent/WTI (Brexit 2016, różny skład sektorów), więc
+    część odjazdów to trwałe zmiany, a nie szum.
+
+- id: n20261223r_europa_dax_ftse_kontrola
+  title: Próba kontrolna — ta sama reguła z partnerem bez wspólnego czynnika (DAX i FTSE 100 względem USD/JPY, 1D i 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "kontrola do n20261223r_europa_dax_ftse_reszta"
+  priority: 4
+  markets: [GER40, UK100]
+  tfs: [D, 240]
+  side: both
+  custom: {module: ce_reszta, params: {n: [3, 5, 10], z0: [1.5, 2.0, 2.5], hold: [5, 10], sl_atr: [2.0, 3.0], ref: [1]}}
+  notes: >-
+    Kontrola: USD/JPY słabo tłumaczy ruch europejskich akcji, więc reguła staje się zwykłym powrotem do średniej na indeksie.
+    Przekonuje tylko układ: plus na obu indeksach w hipotezie głównej i wyraźnie słabsza kontrola.

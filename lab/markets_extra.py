@@ -77,4 +77,15 @@ EXTRA = {
                    group="energy", day="fx", controls=[], source="dukascopy", histdata="bcousd", duka="brentcmdusd"),
     "ETXEUR": dict(start="2011-10-03", spread=("pts", 2.0), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00015, fin_s=0.00005,
                    group="index", day="de_cash", controls=["GER40"], source="dukascopy", histdata="etxeur", duka="eusidxeur"),
+    # 2026-12-23 rano. Waluty Europy Środkowej (rynek bez kandydatów): złoty i forint, jako para do gry „jeden rynek względem
+    # bliźniaka” (moduł ce_reszta). Zagraniczni inwestorzy traktują je jako jeden koszyk, a banki centralne wygładzają
+    # jednorazowe skoki. Spready ostrożne, jak u brokera detalicznego (ok. 8 pb; mniej płynne niż EUR/USD). Finansowanie:
+    # long EUR (short PLN/HUF) drogi, bo stopy w Polsce i na Węgrzech przez większość lat były wyższe niż w strefie euro
+    # (na Węgrzech w 2022–2023 nawet 13%); short EUR liczony na minus, bez dodatniego punktu swap.
+    # Rynki kontrolne puste (c6 = 4/4 podokresy na plusie): drugi z pary to partner w regule, nie niezależne sprawdzenie.
+    # Historia z HistData od 2010-11, tylko 4h/1D bez pory dnia.
+    "EURPLN": dict(start="2011-01-03", spread=("bp", 8.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.00015, fin_s=0.00005,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="eurpln", duka="eurpln"),
+    "EURHUF": dict(start="2011-01-03", spread=("bp", 8.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0002, fin_s=0.00005,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="eurhuf", duka="eurhuf"),
 }
