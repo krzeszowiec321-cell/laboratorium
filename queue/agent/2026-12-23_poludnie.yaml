@@ -1,0 +1,29 @@
+# Hipotezy agenta południowego, 23 grudnia 2026. Perełka z GitHuba nr 5 razem z xau-traderbot: okno wejścia po korekcie w trendzie (moduł korekta_okno).
+- id: a20261223p_korekta_okno_zloto
+  title: Złoto, okno wejścia po korekcie w trendzie EMA 20/100, wejście po przebiciu szczytu korekty, 4h i 1h
+  author: agent-inzynier
+  source: "ideas/github_perelki.md nr 5 (ilahuerta-IA/backtrader-pullback-window-xauusd) i xau-traderbot (do obserwacji)"
+  priority: 2
+  markets: [XAUUSD, XAGUSD]
+  tfs: [240, 60]
+  side: both
+  custom: {module: korekta_okno, params: {k: [2, 3], okno: [3, 6], tp_r: [1.5, 2.5], buf: [0.5], fast: [20], slow: [100], dotyk: [1, 0]}}
+  notes: >-
+    Autorzy podają PF 1,64 (pullback window) i +0,30 R przy PF 1,59 (xau-traderbot, 2005–2026), oba tylko w backteście,
+    a ich okres obejmuje nasz HOLDOUT. Obie strony, żeby nie mierzyć samej hossy złota: przewaga mechanizmu wymaga plusu
+    także na shortach albo wyraźnie lepszego wyniku niż klocek ema_pullback (wejście przy samym dotknięciu EMA).
+    Srebro jako drugi metal: plus tylko na złocie przy stracie na srebrze traktujemy jako przypadek. Siatka 16 ustawień.
+
+- id: a20261223p_korekta_okno_indeksy
+  title: Ta sama reguła okna po korekcie na US500 i US100 (przeniesienie mechanizmu poza złoto), 4h i 1h
+  author: agent-inzynier
+  source: "ideas/github_perelki.md nr 5, kontrola na innych rynkach"
+  priority: 3
+  markets: [US500, US100]
+  tfs: [240, 60]
+  side: both
+  custom: {module: korekta_okno, params: {k: [2, 3], okno: [3, 6], tp_r: [1.5, 2.5], buf: [0.5], fast: [20], slow: [100], dotyk: [1, 0]}}
+  notes: >-
+    Ustawienia bez zmian, wybrane przed testem. Jeśli mechanizm (czekanie na koniec korekty) jest prawdziwy, powinien
+    działać także na indeksach z trendem. Strata tutaj przy plusie na złocie oznacza zjawisko jednego rynku albo reżimu.
+    Shorty na indeksach mają mało transakcji (US500 4h ok. 90), więc ocena głównie po longach i 1h.
