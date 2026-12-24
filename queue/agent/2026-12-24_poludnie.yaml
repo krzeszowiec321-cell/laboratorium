@@ -1,0 +1,29 @@
+# Hipotezy agenta południowego, 24 grudnia 2026. Backlog „Do sprawdzenia” nr 3: rotacja złoto/BTC z momentum absolutnym, co tydzień (moduł rotacja_zloto_btc).
+- id: a20261224p_rotacja_zloto_btc
+  title: Rotacja złoto/BTC raz w tygodniu, long tylko przy dodatnim zwrocie z 4/12/26 tygodni i lepszym niż drugi rynek, 1D
+  author: agent-inzynier
+  source: "ideas/backlog.md „Do sprawdzenia” nr 3 (raport 26.11, Quantpedia: rotacja z momentum absolutnym)"
+  priority: 2
+  markets: [XAUUSD, BTCUSDT]
+  tfs: ["D"]
+  side: long
+  custom: {module: rotacja_zloto_btc, params: {tyg: [4, 12, 26], sl_atr: [3.0, 5.0], tryb: [0]}}
+  notes: >-
+    Silnik ma jeden rynek na hipotezę, więc rotację liczymy jako dwie nogi: na złocie (gdy złoto wygrywa z BTC) i na BTC
+    (gdy BTC wygrywa ze złotem); w obu przypadkach własny zwrot musi być dodatni, inaczej gotówka. Drugi rynek brany
+    z opóźnieniem co najmniej doby (uwaga agenta porannego z 19.12: inna pora końca doby złota i BTC). Każdy tydzień to
+    osobna transakcja z kosztami. Mechanizm uznajemy tylko przy plusie na obu nogach i wyniku lepszym niż kontrola
+    a20261224p_rotacja_kontrola. Siatka 6 ustawień, wybrana przed testem.
+
+- id: a20261224p_rotacja_kontrola
+  title: Kontrola rotacji — samo momentum absolutne raz w tygodniu, bez porównania z drugim rynkiem, złoto i BTC 1D
+  author: agent-inzynier
+  source: "kontrola do a20261224p_rotacja_zloto_btc"
+  priority: 3
+  markets: [XAUUSD, BTCUSDT]
+  tfs: ["D"]
+  side: long
+  custom: {module: rotacja_zloto_btc, params: {tyg: [4, 12, 26], sl_atr: [3.0, 5.0], tryb: [1]}}
+  notes: >-
+    Ta sama reguła bez drugiego rynku. Jeśli rotacja nie jest wyraźnie lepsza od kontroli na średnim R, porównanie
+    złota z BTC niczego nie dodaje, a wynik to zwykły trend długoterminowy (który w TRAIN był hossą obu rynków).
