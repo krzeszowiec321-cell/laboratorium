@@ -1,0 +1,74 @@
+# Dział nowości, 24 grudnia 2026 (rano). Nowe rynki LTCBTC i XRPBTC czekają na pierwsze pobranie danych (workflow „Dane”).
+# Pytanie przebiegu: najlepsze wyniki działu pochodzą z par ETH/BTC i BNB/BTC (kandydaci i obiecujące w trzech różnych
+# mechanizmach). Czy to cecha kursów „moneta do BTC” w ogóle, czy dwóch wybranych par? Siatki przeniesione bez zmian,
+# bez oglądania wyników na nowych rynkach. Te same reguły na zwykłych walutach (n20261221w) nie dały przewagi.
+- id: n20261224r_krosy_squeeze_htf
+  title: Wybicie ze ściśnięcia zgodnie z trendem 4h — przeniesienie bez zmian na LTC/BTC i XRP/BTC 1h
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261217r_para_squeeze_htf (BNB/BTC 1h kandydat, ETH/BTC 1h i 4h obiecujące)
+  priority: 2
+  markets: [LTCBTC, XRPBTC]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Mechanizm: w ciszy kursu pary zbierają się zlecenia obronne po obu stronach, a po wybiciu tracą ci, którzy grali na
+    utrzymanie starej relacji monety do BTC i muszą zamykać pozycje. Nie jest to kopia: ta sama siatka, ale na dwóch
+    rynkach, których laboratorium jeszcze nie widziało, i bez kierunku całego krypto (gdy wszystko rośnie razem, kurs pary
+    stoi). Plus na obu nowych parach wzmocni wynik BNB/BTC jako mechanizm; zero na obu powie, że to szczęście dwóch par.
+    Ryzyko: LTC i XRP przez lata traciły wobec BTC, więc zysk samej strony short to raczej ten dryf, nie sygnał.
+
+- id: n20261224r_krosy_przeplyw
+  title: LTC/BTC i XRP/BTC — kapitał przechodzi między monetami przez tygodnie (wybicie Donchiana, 4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261217r_para_przeplyw (ETH/BTC i BNB/BTC 4h obiecujące, nowość 0,74–0,79)
+  priority: 3
+  markets: [LTCBTC, XRPBTC]
+  tfs: [240]
+  side: both
+  entry: {block: donchian_breakout, params: {n: [20, 55, 100]}}
+  exit: {sl_atr: [2.0, 3.0], tp_r: [0], trail_atr: [3, 5], hold: [0]}
+  notes: >-
+    Mechanizm: fundusze i posiadacze zmieniają skład portfela między monetami stopniowo, przez tygodnie, więc ruch kursu
+    pary ma ciąg dalszy. Tracą ci, którzy od razu grają na powrót. Nie jest to kopia trendu na krypto: zarabia różnica
+    między monetą a BTC, nie kierunek rynku. Siatka identyczna jak 17.12, bez 1D (tam za mało transakcji). Ryzyko jak wyżej:
+    długi spadek LTC/BTC i XRP/BTC może dać plus samym shortom; liczy się wynik obu stron.
+
+- id: n20261224r_krosy_po_panice
+  title: LTC/BTC i XRP/BTC — odbicie względem BTC po panice na całym rynku (1h i 4h, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261217w_para_po_panice (BNB/BTC 1h obiecująca, nowość 0,92)
+  priority: 2
+  markets: [LTCBTC, XRPBTC]
+  tfs: [60, 240]
+  side: long
+  custom: {module: para_po_panice, params: {kb: [1.0, 1.5], kp: [0.5, 1.0, 1.5], godz: [24, 72, 120], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: przy spadku całego rynku giełdy przymusowo zamykają pozycje z dźwignią, a w mniejszych monetach płynność jest
+    słabsza niż w BTC, więc spadają za mocno. Traci ten, komu zamknięto pozycję. To najbardziej niezależny od czołówki wynik
+    działu (nowość 0,92), a działa w odwrotną stronę niż wybicia (gra przeciw ruchowi pary), więc może się z nimi łączyć.
+    Moduł bez zmian, czyta BTC bez okresu HOLDOUT. Ryzyko: tylko long w parach, które przez lata traciły wobec BTC.
+
+- id: n20261224r_krosy_powrot_kontrola
+  title: Kontrola — LTC/BTC i XRP/BTC, powrót po skrajnym odchyleniu bez silnego trendu (4h)
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261217r_para_powrot (ETH/BTC i BNB/BTC, bez wyniku w rankingu działu)
+  priority: 4
+  markets: [LTCBTC, XRPBTC]
+  tfs: [240]
+  side: both
+  entry: {block: zscore_revert, params: {n: [20, 50], z: [1.5, 2.0, 2.5]}}
+  filters:
+    - {block: adx_range, params: {th: [20, 25]}}
+  exit: {sl_atr: [2.5, 4.0], tp_r: [0], trail_atr: [0], hold: [10, 20], signal: {block: channel_mid_exit, params: {n: [20]}}}
+  notes: >-
+    Próba kontrolna do dwóch wybić wyżej: gra przeciw ruchowi pary na tych samych rynkach i świecach. Jeśli kursy monet do
+    BTC naprawdę mają ciąg dalszy, ta hipoteza powinna tracić albo stać w miejscu. Plus tu i plus na wybiciach naraz
+    oznaczałby, że oba wyniki są szumem albo kosztami. Siatka identyczna jak 17.12.

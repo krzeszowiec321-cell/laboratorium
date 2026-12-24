@@ -93,4 +93,13 @@ EXTRA = {
     # kursie ok. 10–11). Finansowanie na minus z obu stron, takie samo: stopy w Szwecji i strefie euro były zbliżone.
     "EURSEK": dict(start="2010-01-04", spread=("bp", 4.0), comm=0.0, comm_tp=0.0, slip=0.00005, fin_l=0.0001, fin_s=0.0001,
                    group="fx", day="fx", controls=[], source="dukascopy", histdata="eursek", duka="eursek"),
+    # 2026-12-24 rano. Dwie kolejne pary krypto-krypto z Binance spot: LTC/BTC i XRP/BTC. Cel: sprawdzić, czy najlepsze wyniki
+    # działu (wybicie ze ściśnięcia, wybicie Donchiana, odbicie po panice na ETH/BTC i BNB/BTC) są cechą kursów „moneta do BTC”
+    # w ogóle, czy tylko tych dwóch par. Koszty jak BNB/BTC: dwie nogi na kontraktach USDT, prowizja 2 x 0,02% także przy TP,
+    # podwójny poślizg, finansowanie 0,01% na dobę. Start ostrożnie, kilka miesięcy po notowaniu (rzadki obrót na początku).
+    # Kontrole wzajemne, tak jak ETH/BTC i BNB/BTC.
+    "LTCBTC": dict(start="2017-12-01", spread=None, comm=0.0004, comm_tp=0.0004, slip=0.0002, fin_l=0.0001, fin_s=0.0001,
+                   group="fx", day="utc", controls=["XRPBTC"], source="binance"),
+    "XRPBTC": dict(start="2018-07-02", spread=None, comm=0.0004, comm_tp=0.0004, slip=0.0002, fin_l=0.0001, fin_s=0.0001,
+                   group="fx", day="utc", controls=["LTCBTC"], source="binance"),
 }
