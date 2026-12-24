@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:39:46Z",
+ "updated": "2026-12-24T10:47:41Z",
  "next_cycle": "2026-12-24T11:17:00Z",
  "last_cycle": {
   "finished": "2026-12-24T10:39:45Z",
@@ -27,7 +27,7 @@
  },
  "started_at": "2026-12-14T16:42:27Z",
  "data": {
-  "updated": "2026-12-24T04:35:17.942111+00:00",
+  "updated": "2026-12-24T10:47:33.055307+00:00",
   "markets": {
    "BTCUSDT": {
     "bars": 982057,
@@ -123,7 +123,7 @@
     "bars": 1090013,
     "first": "2010-11-24T00:15:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 0,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:43:24Z"
    },
    "EURGBP": {
@@ -208,10 +208,10 @@
     "missing_days": 0
    },
    "ETXEUR": {
-    "bars": 496456,
+    "bars": 519813,
     "first": "2011-08-24T07:00:00",
-    "last": "2023-10-27T19:55:00",
-    "missing_days": 3
+    "last": "2024-05-17T19:55:00",
+    "missing_days": 5
    },
    "EURPLN": {
     "bars": 1142004,
@@ -220,16 +220,16 @@
     "missing_days": 0
    },
    "EURHUF": {
-    "bars": 725110,
+    "bars": 788839,
     "first": "2010-11-24T00:00:00",
-    "last": "2022-07-18T20:55:00",
-    "missing_days": 1128
+    "last": "2023-11-30T21:55:00",
+    "missing_days": 772
    },
    "EURSEK": {
-    "bars": 1240292,
+    "bars": 1240580,
     "first": "2009-11-25T00:00:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 1
+    "missing_days": 0
    }
   },
   "failed": []
