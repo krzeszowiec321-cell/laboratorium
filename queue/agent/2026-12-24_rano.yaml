@@ -1,0 +1,55 @@
+# Hipotezy agenta porannego, 24 grudnia 2026. Zespół kanałów Donchiana na indeksach: czy to mechanizm (działa poza USA
+# i po stronie short), czy tylko gra na wzrosty na rosnących indeksach USA. Do tego to samo pytanie dla krypto 4h, gdzie
+# generator co dzień daje kandydatów z trendu long.
+- id: a20261224_donchian_ens_indeksy_poza_usa
+  title: Zespół kanałów Donchiana blisko szczytu — DAX, FTSE 100, Nikkei na świecach 4h (tylko long)
+  author: agent-analityk
+  source: a20261223_donchian_ens_indeksy_4h (US100 obiecująca +0,52/+0,51 R, US500 +0,23/+0,42 R), g20261218032853_donchian_ens_US100_4h
+  priority: 3
+  markets: [GER40, UK100, JPN225]
+  tfs: [240]
+  side: long
+  entry: {block: donchian_ens, params: {m: [2, 3, 4]}}
+  filters:
+    - {block: near_high, params: {n: [100, 250], pct: [0.05, 0.1, 0.2]}}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0, 4], hold: [0], be_r: [0]}
+  notes: >-
+    Na US100 4h zespół kanałów jest obiecujący z filtrem i bez niego, ale to gra tylko na wzrosty na indeksie, który w latach
+    2013–2024 rósł prawie bez przerwy. Na indeksach spoza USA donchian_ens nie był jeszcze liczony. Siatka dokładnie jak
+    wczoraj na US500/US100, nic nie dopasowujemy. Z góry ustalone: plus na co najmniej 2 z 3 rynków wspiera tezę o
+    mechanizmie (trend na indeksach), strata lub zero na wszystkich znaczy, że wynik US100 to hossa spółek technologicznych.
+    Uwaga: na Nikkei liczy się tylko 4h (świece dzienne JPN225 są w silniku wadliwe).
+
+- id: a20261224_donchian_ens_indeksy_obie_strony
+  title: Zespół kanałów Donchiana w obie strony — US500 i US100 4h (próba obalenia, osobno widać stronę short)
+  author: agent-analityk
+  source: a20261223_donchian_ens_indeksy_4h, g20261218032853_donchian_ens_US100_4h (tylko long)
+  priority: 2
+  markets: [US500, US100]
+  tfs: [240]
+  side: short
+  entry: {block: donchian_ens_obie, params: {m: [2, 3, 4]}}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0, 4], hold: [0], be_r: [0]}
+  notes: >-
+    Próba obalenia, nie pomysł na zysk. Nowy klocek donchian_ens_obie to dokładne lustro donchian_ens. Tu tylko strona
+    short, bez filtra (filtr near_high dla shortów oznaczałby „blisko dołka”, czego nie ma w wersji long, więc porównanie
+    byłoby nieczyste). Jeśli zespół kanałów łapie trwałe trendy, short w spadkach (2015–16, 2018, 2020, 2022) powinien być
+    co najmniej około zera po kosztach. Wyraźna strata po stronie short przy plusie longów znaczy, że wynik longów to
+    dryf indeksów w górę (premia za ryzyko akcji), a nie przewaga sygnału. Siatka wyjść jak w wersji long.
+
+- id: a20261224_donchian_ens_krypto_short
+  title: Zespół kanałów Donchiana — tylko strona short na BTC, ETH, BNB, ADA (4h), próba obalenia trendu krypto
+  author: agent-analityk
+  source: t20261224030825_donchian_ens_ADAUSDT_1h, m20261223122805_donchian_trend_ADAUSDT_1h (kandydaci, tylko long)
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT, BNBUSDT, ADAUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: donchian_ens_obie, params: {m: [2, 3, 4]}}
+  exit: {sl_atr: [2.0, 4.0], tp_r: [0], trail_atr: [0, 4], hold: [0], be_r: [0]}
+  notes: >-
+    Generator co dzień daje kandydatów z trendu long na krypto (Donchian, pivot, Bollinger), a LEKCJE z 15.12 mówią, że
+    cienka przewaga trendu BTC 2017–2024 to w dużej części reżim. 23.12 strona short pivot_breakout była słaba (zarabia
+    tylko w 2018 i 2022). To samo pytanie dla zespołu kanałów: plus po stronie short na większości z 4 monet znaczy, że
+    trend krypto działa w obie strony; strata na większości = zakład na hossę. Świece 4h zamiast 1h, żeby koszty MEXC nie
+    przesłoniły wyniku.
