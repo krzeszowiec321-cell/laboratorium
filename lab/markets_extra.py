@@ -102,4 +102,10 @@ EXTRA = {
                    group="fx", day="utc", controls=["XRPBTC"], source="binance"),
     "XRPBTC": dict(start="2018-07-02", spread=None, comm=0.0004, comm_tp=0.0004, slip=0.0002, fin_l=0.0001, fin_s=0.0001,
                    group="fx", day="utc", controls=["LTCBTC"], source="binance"),
+    # 2026-12-24 wieczór. Pierwszy rynek dolara australijskiego: AUD/USD (HistData audusd, Dukascopy audusd). Cel: sprawdzić,
+    # czy waluta producenta złota nadgania duże ruchy złota (moduł waluta_zloto) i czy wybicie ze ściśnięcia działa poza krypto.
+    # Spread ostrożny, jak u brokera detalicznego (ok. 0,9–1 pipsa). Finansowanie: short AUD droższy, bo przez większość lat
+    # 2010–2019 stopy w Australii były wyższe niż w USA. Kontrola: EUR/USD (wspólny dolar, ale strefa euro nie żyje ze złota).
+    "AUDUSD": dict(start="2010-01-04", spread=("bp", 1.3), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00005, fin_s=0.0001,
+                   group="fx", day="fx", controls=["EURUSD"], source="dukascopy", histdata="audusd", duka="audusd"),
 }

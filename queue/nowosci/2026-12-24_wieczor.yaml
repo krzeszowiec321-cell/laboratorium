@@ -1,0 +1,72 @@
+# Dział nowości, 24 grudnia 2026 (wieczór). Nowy rynek AUD/USD czeka na pierwsze pobranie danych (workflow „Dane”).
+# Wniosek z rana: pary „moneta do BTC” nie mają wspólnej przewagi. Na XRP/BTC wybicie ze ściśnięcia dało kandydata, na LTC/BTC
+# nic; przepływ i odbicie po panice nie przeniosły się (zero albo za mało transakcji), kontrola zgodnie z planem nie zarobiła.
+# Wieczorem więc nic z krypto: waluta producenta złota, wybicie ze ściśnięcia na zwykłej walucie i trend na surowcach.
+- id: n20261224w_aud_dogania_zloto
+  title: AUD/USD — dolar australijski nadgania duży ruch złota (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Chen, Rogoff, Commodity currencies, J. Int. Econ. 60 (2003); reguła jak n20261220r_usdcad_dogania_rope"
+  priority: 2
+  markets: [AUDUSD]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_zloto, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Mechanizm: Australia jest jednym z największych producentów złota, więc jej waluta zwykle idzie za ceną złota. Gdy złoto
+    mocno ruszyło, a kurs przeszedł mniej niż połowę zwykłej drogi, gramy na resztę. Tracą ci, którzy wymieniają walutę z
+    powodów handlowych, nie patrząc na złoto. Nie jest to kopia: pierwszy rynek AUD w laboratorium i inny surowiec niż przy
+    USD/CAD z ropą (tam „słaba”, +0,08/+0,10 R). Siatka identyczna jak przy ropie, bez dopasowania. Ryzyko: rynek walutowy
+    jest szybki i po dobie może nic nie zostać; AUD zależy też od rudy żelaza i Chin.
+
+- id: n20261224w_aud_zloto_kontrola
+  title: Kontrola — EUR/USD z tą samą regułą „nadganiania złota” (1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261224w_aud_dogania_zloto
+  priority: 4
+  markets: [EURUSD]
+  tfs: [D]
+  side: both
+  custom: {module: waluta_zloto, params: {n: [1, 2, 3], z0: [0.5, 1.0, 1.5], hold: [2, 5, 10], sl_atr: [2.0, 4.0]}}
+  notes: >-
+    Próba kontrolna: EUR/USD też porusza się razem ze złotem (oba wobec dolara), ale strefa euro nie żyje z wydobycia złota.
+    Jeśli AUD/USD zarobi, a EUR/USD też, to zarabia wspólny ruch dolara, a nie mechanizm waluty surowcowej.
+
+- id: n20261224w_aud_squeeze_htf
+  title: AUD/USD — wybicie ze ściśnięcia zgodnie z trendem 4h (1h), siatka przeniesiona bez zmian
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261217r_para_squeeze_htf i n20261224r_krosy_squeeze_htf (kandydaci BNB/BTC i XRP/BTC 1h)
+  priority: 3
+  markets: [AUDUSD]
+  tfs: [60]
+  side: both
+  entry: {block: squeeze_release, params: {mult: [1.5, 2.0], m: [3, 6]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [0, 3], trail_atr: [0, 3], hold: [0]}
+  notes: >-
+    Mechanizm: w ciszy kursu zbierają się zlecenia obronne po obu stronach, a po wybiciu tracą ci, którzy grali na utrzymanie
+    zakresu i muszą zamykać. To najlepszy klocek działu, ale dotąd sprawdzony prawie wyłącznie na krypto i ropie. AUD/USD to
+    rynek bez związku z krypto, więc wynik będzie mało skorelowany z czołówką. Siatka identyczna jak rano, bez oglądania
+    wyników. Ryzyko: rano ta sama siatka zarobiła na XRP/BTC, a na LTC/BTC nie, więc spodziewany wynik jest niepewny;
+    spread na 1h zjada więcej niż na krypto.
+
+- id: n20261224w_surowce_tsmom
+  title: Ropa WTI, Brent i srebro — momentum szeregu czasowego (zwrot z 1–12 miesięcy, 1D, obie strony)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Moskowitz, Ooi, Pedersen, Time series momentum, JFP 104 (2012)"
+  priority: 3
+  markets: [WTIUSD, BCOUSD, XAGUSD]
+  tfs: [D]
+  side: both
+  entry: {block: tsmom, params: {n: [20, 60, 120, 250]}}
+  exit: {sl_atr: [3.0, 5.0], tp_r: [0], trail_atr: [0, 5], hold: [0]}
+  notes: >-
+    Mechanizm: producenci i odbiorcy surowców zabezpieczają się z opóźnieniem i stopniowo, a inwestorzy reagują na wieści
+    o podaży powoli, więc ruch ceny ma ciąg dalszy przez miesiące. Tracą zabezpieczający się, którzy płacą za przeniesienie
+    ryzyka. W pracy MOP momentum na surowcach jest jednym z najmocniejszych. Nie jest to kopia: tego klocka laboratorium nie
+    sprawdzało na ropie ani srebrze (tylko złoto, indeksy i krypto, long), a dzienny wynik ropy jest słabo związany z trendem
+    BTC. Ryzyko: obie strony na ropie to też koszty finansowania przez tygodnie; ropa WTI ma ujemną cenę w 2020.
