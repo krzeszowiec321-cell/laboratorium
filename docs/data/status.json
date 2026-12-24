@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:25:42Z",
+ "updated": "2026-12-24T22:27:10Z",
  "next_cycle": "2026-12-24T23:17:00Z",
  "last_cycle": {
   "finished": "2026-12-24T22:25:41Z",
@@ -27,7 +27,7 @@
  },
  "started_at": "2026-12-14T16:42:27Z",
  "data": {
-  "updated": "2026-12-24T16:42:06.254457+00:00",
+  "updated": "2026-12-24T22:27:01.094815+00:00",
   "markets": {
    "BTCUSDT": {
     "bars": 982057,
@@ -95,7 +95,7 @@
     "bars": 1059550,
     "first": "2011-11-23T00:00:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 0,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:43:56Z"
    },
    "US100": {
@@ -116,14 +116,14 @@
     "bars": 773840,
     "first": "2013-08-22T06:00:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 0,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:43:34Z"
    },
    "WTIUSD": {
     "bars": 1090013,
     "first": "2010-11-24T00:15:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 2,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:43:24Z"
    },
    "EURGBP": {
@@ -161,7 +161,7 @@
     "bars": 1266117,
     "first": "2009-11-25T00:00:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 0,
+    "missing_days": 1,
     "wersja": "2026-12-19T12:44:39Z"
    },
    "USDCAD": {
@@ -193,7 +193,7 @@
     "bars": 1168103,
     "first": "2010-11-24T00:00:00",
     "last": "2026-12-23T23:55:00",
-    "missing_days": 0
+    "missing_days": 1
    },
    "USDZAR": {
     "bars": 1162224,
@@ -208,10 +208,10 @@
     "missing_days": 0
    },
    "ETXEUR": {
-    "bars": 559122,
+    "bars": 590799,
     "first": "2011-08-24T07:00:00",
-    "last": "2025-04-29T19:55:00",
-    "missing_days": 5
+    "last": "2026-01-23T20:55:00",
+    "missing_days": 3
    },
    "EURPLN": {
     "bars": 1142004,
@@ -220,10 +220,10 @@
     "missing_days": 0
    },
    "EURHUF": {
-    "bars": 841519,
+    "bars": 894971,
     "first": "2010-11-24T00:00:00",
-    "last": "2025-01-20T21:55:00",
-    "missing_days": 478
+    "last": "2026-03-10T20:55:00",
+    "missing_days": 180
    },
    "EURSEK": {
     "bars": 1240580,
