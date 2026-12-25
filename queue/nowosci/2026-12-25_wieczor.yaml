@@ -1,0 +1,91 @@
+# Dział nowości, 25 grudnia 2026 (wieczór). Bez nowych rynków (dzienny limit wykorzystany rano).
+# Wnioski z rana: luka weekendowa na walutach odrzucona na wszystkich 6 zestawach, kontrola tak samo blisko zera — kierunek
+# zamknięty. Hang Seng i ASX 200 są pobrane, ale w kwarantannie (HK50: 1980 brakujących dni, AUS200: 644; próg 20), więc
+# hipotezy azjatyckie nie ruszą, dopóki koordynator nie uzupełni danych.
+# Teraz: jedna teza z literatury (Nagel 2012, „Evaporating Liquidity”) sprawdzona naraz na indeksach, surowcach i walutach,
+# z próbą kontrolną. Krótki powrót do średniej ma płacić najwięcej, gdy zmienność jest wysoka. Siatki stałe, pas zmienności
+# ustalony z góry (nie wybierany przez siatkę), żeby nie dopasować go do wyniku.
+- id: n20261225w_nagel_indeksy
+  title: Indeksy 1D — krótki powrót po wyprzedaniu/wykupieniu tylko przy wysokiej zmienności (Williams %R + vol_regime wysoka)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Nagel, Evaporating Liquidity, Review of Financial Studies 2012; So, Wang 2014 (reversal a VIX); rodzina williams_r/stoch_cross na UK100 i ETXEUR (obiecujące, bez istotności)"
+  priority: 2
+  markets: [GER40, ETXEUR, UK100, US500, US100]
+  tfs: [D]
+  side: both
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  filters:
+    - {block: vol_regime, params: {band: [wysoka], n: [250]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm: krótkoterminowy powrót ceny to zapłata dla tych, którzy dostarczają płynności, gdy inni muszą sprzedać
+    (albo kupić) natychmiast. Gdy zmienność rośnie, animatorzy i fundusze mają mniej kapitału i ostrzejsze limity ryzyka,
+    więc żądają większej premii — Nagel (2012) pokazał, że zysk z odwrócenia na akcjach USA rośnie kilkakrotnie z VIX.
+    Tracą ci, którzy zamykają pozycje pod przymusem (wezwania do dopłat, limity strat, fundusze odwzorowujące). Nie jest
+    to kopia: w laboratorium pas zmienności był dotąd losowany przez generator razem z innymi parametrami (raz „niska”,
+    raz „wysoka”), co jest dopasowaniem. Tu pas jest ustalony z góry z teorii, a ta sama reguła idzie na pięć indeksów
+    naraz. Dalej tylko wtedy, gdy co najmniej 3 z 5 indeksów są na plusie i kontrola (niska zmienność) jest wyraźnie
+    słabsza. Dzienny wynik krótkiego powrotu na indeksach nie powinien iść razem z trendem na krypto. Ryzyko: mało
+    transakcji (filtr przepuszcza ok. 1/3 dni), w 2020 i 2022 duże luki przez stop.
+
+- id: n20261225w_nagel_indeksy_kontrola
+  title: Kontrola — ta sama reguła na indeksach przy niskiej zmienności
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261225w_nagel_indeksy
+  priority: 3
+  markets: [GER40, ETXEUR, UK100, US500, US100]
+  tfs: [D]
+  side: both
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  filters:
+    - {block: vol_regime, params: {band: [niska], n: [250]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Próba kontrolna: wejście, wyjście i rynki bez zmian, tylko w spokojnych okresach. Jeśli teza Nagla działa, ta wersja
+    powinna dawać wyraźnie mniej R na transakcję. Jeśli kontrola zarabia tyle samo albo więcej (na UK100 generator
+    częściej wybierał „niską”), to zysk pochodzi z samej reguły na danym rynku, a nie z premii za płynność, i rodzinę
+    traktujemy jako cechę rynku (FTSE bez trendu), nie jako mechanizm.
+
+- id: n20261225w_nagel_surowce
+  title: Surowce 1D — krótki powrót przy wysokiej zmienności (ropa WTI i Brent, srebro, złoto)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Cheng, Kirilenko, Xiong, Convective Risk Flows in Commodity Futures Markets, Review of Finance 2015; Nagel 2012"
+  priority: 3
+  markets: [WTIUSD, BCOUSD, XAGUSD, XAUUSD]
+  tfs: [D]
+  side: both
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  filters:
+    - {block: vol_regime, params: {band: [wysoka], n: [250]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm: w okresach stresu fundusze finansowe (indeksowe, CTA) zmniejszają pozycje w surowcach bez względu na cenę,
+    a płynność dostarczają wtedy producenci i odbiorcy, którzy zabezpieczają się taniej — Cheng i in. (2015) pokazali, że
+    po skokach VIX ten przepływ ryzyka jest odwracany w ciągu dni. Tracą zmuszeni do redukcji. Nie jest to kopia: na
+    ropie i srebrze laboratorium sprawdzało dotąd tylko trend, wybicia i różnice między rynkami, nie krótki powrót
+    zależny od zmienności. Ta sama reguła i siatka co na indeksach, bez dopasowania do surowców. Dalej tylko przy plusie
+    na obu gatunkach ropy. Ryzyko: ropa w 2014–2016 i 2020 miała długie trendy w wysokiej zmienności, co karze grę
+    przeciw ruchowi; CFD na ropę mają skoki przy zmianie serii kontraktu.
+
+- id: n20261225w_nagel_fx
+  title: Waluty 1D — krótki powrót przy wysokiej zmienności (EUR/USD, USD/JPY, AUD/USD, USD/CAD, EUR/GBP)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Nagel 2012; Mancini, Ranaldo, Wrampelmeyer, Liquidity in the Foreign Exchange Market, Journal of Finance 2013"
+  priority: 4
+  markets: [EURUSD, USDJPY, AUDUSD, USDCAD, EURGBP]
+  tfs: [D]
+  side: both
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  filters:
+    - {block: vol_regime, params: {band: [wysoka], n: [250]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm ten sam: Mancini i in. (2013) pokazali, że płynność na walutach gwałtownie spada w okresach stresu i jest
+    wtedy wyceniana jako osobne ryzyko, więc ci, którzy dostarczają ją po skrajnym ruchu, powinni dostać premię. Tracą
+    zamykający carry i limity strat. Nie jest to kopia: wyniki działu na walutach to dotąd luki, pory doby i różnice
+    między parami, a nie powrót zależny od zmienności. Priorytet niższy, bo waluty dzienne mają raczej słaby trend niż
+    powrót (momentum walutowe), więc teza jest tu najsłabsza; to próba, czy mechanizm jest ogólny, czy tylko giełdowy.
