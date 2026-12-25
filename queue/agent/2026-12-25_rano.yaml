@@ -1,0 +1,60 @@
+# Hipotezy agenta porannego, 25 grudnia 2026. Dwie próby obalenia (czy kandydaci to mechanizm, czy tylko hossa) i jedno
+# przeniesienie mechanizmu, który na złocie działał w obie strony, na srebro.
+- id: a20261225_atr_breakout_htf_krypto_short
+  title: Wybicie ATR z trendem wyższego interwału — tylko strona short na BTC, ETH, BNB (4h), próba obalenia
+  author: agent-analityk
+  source: m20261224113108_atr_breakout_BTCUSDT_4h, m20261224212209_atr_breakout_BTCUSDT_4h (kandydaci, tylko long)
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT, BNBUSDT]
+  tfs: [240]
+  side: short
+  entry: {block: atr_breakout, params: {n: [20], k: [1.0, 1.5]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4, 6], n: [50]}}
+  exit: {sl_atr: [1.5], tp_r: [0], trail_atr: [3], hold: [0], be_r: [0]}
+  notes: >-
+    Próba obalenia, nie pomysł na zysk. Dwa nowe kandydaty z 24.12 (+0,99/+0,73 i +1,14/+0,80 R) to wybicie ATR z filtrem
+    trendu 4×/6× wyższego interwału, ale tylko long na BTC, a lata 2018 i 2022 są na minusie. Tu dokładne lustro: ta sama
+    reguła i wyjście co najlepszy zestaw (n 20, SL 1,5 ATR, trailing 3 ATR), filtr przepuszcza short tylko pod SMA wyższego
+    interwału. Mała siatka (4 zestawy na rynek), nic nie dopasowujemy. Z góry ustalone: co najmniej zero po kosztach
+    na 2 z 3 monet wspiera tezę, że reguła łapie trendy w obie strony; wyraźna strata na większości = wynik longów to
+    hossa krypto 2017–2024 (jak di_cross, który oblał HOLDOUT). Na US100 ta sama struktura long była trzy razy odrzucona.
+
+- id: a20261225_squeeze_htf_srebro
+  title: Wybicie ze ściśnięcia z trendem wyższego interwału na srebrze (4h, obie strony) — przeniesienie ze złota
+  author: agent-analityk
+  source: m20261217012402_squeeze_release_XAUUSD_4h, m20261216143527_squeeze_release_XAUUSD_4h, a20261216_squeeze_htf_short (złoto, obiecujące także po stronie short)
+  priority: 3
+  markets: [XAGUSD]
+  tfs: [240]
+  side: both
+  entry: {block: squeeze_release, params: {m: [3, 6], mult: [1.5, 2.0]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 3.0], tp_r: [0], trail_atr: [3, 6], hold: [0], be_r: [0]}
+  notes: >-
+    Na złocie ta reguła jest obiecująca od 15.12 w kilkunastu przebiegach i — inaczej niż trend na BTC — działa też po
+    stronie short (+0,25/+0,27 R na 1h, +0,21/+0,32 R na 4h), więc to nie jest tylko hossa złota. Odpada na kosztach,
+    PBO i istotności. Na srebrze tej struktury jeszcze nie liczono. Srebro to rynek kontrolny złota, ma podobne źródła
+    ruchu (dolar, stopy realne), ale spread 6 bp, dlatego tylko 4h, gdzie ruch po wybiciu jest dużo większy od kosztu.
+    Siatka jak na złocie 4h, nic nie dopasowujemy. Plus na srebrze po obu stronach wspiera mechanizm „ściśnięcie
+    zmienności metali → trend”; zero lub strata = wynik złota to jedna seria danych.
+
+- id: a20261225_squeeze_htf_indeksy_poza_usa
+  title: Wybicie ze ściśnięcia z trendem wyższego interwału — FTSE 100 i Nikkei (1h i 4h, obie strony)
+  author: agent-analityk
+  source: a20261215_squeeze_trend_htf (US100 1h kandydat +0,23/+0,27 R), m20261221092330_squeeze_release_US100_1h (kandydat, long)
+  priority: 2
+  markets: [UK100, JPN225]
+  tfs: [60, 240]
+  side: both
+  entry: {block: squeeze_release, params: {m: [3, 6], mult: [1.5, 2.0]}}
+  filters:
+    - {block: trend_htf, params: {mult: [4], n: [20, 50]}}
+  exit: {sl_atr: [1.5, 3.0], tp_r: [0], trail_atr: [3], hold: [0], be_r: [0]}
+  notes: >-
+    To samo pytanie co wczoraj przy zespole Donchiana: czy kandydat z US100 to mechanizm, czy hossa Nasdaqa. Wczoraj
+    Donchian na indeksach spoza USA dał zero, więc tamten wynik uznaliśmy za dryf. Wybicie ze ściśnięcia na US100 gra w
+    obie strony i na GER40 było obiecujące, ale na FTSE i Nikkei nie było liczone. Siatka jak przy US100, bez zmian.
+    Z góry ustalone: plus na obu rynkach (przynajmniej na jednym interwale) wspiera mechanizm; zero na obu = wynik US100
+    to raczej rynek niż reguła. Nikkei tylko 1h i 4h (świece dzienne JPN225 są w silniku wadliwe).
