@@ -181,5 +181,30 @@
   "status": "czeka na holdout",
   "holdout": null,
   "shadow_from": null
+ },
+ {
+  "strategy_hash": "b81fe3147051",
+  "run_id": "m20261225182322_donchian_ens_ETHUSDT_1h|ETHUSDT|1h",
+  "title": "Wariant: donchian_ens + ema_stack na BNBUSDT 1h (wyjście: stan) — filtr trend_htf",
+  "market": "ETHUSDT",
+  "tf": "1h",
+  "side": "long",
+  "params": {
+   "e.m": 3,
+   "f0.mult": 6,
+   "f0.n": 50,
+   "x.be_r": 0,
+   "x.hold": 0,
+   "x.sl_atr": 2.0,
+   "x.tp_r": 0,
+   "x.trail_atr": 0
+  },
+  "spec_id": "m20261225182322_donchian_ens_ETHUSDT_1h",
+  "proposed_at": "2026-12-25T18:42:00Z",
+  "proposed_by": "agent-komisja",
+  "reason": "Zespół pięciu kanałów Donchiana (20–320 barów) z filtrem trendu wyższego interwału, tylko long, ETH 1h: VALID +0,59 R na transakcję (po kosztach MEXC +0,56 R), 185 transakcji w VALID, 8 z 8 lat na plusie, także w spadkowych 2018 i 2022, plus na 7 z 7 monet kontrolnych, losowe wejścia p = 0,003, opóźnienie, przesunięcie i walk-forward (4/4 lata, te same parametry co roku) zaliczone. Wybrany zamiast kolejnych wariantów pivot/ATR na BTC 4h, bo inny rynek i interwał niż finalista z 22.12 i zarabia także w latach bessy, więc to nie tylko zakład na hossę jak di_cross. Uwaga: c11 niespełnione, to wciąż trend na krypto, a opóźnienie o 1 bar obcina VALID do +0,33 R.",
+  "status": "czeka na holdout",
+  "holdout": null,
+  "shadow_from": null
  }
 ]
