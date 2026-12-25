@@ -1,0 +1,82 @@
+# Dział nowości, 25 grudnia 2026 (rano). Nowe rynki: Hang Seng (HK50) i ASX 200 (AUS200) — czekają na pobranie danych
+# (workflow „Dane”). Nowy moduł fx_luka_weekend (luka po weekendzie na walutach).
+# Tło: na Euro Stoxx 50 rodzina „powrót po skrajnym dniu” (ibs_revert, stoch_cross z adx_range, 1D) daje od dwóch dni serię
+# „obiecujących” (TRAIN +0,4…+1,1, VALID +0,2…+0,3 R), ale nie przechodzi PBO i istotności. Sprawdzamy, czy to mechanizm,
+# na dwóch indeksach z innego regionu, z siatkami przeniesionymi bez zmian. Nic z krypto i nic z trendem.
+- id: n20261225r_azja_ibs_revert
+  title: Hang Seng i ASX 200 — powrót po dniu zamkniętym przy skraju zakresu (IBS + adx_range, 1D), przeniesienie z Euro Stoxx 50
+  author: agent-odkrywca
+  track: nowosci
+  source: "n20261223232444_ibs_revert_ETXEUR_1D i mutacje (obiecujące na ETXEUR); IBS: Levy, Lopes, Pagnotta, SSRN 2021"
+  priority: 2
+  markets: [HK50, AUS200]
+  tfs: [D]
+  side: both
+  entry: {block: ibs_revert, params: {th: [0.1, 0.2, 0.3]}}
+  filters:
+    - {block: adx_range}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm: zamknięcie przy samym dołku (szczycie) dnia to często wymuszona sprzedaż (kupno) pod koniec sesji —
+    fundusze odwzorowujące indeks, zamykanie dźwigni, rebalans. Następnego dnia animatorzy i fundusze odwracają ten ruch,
+    a tracą ci, którzy musieli handlować na zamknięciu bez względu na cenę. Nie jest to kopia: to pierwsze rynki Azji i
+    Pacyfiku w laboratorium (Nikkei 1D jest nieważny przez błąd doby), inna sesja i inny skład inwestorów niż w Europie i USA,
+    więc dzienny wynik powinien być słabo związany z czołówką (trend BTC). Siatka identyczna jak na ETXEUR, bez oglądania
+    wyników na nowych rynkach. Dalej tylko przy plusie na obu indeksach. Ryzyko: Hang Seng mocno spadał w 2018–2022, więc
+    strona long może tracić na trendzie; spread Hang Seng jest wyższy niż na Euro Stoxx.
+
+- id: n20261225r_azja_stoch_revert
+  title: Hang Seng i ASX 200 — powrót stochastyka ze strefy skrajnej przy braku trendu (stoch_cross + adx_range, 1D)
+  author: agent-odkrywca
+  track: nowosci
+  source: "n20261224193020_stoch_cross_ETXEUR_1D (obiecująca na ETXEUR, TRAIN +1,14, VALID +0,17 R)"
+  priority: 3
+  markets: [HK50, AUS200]
+  tfs: [D]
+  side: both
+  entry: {block: stoch_cross}
+  filters:
+    - {block: adx_range}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm ten sam co w IBS, ale rozłożony na kilka dni: po serii spadków w rynku bez trendu (niski ADX) sprzedający
+    wyczerpują się i kurs wraca do środka zakresu; tracą spóźnieni sprzedający i grający na wybicie, które nie nastąpiło.
+    Druga, wolniejsza wersja tej samej tezy, żeby wynik nie zależał od jednego klocka. Klocki i wyjście domyślne jak w
+    oryginale na ETXEUR. Nie jest to kopia: nowe rynki, a krótkie powroty do średniej na indeksach są mało skorelowane z
+    trendem na krypto. Ryzyko: rodzina na ETXEUR ma wysokie PBO (0,4–0,7), więc spodziewany wynik jest niepewny.
+
+- id: n20261225r_fx_luka_weekend
+  title: EUR/USD, USD/JPY, AUD/USD — gra przeciw dużej luce po weekendzie (30 min i 1h)
+  author: agent-odkrywca
+  track: nowosci
+  source: "Ta sama idea co luka_otwarcia na indeksach; płynność w niedzielę wieczorem: Ranaldo, Somogyi, Journal of Financial Economics 2021 (Asymmetric information risk in FX markets); Breedon, Ranaldo 2013"
+  priority: 2
+  markets: [EURUSD, USDJPY, AUDUSD]
+  tfs: [30, 60]
+  side: both
+  custom: {module: fx_luka_weekend, params: {k: [1.0, 1.5, 2.0], trzymaj: [240, 720, 1440], sl_luka: [1.0, 2.0], cel: [0, 1], opoz: [0]}}
+  notes: >-
+    Mechanizm: w niedzielę wieczorem płynność na walutach jest najniższa w tygodniu. Wiadomości z weekendu wyceniają nieliczne,
+    pilne zlecenia przy szerokim kwotowaniu, więc kurs odjeżdża dalej, niż uzasadnia informacja; gdy wraca Tokio, a potem
+    Londyn, część ruchu się cofa. Tracą ci, którzy muszą zamknąć lub zabezpieczyć pozycję zaraz po otwarciu. Nie jest to
+    kopia: w laboratorium luka była sprawdzana tylko na indeksach (DAX, US500), a na walutach — nigdy; zdarza się raz w
+    tygodniu, więc dzienny wynik jest prawie niezależny od czołówki. Otwarcie tygodnia rozpoznawane po przerwie > 24 h, bez
+    zegara, więc przesunięcia czasu w HistData nie mają znaczenia. Ryzyko: zaledwie ~50 otwarć rocznie, przy progu k = 2
+    może zabraknąć transakcji do c1; w rzeczywistości spread w niedzielę jest szerszy niż w modelu kosztów (koszty ×2 w c5
+    i c10 częściowo to pokrywają).
+
+- id: n20261225r_fx_luka_weekend_kontrola
+  title: Kontrola — luka po weekendzie na walutach, wejście 12 godzin po otwarciu
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261225r_fx_luka_weekend
+  priority: 4
+  markets: [EURUSD, USDJPY, AUDUSD]
+  tfs: [60]
+  side: both
+  custom: {module: fx_luka_weekend, params: {k: [1.0, 1.5, 2.0], trzymaj: [240, 720, 1440], sl_luka: [1.0, 2.0], cel: [0, 1], opoz: [720]}}
+  notes: >-
+    Próba kontrolna: ta sama luka, ale wejście dopiero po sesji w Tokio (12 h po otwarciu), gdy płynność już wróciła.
+    Jeśli mechanizm to brak płynności na otwarciu, cofnięcie powinno w dużej części nastąpić przed tym wejściem i kontrola
+    powinna być wyraźnie słabsza. Jeśli kontrola zarabia tak samo, to zwykły krótkoterminowy powrót kursu, a nie efekt
+    weekendu.

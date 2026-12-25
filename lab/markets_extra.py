@@ -108,4 +108,15 @@ EXTRA = {
     # 2010–2019 stopy w Australii były wyższe niż w USA. Kontrola: EUR/USD (wspólny dolar, ale strefa euro nie żyje ze złota).
     "AUDUSD": dict(start="2010-01-04", spread=("bp", 1.3), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00005, fin_s=0.0001,
                    group="fx", day="fx", controls=["EURUSD"], source="dukascopy", histdata="audusd", duka="audusd"),
+    # 2026-12-25 rano. Dwa indeksy Azji i Pacyfiku (rynki bez kandydatów): Hang Seng i ASX 200. Cel: niezależne sprawdzenie
+    # powrotu po skrajnym dniu (IBS), który dał serię „obiecujących” na Euro Stoxx 50, na rynkach z inną sesją i innym
+    # składem inwestorów. Kody Dukascopy z listy dukascopy-node: hkgidxhkd (HKG.IDX/HKD, świece minutowe od 2013-06) i
+    # ausidxaud (AUS.IDX/AUD, od 2014-06); historia z HistData hkxhkd i auxaud od 2010-11. Spready ostrożne, jak u brokera
+    # detalicznego (Hang Seng ok. 8 pkt przy ~20 000–28 000, ASX ok. 1,5 pkt przy ~5 000–8 000). Finansowanie jak na US500:
+    # long droższy. Sesje kasowe (Hongkong 9:30–16:00, Sydney 10:00–16:00) mieszczą się w dobie „fx” (koniec 17:00 NY).
+    # Kontrole wzajemne, jak przy parach krypto-krypto.
+    "HK50": dict(start="2011-01-03", spread=("pts", 8.0), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.00015, fin_s=0.00005,
+                 group="index", day="fx", controls=["AUS200"], source="dukascopy", histdata="hkxhkd", duka="hkgidxhkd"),
+    "AUS200": dict(start="2011-01-03", spread=("pts", 1.5), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.00015, fin_s=0.00005,
+                   group="index", day="fx", controls=["HK50"], source="dukascopy", histdata="auxaud", duka="ausidxaud"),
 }
