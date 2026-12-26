@@ -119,4 +119,16 @@ EXTRA = {
                  group="index", day="fx", controls=["AUS200"], source="dukascopy", histdata="hkxhkd", duka="hkgidxhkd"),
     "AUS200": dict(start="2011-01-03", spread=("pts", 1.5), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.00015, fin_s=0.00005,
                    group="index", day="fx", controls=["HK50"], source="dukascopy", histdata="auxaud", duka="ausidxaud"),
+    # 2026-12-26 rano. (1) CAC 40 (HistData frxeur, Dukascopy fraidxeur = FRA.IDX/EUR, kod sprawdzony na liście dukascopy-node):
+    # trzeci indeks strefy euro do sprawdzenia krótkiego powrotu na 1D, który na Euro Stoxx 50 i FTSE daje serię „obiecujących”
+    # bez istotności (za mało transakcji na jednym rynku). Sesja Euronext 9:00–17:30 jak Xetra, więc „de_cash”. Spread ostrożny
+    # ok. 1,5 pkt przy ~4 000–8 000, finansowanie jak na GER40 (long droższy). Kontrola: GER40.
+    # (2) EUR/CHF od 2015-03 (po zniesieniu minimalnego kursu 15.01.2015 — wcześniejsze lata to sztuczny reżim z progiem 1,20
+    # i krach w jeden dzień, więc ich nie bierzemy). Teza: SNB w latach 2015–2021 kupowała euro przy gwałtownym umocnieniu franka.
+    # Spread ostrożny ok. 2 pb (kurs ok. 0,93–1,20). Finansowanie na minus z obu stron (stopy w Szwajcarii i strefie euro
+    # były zbliżone, obie ujemne), short trochę droższy. Rynki kontrolne puste (c6 = 4/4 podokresy na plusie).
+    "FRXEUR": dict(start="2011-10-03", spread=("pts", 1.5), comm=0.0, comm_tp=0.0, slip=0.00002, fin_l=0.00015, fin_s=0.00005,
+                   group="index", day="de_cash", controls=["GER40"], source="dukascopy", histdata="frxeur", duka="fraidxeur"),
+    "EURCHF": dict(start="2015-03-02", spread=("bp", 2.0), comm=0.0, comm_tp=0.0, slip=0.00003, fin_l=0.00005, fin_s=0.0001,
+                   group="fx", day="fx", controls=[], source="dukascopy", histdata="eurchf", duka="eurchf"),
 }

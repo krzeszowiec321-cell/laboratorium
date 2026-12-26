@@ -1,0 +1,87 @@
+# Dział nowości, 26 grudnia 2026 (rano). Dwa nowe rynki: CAC 40 (FRXEUR) i EUR/CHF od 2015-03 (lab/markets_extra.py).
+# Wnioski z wczoraj: krótki powrót na indeksach Europy (Williams %R przy wysokiej zmienności, IBS z adx_range) daje na
+# Euro Stoxx 50 i FTSE serię „obiecujących”, ale każda odpada na istotności, bo w VALID jest tylko 20–40 transakcji na rynek.
+# Jeden rynek więcej z tą samą siatką to niezależne sprawdzenie, a nie nowa siatka. Druga teza jest zupełnie nowa: bank
+# centralny jako kupujący w ostateczności (SNB na EUR/CHF), sprawdzana stroną long z kontrolą po stronie short.
+# Siatki skopiowane bez zmian z oryginałów albo ustalone z góry, nie dopasowane do wyników.
+
+- id: n20261226r_cac_nagel
+  title: CAC 40 1D — krótki powrót przy wysokiej zmienności (Williams %R + vol_regime wysoka), przeniesienie bez zmian z Euro Stoxx 50
+  author: agent-odkrywca
+  track: nowosci
+  source: "n20261225w_nagel_indeksy (ETXEUR obiecująca, VALID +0,30 R przy 28 transakcjach; UK100 obiecujące mutacje); Nagel, Evaporating Liquidity, RFS 2012"
+  priority: 2
+  markets: [FRXEUR]
+  tfs: [D]
+  side: both
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  filters:
+    - {block: vol_regime, params: {band: [wysoka], n: [250]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm: gdy zmienność jest wysoka, animatorzy rynku i fundusze mają mniej kapitału, więc ci, którzy muszą sprzedać
+    (albo kupić) od razu — wezwania do dopłat, limity strat, fundusze odwzorowujące indeks — płacą wyższą premię za
+    płynność, a cena częściowo wraca w ciągu kilku dni. Tracą zamykający pod przymusem. Nie jest to kopia: siatka
+    identyczna jak w n20261225w_nagel_indeksy, ale na rynku, którego laboratorium nie miało. CAC 40 jest mocno związany
+    z Euro Stoxx 50, więc to sprawdzenie, czy wynik jest cechą europejskich indeksów, a nie jednego szeregu; jeśli tu
+    wyjdzie około zera, rodzinę na ETXEUR traktujemy jako przypadek. Dzienny wynik krótkiego powrotu na indeksach w dni
+    stresu nie powinien iść razem z trendem na krypto. Ryzyko: mało transakcji (ok. 1/3 dni przepuszcza filtr).
+
+- id: n20261226r_cac_ibs_revert
+  title: CAC 40 1D — powrót po dniu zamkniętym przy skraju zakresu (IBS + adx_range), przeniesienie bez zmian z Euro Stoxx 50
+  author: agent-odkrywca
+  track: nowosci
+  source: "n20261223232444_ibs_revert_ETXEUR_1D i mutacje (obiecujące na ETXEUR, VALID +0,27 R); n20261225r_azja_ibs_revert (ta sama siatka); IBS: Levy, Lopes, Pagnotta, SSRN 2021"
+  priority: 3
+  markets: [FRXEUR]
+  tfs: [D]
+  side: both
+  entry: {block: ibs_revert, params: {th: [0.1, 0.2, 0.3]}}
+  filters:
+    - {block: adx_range}
+  exit: {sl_atr: [1.5, 2.5, 4.0], tp_r: [0, 2, 4], trail_atr: [0, 3], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm: zamknięcie przy samym dołku (szczycie) dnia to często wymuszona sprzedaż (kupno) pod koniec sesji —
+    fundusze odwzorowujące, zamykanie pozycji przed nocą — która następnego dnia się odwraca, zwłaszcza gdy rynek nie ma
+    trendu (niski ADX). Tracą ci, którzy handlują na zamknięciu bez względu na cenę. Nie jest to kopia: siatka
+    identyczna jak na Hang Seng i ASX 200 (które czekają na uzupełnienie danych), tylko na nowym rynku z tej samej
+    strefy czasowej co ETXEUR. Dalej tylko wtedy, gdy CAC 40 da plus podobny jak Euro Stoxx 50; wtedy zestaw trzech
+    rynków (ETXEUR, UK100, FRXEUR) można by ocenić łącznie.
+
+- id: n20261226r_eurchf_snb_long
+  title: EUR/CHF od 2015 — kupno euro po gwałtownym umocnieniu franka (Williams %R, 4h i 1D, tylko long)
+  author: agent-odkrywca
+  track: nowosci
+  source: "SNB, raporty roczne 2015–2021 i kwartalne dane o interwencjach walutowych (publikowane od 2020); rezerwy walutowe wzrosły w tym czasie z ok. 500 do ok. 950 mld CHF"
+  priority: 2
+  markets: [EURCHF]
+  tfs: [240, D]
+  side: long
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Mechanizm: po zniesieniu minimalnego kursu (15.01.2015) Szwajcarski Bank Narodowy do 2021 roku kupował euro i dolary
+    za setki miliardów franków, zwłaszcza w dniach gwałtownego umocnienia franka (ucieczka przed ryzykiem, Brexit,
+    pandemia). Bank nie dąży do zysku, tylko do zatrzymania ruchu, więc po skrajnym spadku EUR/CHF kurs częściej wraca.
+    Tracą ci, którzy kupują franka jako bezpieczną przystań w szczycie paniki i sprzedają go z powrotem po stracie.
+    Nie jest to kopia: pierwszy rynek z frankiem w laboratorium i pierwszy mechanizm oparty na działaniu banku
+    centralnego (dotąd: przepływy o znanej porze, pary bliźniacze, kalendarz). Siatka ustalona z góry jak w rodzinie
+    Nagla, bez filtra. Ryzyko: od 2022 SNB sprzedawała waluty (umacniała franka), czyli VALID 2022–2024 to inny reżim —
+    jeśli wynik żyje tylko z TRAIN, teza jest historyczna. Dalej tylko wtedy, gdy kontrola (short) jest wyraźnie słabsza.
+
+- id: n20261226r_eurchf_snb_short_kontrola
+  title: Kontrola — EUR/CHF ta sama reguła, tylko short (sprzedaż euro po gwałtownym osłabieniu franka)
+  author: agent-odkrywca
+  track: nowosci
+  source: n20261226r_eurchf_snb_long
+  priority: 3
+  markets: [EURCHF]
+  tfs: [240, D]
+  side: short
+  entry: {block: williams_r, params: {n: [10, 14], th: [10, 20]}}
+  exit: {sl_atr: [1.5, 2.5], tp_r: [1.5, 3], trail_atr: [0], hold: [0], be_r: [0]}
+  notes: >-
+    Próba kontrolna: wejście, wyjście i siatka bez zmian, tylko druga strona. SNB broniła się wyłącznie przed
+    umocnieniem franka, więc po skrajnym wzroście EUR/CHF nikt duży nie stoi po drugiej stronie. Jeśli short zarabia
+    tyle samo co long, to zysk pochodzi ze zwykłego powrotu do średniej na spokojnej parze (mało trendu), a nie z
+    interwencji, i tezę o banku centralnym odrzucamy. Wynik kontroli też jest informacją o rynku bez kandydatów.
