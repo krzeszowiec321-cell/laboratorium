@@ -1,0 +1,31 @@
+# Hipotezy agenta południowego, 26 grudnia 2026. Listy „Do zbudowania” i „Do sprawdzenia” wyczerpane; nowy moduł krypto_po_akcjach
+# (wymuszona sprzedaż krypto przy wyprzedaży akcji, Brunnermeier i Pedersen 2009, Nagel 2012) — pierwszy moduł łączący krypto z rynkiem akcji.
+- id: a20261226p_krypto_po_akcjach
+  title: Long na BTC i ETH po spadku, który zbiegł się z gwałtownym spadkiem US100 (z-score z 1 lub 3 barów), wyjście po 3–12 barach, 4h
+  author: agent-inzynier
+  source: "Brunnermeier, Pedersen 2009, Review of Financial Studies 22(6), „Market Liquidity and Funding Liquidity”; Nagel 2012, „Evaporating Liquidity”"
+  priority: 2
+  markets: [BTCUSDT, ETHUSDT]
+  tfs: [240]
+  side: long
+  custom: {module: krypto_po_akcjach, params: {n: [1, 3], z0: [1.5, 2.0], z1: [1.0], hold: [3, 6, 12], sl_atr: [3.0], ref: [0]}}
+  notes: >-
+    Przy gwałtownym spadku akcji inwestorzy z lewarem sprzedają też krypto, bo trzeba dopłacić depozyt, a nie z powodu
+    wiadomości o krypto. Taka sprzedaż powinna częściej się cofać. Świeca US100 brana tylko wtedy, gdy zamknęła się nie
+    później niż świeca krypto; na 4h weekend przerywa sygnał. Inny mechanizm niż trend na BTC: kupujemy po spadku.
+    Mechanizm uznajemy tylko przy plusie na obu monetach i wyniku wyraźnie lepszym niż kontrola
+    a20261226p_krypto_po_akcjach_kontrola. Siatka 12 ustawień, wybrana przed testem. Tylko 4h: na 1D próbne uruchomienie dało 12–39 transakcji (za mało).
+
+- id: a20261226p_krypto_po_akcjach_kontrola
+  title: Kontrola — ten sam spadek BTC i ETH, ale przy spokojnych albo rosnących akcjach (US100), 4h
+  author: agent-inzynier
+  source: "kontrola do a20261226p_krypto_po_akcjach"
+  priority: 3
+  markets: [BTCUSDT, ETHUSDT]
+  tfs: [240]
+  side: long
+  custom: {module: krypto_po_akcjach, params: {n: [1, 3], z0: [1.5, 2.0], z1: [1.0], hold: [3, 6, 12], sl_atr: [3.0], ref: [1]}}
+  notes: >-
+    Jeśli kupno krypto po spadku zarabia tyle samo, gdy akcje są spokojne, to wynik głównej hipotezy jest zwykłym
+    powrotem po spadku (albo hossą krypto w TRAIN), a nie efektem wymuszonej sprzedaży. Parametr z0 nie działa w
+    kontroli (siatka zostaje ta sama, żeby liczba prób była porównywalna).
